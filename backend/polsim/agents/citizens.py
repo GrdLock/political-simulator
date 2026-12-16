@@ -22,7 +22,11 @@ from ..contracts.interfaces import SimContext
 from ..contracts.legislation import Bill
 from ..contracts.people import Citizen, CitizenPost, OpinionPoint, PollResult
 from ..contracts.world import CountryState
+from ..population.parties import governing_party
 from . import prompts as P
+
+RECORD_WEIGHT = 3.0
+"""How much a citizen's approval of the government moves their vote for its party, next to 1.2 for their own party."""
 
 MEMORY_ENTRIES = 4
 MEMORY_MAX_CHARS = 900
@@ -233,8 +237,8 @@ def update_memory(c: Citizen, month: int, entry: str) -> None:
 
 
 # ------------------------------------------------------------------ helpers
-def _party_name(ctx: SimContext, c: CountryId) -> str:
-    return str(ctx.static.sim["countries"][c]["party_name"])
+def _governing_name(ctx: SimContext, c: CountryId) -> str:
+    return str(ctx.static.sim["countries"][governing_party(ctx.country(c))]["party_name"])
 
 
 def _month_label(ctx: SimContext) -> str:
@@ -275,7 +279,7 @@ async def _chat_group(
         f"{brief}\n\nPeople in this group:\n" + "\n".join(P.persona_line(m, t, governing=governing) for m, t in zip(members, tags, strict=True))
         + f"\n\nWrite one post per person. Use the ids {', '.join(tags)} exactly."
     )
-    system = P.system_for(P.CHATTER_SYSTEM, _party_name(ctx, c), issues=", ".join(P.issue_ids()))
+    system = P.system_for(P.CHATTER_SYSTEM, _governing_name(ctx, c), issues=", ".join(P.issue_ids()))
 
     def fb() -> ChatterOut:
         posts = []
@@ -350,7 +354,7 @@ async def _poll_batch(
         )
         + f"\n\nAnswer for each person. Use the ids {', '.join(tags)} exactly."
     )
-    system = P.system_for(P.POLL_SYSTEM, _party_name(ctx, c), issues=", ".join(P.issue_ids()), scale=P.SCALE_NOTE)
+    system = P.system_for(P.POLL_SYSTEM, _governing_name(ctx, c), issues=", ".join(P.issue_ids()), scale=P.SCALE_NOTE)
 
     def fb() -> PollOut:
         rows = []
@@ -429,7 +433,7 @@ async def run_month(ctx: SimContext, c: CountryId) -> None:
         return
     cal = ctx.static.sim["calendar"]
     moy = month_of_year(ctx.month)
-    governing = cs.label_party
+    governing = governing_party(cs)
     touched: set[str] = set()
     if moy in cal["discussion_months"]:
         touched |= await _discussion(ctx, c, cs, governing)
@@ -456,7 +460,7 @@ def _fallback_choice(
             if party == cit.party_id:
                 s += 1.2
             if party == governing:
-                s += (ap - 50.0) / 50.0 * 1.2  # a happy citizen rewards the governing side, an unhappy one punishes it
+                s += (ap - 50.0) / 50.0 * RECORD_WEIGHT  # a happy citizen rewards the governing side, an unhappy one punishes it
         scores.append(s)
     rng = rng_for(cit.household_id, f"citizens.ballot.{len(keys)}", ctx.month)
     p = np.exp(np.array(scores) / 0.5)
@@ -492,7 +496,7 @@ async def _ballot_batch(
             errs.append(f"choice must be one of {', '.join(letters)}")
         return errs
 
-    system = P.system_for(P.VOTE_SYSTEM, _party_name(ctx, c))
+    system = P.system_for(P.VOTE_SYSTEM, _governing_name(ctx, c))
     out = await ctx.llm.complete(
         "citizen_vote", country=c, month=ctx.month, system=system, prompt=prompt, schema=model, fallback=fb,
         validate=validate,
@@ -506,6 +510,7 @@ async def cast_ballots(ctx: SimContext, c: CountryId, contests: list[Contest]) -
     cs = ctx.country(c)
     batch_size = int(ctx.static.sim["population"]["poll_batch_size"])
     ids = _sorted_ids(cs)
+    governing = governing_party(cs)
     result: dict[str, dict[str, str]] = {}
     for contest in contests:
         keys = list(contest.candidates)
@@ -519,7 +524,7 @@ async def cast_ballots(ctx: SimContext, c: CountryId, contests: list[Contest]) -
         for bi, b in enumerate(_chunks(ids, batch_size)):
             perm = rng_for(ctx.world.seed, f"citizens.ballot_order.{bi}", ctx.month).permutation(len(keys))
             order = [keys[int(i)] for i in perm]
-            tasks.append(_ballot_batch(ctx, c, cs, contest, order, [cs.citizens[i] for i in b], cs.label_party))
+            tasks.append(_ballot_batch(ctx, c, cs, contest, order, [cs.citizens[i] for i in b], governing))
         async with activity(f"{cs.name}: citizens voting for {contest.office}"):
             parts = await asyncio.gather(*tasks)
         merged: dict[str, str] = {}
@@ -527,6 +532,6 @@ async def cast_ballots(ctx: SimContext, c: CountryId, contests: list[Contest]) -
             merged.update(p)
         for i in ids:  # a batch that came back short is completed by the behavioural model
             if i not in merged:
-                merged[i] = _fallback_choice(contest, keys, cs.citizens[i], cs, ctx, cs.label_party)
+                merged[i] = _fallback_choice(contest, keys, cs.citizens[i], cs, ctx, governing)
         result[contest.id] = merged
     return result

@@ -34,6 +34,12 @@ def single_party(config: RunConfig) -> bool:
     return config.world_mode == "isolated" and not config.open_mode
 
 
+def governing_party(cs: CountryState) -> str:
+    """The president's party: the one voters credit or blame. Before anyone is in office, the party the country started with."""
+    pres = cs.politicians.get(cs.institutions.president_id or "")
+    return pres.party if pres else cs.label_party
+
+
 def starting_mix(static: StaticData, config: RunConfig, country: str) -> dict[str, float]:
     if single_party(config):
         return {k: 1.0 if k == country else 0.0 for k in LEANS}
@@ -132,9 +138,8 @@ def monthly(
         after.lean[arrivals] = _draw(u[arrivals], origin_mix, _order(cs.label_party))
     if config.world_mode != "connected":
         return none
-    pres = cs.politicians.get(cs.institutions.president_id or "")
     changed = switch_voters(
-        after, config.seed, month, pres.party if pres else cs.label_party, mood, law_fit_by_party(static, cs, month)
+        after, config.seed, month, governing_party(cs), mood, law_fit_by_party(static, cs, month)
     )
     if arrivals is not None and len(arrivals):
         changed[arrivals] = False

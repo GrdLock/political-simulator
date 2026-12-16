@@ -99,6 +99,33 @@ def national_mood(cs: CountryState, month: int) -> float:
     return clip(0.6 * (50.0 - approval) / 25.0 - 0.4 * delta, -1.0, 1.0)
 
 
+PUNISH = 3.0
+"""How much harder dissatisfaction counts than satisfaction when several parties compete."""
+COORDINATION = 0.6
+"""Share of the weaker challengers' supporters who back the strongest challenger when dissatisfaction is at its highest."""
+
+
+def verdict(mood: float) -> float:
+    """Voters punish a poor record more than they reward a good one. The same rule for whichever party governs."""
+    return mood if mood <= 0 else min(PUNISH * mood, 1.0)
+
+
+def coordinate(shares: dict[str, float], gov_key: str | None, mood: float) -> dict[str, float]:
+    """Voters who want a change avoid splitting their vote: some move to the challenger with the best chance.
+    `shares` maps candidate key to vote share; `gov_key` is the governing party's candidate."""
+    rivals = [p for p in shares if p != gov_key]
+    if mood <= 0 or gov_key not in shares or len(rivals) < 2:
+        return shares
+    best = max(rivals, key=lambda p: (shares[p], p))
+    out = dict(shares)
+    for p in rivals:
+        if p != best:
+            moved = shares[p] * COORDINATION * min(mood, 1.0)
+            out[p] -= moved
+            out[best] += moved
+    return out
+
+
 def issue_fit(factions: list[Faction], citizens: list[Citizen]) -> dict[str, float]:
     out = {f.id: 0.0 for f in factions}
     total = sum(c.weight for c in citizens)

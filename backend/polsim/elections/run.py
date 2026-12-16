@@ -26,11 +26,12 @@ from ..contracts.interfaces import SimContext
 from ..contracts.metrics import Faction
 from ..contracts.people import DistrictProfile, Politician
 from ..contracts.world import CountryState
-from ..population.parties import single_party, starting_mix
+from ..population.parties import governing_party, single_party, starting_mix
 from . import deps
 from .electorate import (
     Candidate,
     Climate,
+    coordinate,
     district_lean,
     general_shares,
     issue_fit,
@@ -38,6 +39,7 @@ from .electorate import (
     national_mood,
     primary_shares,
     turnout,
+    verdict,
     weighted_lean,
     zscores,
 )
@@ -99,10 +101,9 @@ class _Env:
         lean = weighted_lean(ctx.frames.get(c), self.levers.get("lib_voting_access", 50.0), baseline)
         self.factions: dict[str, list[Faction]] = {p: party_factions(ctx.static, p) for p in PARTIES}
         pool = self.factions[self.cs.label_party] if self.locked else [f for p in PARTIES for f in self.factions[p]]
-        pres = self.cs.politicians.get(self.cs.institutions.president_id or "")
         self.climate = Climate(
             mood=national_mood(self.cs, ctx.month), fit=issue_fit(pool, list(self.cs.citizens.values())), lean=lean,
-            gov_party=pres.party if pres else self.cs.label_party, levers=self.levers,
+            gov_party=governing_party(self.cs), levers=self.levers,
             party_mean={
                 p: {k: sum(f.ideology[k] * f.initial_share for f in fs) / sum(f.initial_share for f in fs) for k in AXES}
                 for p, fs in self.factions.items() if fs
@@ -216,7 +217,8 @@ class _Env:
     # ------------------------------------------------------------ statistics
     def stat_shares(self, r: Race) -> None:
         cl = self.climate
-        mood = cl.mood if r.kind == "president" else clip(0.85 * cl.mood + (0.0 if self.pres_year else 0.12), -1.0, 1.0)
+        national = cl.mood if self.locked else verdict(cl.mood)
+        mood = national if r.kind == "president" else clip(0.85 * national + (0.0 if self.pres_year else 0.12), -1.0, 1.0)
         if self.locked:
             r.stat = primary_shares(r.cands, cl, r.district, mood, self.rng, open_seat_bonus=0.0)
         else:
@@ -429,6 +431,9 @@ async def run_elections(ctx: SimContext, c: CountryId) -> None:
             r.final = {x.key: (1 - PERSONA_WEIGHT) * r.stat[x.key] + PERSONA_WEIGHT * r.persona.get(x.key, 0.0) for x in r.cands}
         else:
             r.final = dict(r.stat)
+        if not env.locked:
+            gov_key = next((x.key for x in r.cands if x.party == env.climate.gov_party), None)
+            r.final = coordinate(r.final, gov_key, verdict(env.climate.mood))
 
     # competitiveness, turnout
     allm = [r.margin() for r in allr]

@@ -50,6 +50,14 @@ average of categories. Things to know:
 - Each parameter has a low and a high value. Run a batch with `-Sensitivity low` or `-Sensitivity high` to see whether a
   conclusion survives.
 
+## When governments lose
+
+In Connected mode and Open Mode any party can win office. Voters judge the president's party on its record, whichever party that
+is. Poor approval or a worsening economy costs it votes about three times as fast as a good record earns them, and some voters who want
+a change move to the stronger challenger. In 24 test runs of 20 years without AI, home-party governments lost 15% of presidential
+elections: 56% when approval was below 42%, and 2% when it was 48% or higher. Other parties always lost the next election, because
+the home party starts with the most supporters. These figures can differ when AI citizens vote.
+
 ## Security events
 
 War, terrorist attacks, cyberattacks and civil unrest are optional. Like every other shock, they come from the seed and reach
