@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { startPopulation, withDebtMeta, withDebtSeries } from '../lib/debt'
 import type { LLMStatus, MetaPayload, RunStatus, SeriesPayload, SimEvent, StatePayload, WorldState } from '../types/contracts'
 import { applyEvents, applyExternalHistory, applyFeed, emptyFeed, emptySeries, pointOf, statusFromEvent, type ExternalPoint, type Feed } from './reducer'
 
@@ -51,7 +52,7 @@ export const useSim = create<SimStore>((set, get) => ({
   ready: false,
   health: null,
   setConnection: (connection) => set({ connection }),
-  setMeta: (meta) => set({ meta, metaError: null }),
+  setMeta: (meta) => set({ meta: withDebtMeta(meta), metaError: null }),
   setMetaError: (metaError) => set({ metaError }),
   setStatus: (status) => set({ status }),
   setHealth: (health) => set({ health }),
@@ -65,7 +66,7 @@ export const useSim = create<SimStore>((set, get) => ({
       externalHistory,
       status: state.status,
       world: state.world,
-      series,
+      series: withDebtSeries(series, startPopulation(get().meta)),
       // headlines are not part of the snapshot; keep the ones already collected unless the run changed
       feed: sameRun ? get().feed : emptyFeed(),
       ready: true,
@@ -103,7 +104,7 @@ export const useSim = create<SimStore>((set, get) => ({
     const { world, series } = applyEvents(s.world, s.series, batch)
     let status = s.status
     for (const ev of batch) status = statusFromEvent(status, ev)
-    set({ world, series, feed: applyFeed(s.feed, batch), externalHistory: applyExternalHistory(s.externalHistory, batch), status })
+    set({ world, series: series === s.series ? series : withDebtSeries(series, startPopulation(s.meta)), feed: applyFeed(s.feed, batch), externalHistory: applyExternalHistory(s.externalHistory, batch), status })
   },
   reset: () => {
     pending = []

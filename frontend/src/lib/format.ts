@@ -24,6 +24,7 @@ export function metricParts(value: number, def: Pick<MetricDef, 'unit' | 'decima
   if (!def) return { prefix: '', value: formatNumber(value, 1), suffix: '' }
   const text = formatNumber(value, def.decimals)
   if (PREFIX_UNITS.has(def.unit)) return { prefix: '$', value: text, suffix: '' }
+  if (def.unit === '$ trillion') return { prefix: '$', value: text, suffix: ' trillion' }
   if (TIGHT_SUFFIX.has(def.unit)) return { prefix: '', value: text, suffix: def.unit === 'pp' ? ' pp' : '%' }
   if (def.unit === 'index' || def.unit === '0-100' || def.unit === '0-1' || def.unit === '0-10') return { prefix: '', value: text, suffix: '' }
   return { prefix: '', value: text, suffix: def.unit ? ` ${def.unit}` : '' }

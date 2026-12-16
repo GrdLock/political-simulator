@@ -6,7 +6,8 @@ import { useCountries, useCurrentMonth, useMeta, useScores, useStartYear } from 
 import { useSim } from '../../stores/sim'
 import { COUNTRY_IDS, COUNTRY_NAMES, PARTY_NAMES, countryInk, countryMark, type CountryId } from '../../lib/countries'
 import { CATEGORY_SHORT, SCORE_CATEGORIES, lastFinite, rankCountries } from '../../lib/score'
-import { formatDelta, formatScore } from '../../lib/format'
+import { formatDelta, formatMetric, formatScore } from '../../lib/format'
+import { DEBT_PER_PERSON, DEBT_TOTAL } from '../../lib/debt'
 import { calendarOf, monthLabel } from '../../lib/time'
 import { rankLaws } from '../../lib/laws'
 import { cn } from '../../lib/cn'
@@ -22,6 +23,8 @@ export default function OverviewView() {
   const shocks = useSim((s) => s.world?.shock_schedule)
   const headlines = useSim((s) => s.feed.headlines)
   const months = useSim((s) => s.series.months)
+  const series = useSim((s) => s.series.series)
+  const debtDefs = [DEBT_TOTAL, DEBT_PER_PERSON, 'debt_to_gdp'].map((id) => meta.metrics.find((m) => m.id === id)).filter((m) => !!m)
 
   const view = useMemo(() => {
     if (!scores) return null
@@ -89,6 +92,14 @@ export default function OverviewView() {
                     </div>
                     <Sparkline data={scores[c].overall} color={countryMark(c)} baseline={100} width={150} height={44} label={`${COUNTRY_NAMES[c]} overall score history`} />
                   </div>
+                  <dl className="grid grid-cols-3 gap-2 border-t border-line pt-2" title="Adjusted for inflation. For information only, not part of any score.">
+                    {debtDefs.map((m) => (
+                      <div key={m.id} className="min-w-0">
+                        <dt className="text-xs text-ink-3">{m.id === DEBT_PER_PERSON ? 'Debt per person' : m.name}</dt>
+                        <dd className="num text-sm">{formatMetric(lastFinite(series[c]?.[m.id]), m)}</dd>
+                      </div>
+                    ))}
+                  </dl>
                   <div>
                     <div className="mb-1 text-xs text-ink-2">{yearLaws.length ? `Top laws, ${cal.year}` : 'Latest laws'}</div>
                     {top.length === 0 ? (
