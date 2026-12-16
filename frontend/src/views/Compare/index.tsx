@@ -8,16 +8,8 @@ import { COUNTRY_IDS, COUNTRY_NAMES, type CountryId } from '../../lib/countries'
 import { CATEGORY_LABELS, SCORE_CATEGORIES, lastFinite, normalizeWithDef } from '../../lib/score'
 import { lawRelatesToMetric } from '../../lib/laws'
 import { monthLabel } from '../../lib/time'
+import { niceRange } from '../../lib/range'
 import { cn } from '../../lib/cn'
-
-/** Expands [lo, hi] to round tick boundaries so axis labels read cleanly. */
-function niceRange(lo: number, hi: number): [number, number] {
-  const span = hi - lo || Math.abs(hi) || 1
-  const raw = span / 5
-  const mag = 10 ** Math.floor(Math.log10(raw))
-  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? raw
-  return [Math.floor(lo / step) * step, Math.ceil(hi / step) * step]
-}
 
 type Range = '5' | '10' | 'all'
 type Mode = 'raw' | 'score'
