@@ -1,0 +1,57 @@
+# macro parameters (macro-side engine). name: value, low, high, unit, source, notes
+alpha: {value: 0.33, low: 0.28, high: 0.38, unit: "share", source: "Gollin 2002 (Getting income shares right); BEA capital share of about one third", notes: ""}
+trend_growth: {value: 1.6, low: 1.6, high: 1.6, unit: "% per yr", source: "modeling assumption (docs/ARCHITECTURE.md, engine rule 1)", notes: "Baseline growth path of per-capita levels. Fixed so social modules that compare to it stay neutral under sensitivity."}
+tau_tfp: {value: 5.0, low: 3.0, high: 8.0, unit: "years", source: "modeling assumption", notes: "Adjustment time of the TFP level to policy changes."}
+tau_k: {value: 8.0, low: 5.0, high: 12.0, unit: "years", source: "Barro & Sala-i-Martin convergence of about 2-7 percent per year; modeling assumption for tau", notes: "Capital-output ratio adjustment."}
+tau_gap: {value: 0.8, low: 0.5, high: 1.2, unit: "years", source: "Output gap persistence of roughly 0.9 per month; CBO potential output gap dynamics; modeling assumption", notes: ""}
+gap_noise: {value: 0.1, low: 0.0, high: 0.3, unit: "pp per month", source: "modeling assumption", notes: "Small demand noise, identical across countries (stream macro_gap)."}
+tau_pd: {value: 1.0, low: 0.5, high: 2.0, unit: "years", source: "modeling assumption", notes: "Smoothing of the primary deficit used to define the fiscal impulse."}
+fiscal_gain: {value: 1.6, low: 0.8, high: 3.0, unit: "pp gap per pp change in primary deficit", source: "Ramey 2019 (JEP) multipliers 0.6-0.8; CBO 2019 range 0.5-2.5; gain set so peak multiplier is about 0.7", notes: "Effective peak multiplier is below the gain because the gap adjusts slowly."}
+impulse_cap: {value: 4.0, low: 2.0, high: 8.0, unit: "pp GDP", source: "modeling assumption", notes: "Soft cap on the fiscal impulse: very large deficit swings are partly offset by monetary policy and capacity limits."}
+mon_sens: {value: 0.4, low: 0.2, high: 0.8, unit: "pp gap per pp real-rate gap", source: "Romer & Romer 2004; Coibion 2012 (range of monetary transmission)", notes: ""}
+r_star: {value: 2.0, low: 2.0, high: 2.0, unit: "%", source: "Fixed at baseline policy rate 4 minus inflation 2 so baseline is neutral; Laubach & Williams 2003 neutral rate estimates (about 0.5-2.5); baseline policy rate 4 minus inflation 2", notes: ""}
+crisis_drag: {value: 6.0, low: 3.0, high: 10.0, unit: "pp of gap at full stress", source: "Reinhart & Rogoff 2010 (growth falls with debt crises); modeling assumption for scale", notes: ""}
+credit_gap: {value: 4.0, low: 2.0, high: 7.0, unit: "pp of gap per unit credit stress", source: "Jorda, Schularick & Taylor 2013 (financial crisis recessions); modeling assumption", notes: ""}
+credit_reg_damp: {value: 0.5, low: 0.2, high: 0.8, unit: "fraction per 100 index pts", source: "Basel III impact studies (BCBS 2010) on crisis severity; modeling assumption", notes: ""}
+tfp_edu_att: {value: 0.025, low: 0.01, high: 0.05, unit: "ln TFP per 10 attainment pts", source: "Hanushek & Woessmann 2012 (education and growth); Psacharopoulos & Patrinos 2018 returns to schooling; modeling assumption for index mapping", notes: ""}
+tfp_edu_q: {value: 0.02, low: 0.005, high: 0.04, unit: "ln TFP per 10 quality pts", source: "Hanushek & Woessmann 2012 (cognitive skills and growth); effect shrunk for causality concerns", notes: ""}
+tfp_rnd: {value: 0.02, low: 0.008, high: 0.04, unit: "ln TFP per % GDP (small-spend slope)", source: "Fieldhouse & Mertens 2023 (returns to nondefense government R&D); Jones & Williams 1998 (social returns)", notes: ""}
+rnd_scale: {value: 1.5, low: 0.8, high: 2.5, unit: "% GDP", source: "modeling assumption", notes: "Saturation scale: diminishing returns to public R&D."}
+tfp_infra: {value: 0.06, low: 0.02, high: 0.12, unit: "output elasticity of public capital", source: "Bom & Ligthart 2014 (meta-analysis, about 0.08); Ramey 2021 (lower returns)", notes: ""}
+infra_depr: {value: 0.05, low: 0.03, high: 0.08, unit: "per yr", source: "BEA fixed asset tables (public infrastructure depreciation about 2-5%)", notes: ""}
+reg_opt: {value: 15.0, low: 5.0, high: 30.0, unit: "index", source: "OECD product market regulation research (Nicoletti & Scarpetta 2003); modeling assumption for the hump", notes: "Some rules (property rights, contract enforcement) raise productivity; heavy burdens do not."}
+reg_cost: {value: 0.28, low: 0.1, high: 0.45, unit: "ln TFP at 85 pts from optimum", source: "Nicoletti & Scarpetta 2003; Hsieh & Klenow 2009 (misallocation); Bloom & Van Reenen 2010", notes: ""}
+lic_cost: {value: 0.0015, low: 0.0005, high: 0.003, unit: "ln TFP per pp of jobs licensed", source: "Kleiner & Krueger 2013; Kleiner 2015; CEA 2015 occupational licensing report", notes: ""}
+epl_opt: {value: 25.0, low: 10.0, high: 45.0, unit: "index", source: "Autor, Kerr & Kugler 2007; Bassanini, Nunziata & Venn 2009 (moderate protection supports match quality); modeling assumption for the hump", notes: ""}
+epl_cost: {value: 0.1, low: 0.03, high: 0.2, unit: "ln TFP at about 75 pts from optimum", source: "Bassanini et al. 2009; Hopenhayn & Rogerson 1993", notes: ""}
+antitrust_opt: {value: 60.0, low: 40.0, high: 80.0, unit: "index", source: "De Loecker, Eeckhout & Unger 2020 (rising markups); modeling assumption for the hump", notes: ""}
+antitrust_cost: {value: 0.06, low: 0.02, high: 0.12, unit: "ln TFP at 60 pts from optimum", source: "Gutierrez & Philippon 2017; modeling assumption", notes: ""}
+law_courts_scale: {value: 0.5, low: 0.25, high: 1.0, unit: "% GDP", source: "modeling assumption", notes: "Saturation scale of court funding."}
+law_courts_w: {value: 0.5, low: 0.3, high: 0.7, unit: "weight", source: "modeling assumption", notes: "Weight of court funding versus transparency in the rule-of-law index."}
+law_k: {value: 0.1, low: 0.03, high: 0.2, unit: "ln TFP per unit of index", source: "Acemoglu & Johnson 2005 (property rights); Kaufmann & Kraay 2008 (causality disputed, effect shrunk)", notes: ""}
+carbon_cost: {value: 4e-05, low: 0.0, high: 0.0001, unit: "ln TFP per $/ton", source: "Metcalf & Stock 2020 (no significant growth effect of European carbon taxes); Goulder & Williams 2003", notes: ""}
+env_reg_cost: {value: 0.0002, low: 0.0, high: 0.0006, unit: "ln TFP per index pt", source: "Greenstone, List & Syverson 2012 (TFP cost of air regulation); Dechezlepretre & Sato 2017", notes: ""}
+subsidy_cost: {value: 0.01, low: 0.0, high: 0.03, unit: "ln TFP per % GDP", source: "Hsieh & Klenow 2009 (misallocation); Criscuolo et al. 2019 (UK subsidies)", notes: ""}
+sunset_gain: {value: 0.004, low: 0.0, high: 0.01, unit: "ln TFP", source: "modeling assumption", notes: "Regulatory sunset clauses trim stale rules."}
+k_user_cost: {value: 0.5, low: 0.25, high: 1.0, unit: "elasticity of capital to net-of-tax cost", source: "Hassett & Hubbard 2002 (user-cost elasticity 0.5-1.0); Zwick & Mahon 2017", notes: ""}
+k_w_corp: {value: 0.5, low: 0.3, high: 0.7, unit: "weight", source: "Gravelle 2013 (CRS) effective vs statutory corporate rate; modeling assumption", notes: ""}
+k_w_cg: {value: 0.15, low: 0.05, high: 0.3, unit: "weight", source: "CBO 2012 (capital gains effects on saving); modeling assumption", notes: ""}
+k_w_wealth: {value: 7.0, low: 3.0, high: 12.0, unit: "effective capital-income tax per 1% wealth tax", source: "Saez & Zucman 2019 (1% wealth tax is about 20pp on a 5% return, applied to the top third of capital)", notes: ""}
+k_w_estate: {value: 0.001, low: 0.0003, high: 0.003, unit: "per pp of rate", source: "Kopczuk 2013 (estate tax effects on saving); modeling assumption", notes: ""}
+k_rate: {value: 0.03, low: 0.015, high: 0.06, unit: "ln K/Y per pp bond rate", source: "Laubach 2009; Gale & Orszag 2004 (crowding out); CBO 2020 long-term effects of debt", notes: ""}
+finreg_opt: {value: 40.0, low: 25.0, high: 60.0, unit: "index", source: "BCBS 2010 (optimal capital requirements); Barth, Caprio & Levine 2004; modeling assumption", notes: ""}
+finreg_cost: {value: 0.15, low: 0.05, high: 0.3, unit: "ln K/Y at 60 pts from optimum", source: "BCBS 2010; Cecchetti & Kharroubi 2012 (finance and growth)", notes: ""}
+k_pension: {value: 0.015, low: 0.0, high: 0.04, unit: "ln K/Y per % GDP of public pensions", source: "Feldstein 1974 (social security and saving; large), Leimer & Lesnoy 1982 (small)", notes: ""}
+k_pension_priv: {value: 0.7, low: 0.4, high: 1.0, unit: "fraction", source: "Feldstein 2005 (private accounts restore saving); modeling assumption", notes: ""}
+bf_corp: {value: 0.01, low: 0.004, high: 0.025, unit: "ln per pp corporate tax", source: "Giroud & Rauh 2019 (state corporate taxes and establishments)", notes: ""}
+bf_inc_high: {value: 0.004, low: 0.001, high: 0.01, unit: "ln per pp top income tax", source: "Giroud & Rauh 2019 (pass-through businesses)", notes: ""}
+bf_inc_mid: {value: 0.002, low: 0.0005, high: 0.005, unit: "ln per pp mid income tax", source: "Cullen & Gordon 2007 (entrepreneurship and personal taxes)", notes: ""}
+bf_reg: {value: 0.006, low: 0.002, high: 0.012, unit: "ln per index pt", source: "Djankov et al. 2002 (regulation of entry); Klapper, Laeven & Rajan 2006", notes: ""}
+bf_lic: {value: 0.01, low: 0.003, high: 0.02, unit: "ln per pp of jobs licensed", source: "Kleiner 2015 (licensing and entry); modeling assumption", notes: ""}
+bf_finreg: {value: 0.001, low: 0.0, high: 0.003, unit: "ln per index pt", source: "Rice & Strahan 2010 (credit supply and small business)", notes: ""}
+bf_rate: {value: 0.04, low: 0.02, high: 0.08, unit: "ln per pp bond rate", source: "Fairlie & Krashinsky 2012; modeling assumption", notes: ""}
+bf_cover: {value: 0.004, low: 0.0, high: 0.01, unit: "ln per pp coverage", source: "Fairlie, Kapur & Gates 2011 (health insurance and entrepreneurship, job lock)", notes: ""}
+bf_gap: {value: 0.02, low: 0.01, high: 0.04, unit: "ln per pp gap", source: "Sedlacek & Sterk 2017 (cyclicality of startups)", notes: ""}
+bf_tfp: {value: 0.02, low: 0.0, high: 0.05, unit: "ln per % TFP shock", source: "modeling assumption", notes: ""}
+bf_credit: {value: 0.5, low: 0.2, high: 1.0, unit: "ln per unit credit stress", source: "Siemer 2019 (financial constraints and startups in the Great Recession)", notes: ""}
+bf_tau: {value: 1.0, low: 0.5, high: 2.0, unit: "years", source: "modeling assumption", notes: ""}

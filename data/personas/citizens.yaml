@@ -1,0 +1,75 @@
+# Name, trait and occupation pools for persona citizens (population/personas.py).
+# Identical for every country. First names are grouped by birth cohort so ages look natural.
+first_names:
+  male:
+    older: [Robert, James, John, William, Richard, Charles, Thomas, Gary, Larry, Dennis, Ronald, Donald, Kenneth,
+      Raymond, Harold, Walter, Roger, Gerald, Wayne, Carl, Ralph, Eugene, Howard, Frank, Bruce, Douglas, Stanley,
+      Leonard, Calvin, Arthur, Lawrence, Marvin, Clarence, Willie, Ernest, Alvin, Melvin, Jesse, Ramon, Manuel]
+    middle: [Michael, David, Mark, Steven, Brian, Kevin, Jeffrey, Timothy, Scott, Eric, Gregory, Jason, Anthony,
+      Paul, Todd, Craig, Darren, Derek, Keith, Sean, Patrick, Troy, Shane, Marcus, Terrence, Andre, Carlos, Luis,
+      Javier, Miguel, Victor, Raul, Jerome, Wesley, Chad, Brent, Jorge, Hector, Tyrone, Rafael]
+    younger: [Jacob, Tyler, Joshua, Ryan, Nathan, Justin, Brandon, Austin, Dylan, Zachary, Kyle, Logan, Ethan,
+      Noah, Mason, Caleb, Isaiah, Jordan, Aaron, Cody, Devin, Elijah, Gabriel, Hunter, Connor, Jaden, Andrew,
+      Cameron, Diego, Jamal, Malik, Mateo, Dominic, Evan, Trevor, Colton, Xavier, Miguel, Hassan, Arjun]
+  female:
+    older: [Mary, Patricia, Linda, Barbara, Susan, Nancy, Karen, Betty, Margaret, Sandra, Carol, Donna, Sharon,
+      Judith, Deborah, Cynthia, Brenda, Diane, Janet, Joyce, Gloria, Shirley, Dorothy, Helen, Frances, Marilyn,
+      Beverly, Rose, Evelyn, Wanda, Loretta, Gladys, Doris, Rita, Maria, Carmen, Yvonne, Lorraine, Irene, Connie]
+    middle: [Jennifer, Lisa, Michelle, Kimberly, Amy, Angela, Melissa, Stephanie, Rebecca, Laura, Tammy, Tracy,
+      Heather, Denise, Christine, Pamela, Teresa, Julie, Wendy, Rhonda, Monica, Tonya, Latoya, Yolanda, Veronica,
+      Sonia, Leslie, Kelly, Andrea, Renee, Dawn, Lori, Tanya, Shannon, Erin, Priya, Anita, Lucia, Rosa, Gina]
+    younger: [Emily, Ashley, Jessica, Sarah, Brittany, Samantha, Taylor, Hannah, Alexis, Kayla, Lauren, Megan,
+      Rachel, Olivia, Emma, Abigail, Madison, Destiny, Jasmine, Aaliyah, Sofia, Isabella, Natalia, Gabriela,
+      Mia, Chloe, Savannah, Jordan, Paige, Kiara, Layla, Fatima, Mei, Hana, Alyssa, Ariana, Brianna, Camila,
+      Daniela, Imani]
+surnames:
+  white: [Smith, Johnson, Miller, Anderson, Wilson, Moore, Taylor, Thompson, White, Clark, Walker, Allen, Young,
+    Hall, Wright, Scott, Baker, Adams, Nelson, Carter, Mitchell, Roberts, Phillips, Campbell, Parker, Evans,
+    Edwards, Collins, Stewart, Morris, Murphy, Cook, Rogers, Morgan, Cooper, Peterson, Reed, Bailey, Kelly,
+    Howard, Cox, Ward, Richardson, Watson, Wood, Bennett, Gray, Hughes, Price, Sullivan, Foster, Russell, Perry,
+    Butler, Barnes, Fisher, Hamilton, Graham, Wallace, West, Cole, Hayes, Bryant, Ford, Marshall, Harrison,
+    Burns, Crawford, Olson, Hunter, Gordon, Mason, Hunt, Palmer, Wagner, Robertson, Stone, Fox, Warren, Mills,
+    Meyer, Rice, Schmidt, Ryan, Gardner, Payne, Dunn, Spencer, Hansen, Hart, Bradley, Knight, Elliott, Duncan,
+    Lane, Riley, Berry, Hoffman, Kowalski, Novak, Larson, Schneider, Weber, Nowak, Lindberg, Kaplan, Rosen]
+  black: [Washington, Jefferson, Jackson, Johnson, Williams, Brown, Jones, Davis, Robinson, Harris, Lewis, Walker,
+    Thomas, Coleman, Simmons, Jenkins, Franklin, Banks, Mitchell, Freeman, Boyd, Dixon, Gaines, Hairston,
+    Holloway, Mayfield, Pierce, Reeves, Sanders, Tate, Whitfield, Burton, Carter, Booker, Ellison, Fleming]
+  hispanic: [Garcia, Rodriguez, Martinez, Hernandez, Lopez, Gonzalez, Perez, Sanchez, Ramirez, Torres, Flores,
+    Rivera, Gomez, Diaz, Cruz, Reyes, Morales, Gutierrez, Ortiz, Ramos, Castillo, Jimenez, Vargas, Mendoza,
+    Ruiz, Alvarez, Herrera, Medina, Aguilar, Castro, Vasquez, Romero, Moreno, Guzman, Soto, Silva, Salazar,
+    Delgado, Rojas, Navarro, Campos, Fuentes, Ibarra, Quintero, Valdez, Zamora]
+  asian: [Nguyen, Kim, Chen, Patel, Wang, Li, Singh, Tran, Park, Lee, Yang, Wong, Le, Shah, Khan, Gupta, Nakamura,
+    Tanaka, Sato, Cho, Choi, Pham, Huang, Lin, Liu, Zhang, Reddy, Sharma, Joshi, Mehta, Ahmed, Hussain, Ali,
+    Yamamoto, Watanabe, Lim, Chang, Chu, Vu, Dang]
+  other: [Begay, Yazzie, Tsosie, Kealoha, Nakoa, Kahale, Silvers, Whitehorse, Redcloud, Haddad, Aziz, Nasser,
+    Khoury, Mansour, Sahin, Demir, Petrov, Ivanov, Kovac, Horvat]
+traits:
+  # Neutral descriptors. Each persona gets two temperament traits and one communication style.
+  temperament: [practical, curious, cautious, outgoing, reserved, patient, impatient, skeptical, optimistic,
+    pessimistic, easygoing, stubborn, thoughtful, impulsive, generous, frugal, ambitious, content, anxious,
+    confident, private, sociable, methodical, adaptable, competitive, loyal, independent, community-minded]
+  style: [speaks plainly, asks a lot of questions, prefers facts to stories, tells stories from daily life,
+    keeps remarks short, explains at length, uses humor, is slow to take a side, changes the subject often,
+    listens before speaking, argues for the sake of it, defers to people with more experience]
+  source: [local news, national television news, social media, talk radio, newspapers, friends and family,
+    coworkers, church or community groups, online forums, podcasts, a mix of sources, little news at all]
+occupations:
+  services: [bookkeeper, bank teller, insurance agent, property manager, logistics coordinator, call center
+    agent, claims adjuster, delivery driver, janitor, hair stylist, office administrator, security guard]
+  professional: [software developer, accountant, civil engineer, marketing manager, lawyer, data analyst,
+    architect, consultant, financial planner, graphic designer, pharmacist, project manager]
+  manufacturing: [machinist, assembly line worker, welder, quality inspector, forklift operator, plant
+    supervisor, electrician, tool and die maker, packaging operator, maintenance technician]
+  construction: [carpenter, roofer, plumber, site foreman, heavy equipment operator, drywall installer,
+    concrete finisher, electrician, general contractor, surveyor]
+  health_education: [registered nurse, teacher, home health aide, medical assistant, school administrator,
+    physical therapist, teaching assistant, lab technician, social worker, professor, dental hygienist]
+  retail_hospitality: [cashier, store manager, line cook, server, hotel front desk clerk, bartender,
+    restaurant manager, stock clerk, sales associate, barista]
+  energy_agriculture: [farm manager, ranch hand, oilfield worker, lineworker, grain elevator operator,
+    wind turbine technician, mine equipment operator, crop advisor, orchard worker, pipeline inspector]
+  public: [city clerk, police officer, firefighter, postal worker, public works crew member, county
+    caseworker, school bus driver, park ranger, court clerk, transit operator]
+retired_label: [retired]
+unemployed_label: [between jobs]
+out_of_lf_label: [full-time caregiver, student, not currently working, on disability leave]

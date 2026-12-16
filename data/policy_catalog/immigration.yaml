@@ -1,0 +1,602 @@
+# immigration: 11 entries (connected world mode only; hidden in isolated mode through StaticData.for_mode)
+- id: imm_raise_admissions
+  name: Raise legal immigration
+  description: Doubles permanent legal admissions to 0.6% of population a year.
+  domain: immigration
+  lever_changes:
+  - lever_id: imm_admissions
+    op: set
+    value: 0.6
+    phase_in_years: 2
+  party_support:
+    R: 0.12
+    D: 0.6
+    L: 0.5
+  faction_support:
+    R_POP: 0.03
+    R_FISC: 0.15
+    R_BIZ: 0.6
+    R_SOC: 0.15
+    D_PROG: 0.85
+    D_LIB: 0.75
+    D_MOD: 0.5
+    L_MIN: 0.55
+    L_ANCAP: 0.8
+    L_PRAG: 0.6
+  support_sources:
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, public opinion on immigration (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  - title: Gallup, immigration and trade attitudes (annual surveys)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: population_millions
+    direction: up
+    magnitude_range:
+    - 1.0
+    - 6.0
+    lag_years: 10
+    source: National Academies of Sciences, Engineering, and Medicine 2017, The Economic and Fiscal Consequences of Immigration
+  - metric: net_migration_rate
+    direction: up
+    magnitude_range:
+    - 1.0
+    - 3.5
+    lag_years: 1
+    source: National Academies of Sciences, Engineering, and Medicine 2017, The Economic and Fiscal Consequences of Immigration
+  - metric: gdp_per_capita
+    direction: mixed
+    magnitude_range:
+    - -0.3
+    - 0.6
+    lag_years: 10
+    source: National Academies of Sciences, Engineering, and Medicine 2017, The Economic and Fiscal Consequences of Immigration
+  constitutional_tags: []
+- id: imm_cut_admissions
+  name: Reduce legal immigration
+  description: Cuts permanent legal admissions to 0.15% of population a year.
+  domain: immigration
+  lever_changes:
+  - lever_id: imm_admissions
+    op: set
+    value: 0.15
+    phase_in_years: 2
+  party_support:
+    R: 0.55
+    D: 0.1
+    L: 0.05
+  faction_support:
+    R_POP: 0.85
+    R_FISC: 0.55
+    R_BIZ: 0.25
+    R_SOC: 0.7
+    D_PROG: 0.08
+    D_LIB: 0.1
+    D_MOD: 0.15
+    L_MIN: 0.1
+    L_ANCAP: 0.05
+    L_PRAG: 0.2
+  support_sources:
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, public opinion on immigration (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  - title: Gallup, immigration and trade attitudes (annual surveys)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: net_migration_rate
+    direction: down
+    magnitude_range:
+    - 0.5
+    - 2.0
+    lag_years: 1
+    source: National Academies of Sciences, Engineering, and Medicine 2017, The Economic and Fiscal Consequences of Immigration
+  - metric: population_millions
+    direction: down
+    magnitude_range:
+    - 0.5
+    - 3.0
+    lag_years: 10
+    source: National Academies of Sciences, Engineering, and Medicine 2017, The Economic and Fiscal Consequences of Immigration
+  - metric: gdp_per_capita
+    direction: mixed
+    magnitude_range:
+    - -0.6
+    - 0.3
+    lag_years: 10
+    source: National Academies of Sciences, Engineering, and Medicine 2017, The Economic and Fiscal Consequences of Immigration
+  constitutional_tags: []
+- id: imm_package_reform
+  name: Admissions, enforcement and legal status package
+  description: Raises admissions by 0.2 points of population, adds 15 points of enforcement and opens a path to legal status for 25 more points.
+  domain: immigration
+  lever_changes:
+  - lever_id: imm_admissions
+    op: add
+    value: 0.2
+    phase_in_years: 2
+  - lever_id: imm_border_enforcement
+    op: add
+    value: 15
+    phase_in_years: 1
+  - lever_id: imm_legal_status_path
+    op: add
+    value: 25
+    phase_in_years: 2
+  party_support:
+    R: 0.2
+    D: 0.45
+    L: 0.35
+  faction_support:
+    R_POP: 0.1
+    R_FISC: 0.2
+    R_BIZ: 0.45
+    R_SOC: 0.25
+    D_PROG: 0.5
+    D_LIB: 0.65
+    D_MOD: 0.75
+    L_MIN: 0.3
+    L_ANCAP: 0.3
+    L_PRAG: 0.55
+  support_sources:
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, public opinion on immigration (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  - title: Gallup, immigration and trade attitudes (annual surveys)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: net_migration_rate
+    direction: mixed
+    magnitude_range:
+    - -0.5
+    - 1.5
+    lag_years: 2
+    source: National Academies of Sciences, Engineering, and Medicine 2017, The Economic and Fiscal Consequences of Immigration
+  - metric: revenue
+    direction: up
+    magnitude_range:
+    - 0.0
+    - 0.2
+    lag_years: 3
+    source: Congressional Budget Office 2013 cost estimate for S. 744, small net revenue gain
+  constitutional_tags: []
+- id: imm_skill_based_selection
+  name: Skill-based selection
+  description: Raises the share of admissions chosen by education, occupation or job offer to 60%.
+  domain: immigration
+  lever_changes:
+  - lever_id: imm_skill_priority
+    op: set
+    value: 60
+    phase_in_years: 3
+  party_support:
+    R: 0.4
+    D: 0.35
+    L: 0.55
+  faction_support:
+    R_POP: 0.35
+    R_FISC: 0.5
+    R_BIZ: 0.8
+    R_SOC: 0.3
+    D_PROG: 0.15
+    D_LIB: 0.4
+    D_MOD: 0.7
+    L_MIN: 0.55
+    L_ANCAP: 0.5
+    L_PRAG: 0.85
+  support_sources:
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, public opinion on immigration (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: gdp_per_capita
+    direction: up
+    magnitude_range:
+    - 0.0
+    - 0.5
+    lag_years: 10
+    source: 'Hunt & Gauthier-Loiselle 2010, American Economic Journal: Macroeconomics'
+  - metric: revenue
+    direction: up
+    magnitude_range:
+    - 0.0
+    - 0.3
+    lag_years: 10
+    source: National Academies of Sciences, Engineering, and Medicine 2017, The Economic and Fiscal Consequences of Immigration
+  constitutional_tags: []
+- id: imm_family_priority
+  name: Family-based selection
+  description: Lowers the skill-selected share of admissions to 10%, keeping family and humanitarian categories.
+  domain: immigration
+  lever_changes:
+  - lever_id: imm_skill_priority
+    op: set
+    value: 10
+    phase_in_years: 3
+  party_support:
+    R: 0.1
+    D: 0.4
+    L: 0.1
+  faction_support:
+    R_POP: 0.05
+    R_FISC: 0.1
+    R_BIZ: 0.1
+    R_SOC: 0.3
+    D_PROG: 0.6
+    D_LIB: 0.45
+    D_MOD: 0.2
+    L_MIN: 0.1
+    L_ANCAP: 0.1
+    L_PRAG: 0.05
+  support_sources:
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, public opinion on immigration (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: revenue
+    direction: down
+    magnitude_range:
+    - 0.0
+    - 0.3
+    lag_years: 10
+    source: National Academies of Sciences, Engineering, and Medicine 2017, The Economic and Fiscal Consequences of Immigration
+  - metric: gdp_per_capita
+    direction: down
+    magnitude_range:
+    - 0.0
+    - 0.3
+    lag_years: 10
+    source: 'Hunt & Gauthier-Loiselle 2010, American Economic Journal: Macroeconomics'
+  constitutional_tags: []
+- id: imm_enforcement_surge
+  name: Border and interior enforcement surge
+  description: Adds 30 points of border and interior enforcement.
+  domain: immigration
+  lever_changes:
+  - lever_id: imm_border_enforcement
+    op: add
+    value: 30
+    phase_in_years: 1
+  party_support:
+    R: 0.7
+    D: 0.12
+    L: 0.1
+  faction_support:
+    R_POP: 0.95
+    R_FISC: 0.7
+    R_BIZ: 0.4
+    R_SOC: 0.85
+    D_PROG: 0.05
+    D_LIB: 0.1
+    D_MOD: 0.25
+    L_MIN: 0.2
+    L_ANCAP: 0.05
+    L_PRAG: 0.2
+  support_sources:
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, public opinion on immigration (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  - title: Gallup, immigration and trade attitudes (annual surveys)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: spending
+    direction: up
+    magnitude_range:
+    - 0.05
+    - 0.3
+    lag_years: 1
+    source: modeling assumption
+  - metric: net_migration_rate
+    direction: down
+    magnitude_range:
+    - 0.1
+    - 0.8
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags:
+  - fourth_amendment
+- id: imm_enforcement_reduce
+  name: Reduce interior enforcement
+  description: Lowers border and interior enforcement by 15 points.
+  domain: immigration
+  lever_changes:
+  - lever_id: imm_border_enforcement
+    op: add
+    value: -15
+    phase_in_years: 1
+  party_support:
+    R: 0.03
+    D: 0.35
+    L: 0.4
+  faction_support:
+    R_POP: 0.0
+    R_FISC: 0.1
+    R_BIZ: 0.3
+    R_SOC: 0.05
+    D_PROG: 0.65
+    D_LIB: 0.45
+    D_MOD: 0.2
+    L_MIN: 0.45
+    L_ANCAP: 0.7
+    L_PRAG: 0.35
+  support_sources:
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Pew Research Center, public opinion on immigration (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: spending
+    direction: down
+    magnitude_range:
+    - 0.02
+    - 0.15
+    lag_years: 1
+    source: modeling assumption
+  - metric: net_migration_rate
+    direction: up
+    magnitude_range:
+    - 0.1
+    - 0.6
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags:
+  - fourth_amendment
+- id: imm_legal_status_path
+  name: Path to legal status for long-term residents without authorization
+  description: Raises the availability of legal status and work rights to 60.
+  domain: immigration
+  lever_changes:
+  - lever_id: imm_legal_status_path
+    op: set
+    value: 60
+    phase_in_years: 2
+  party_support:
+    R: 0.1
+    D: 0.7
+    L: 0.35
+  faction_support:
+    R_POP: 0.05
+    R_FISC: 0.1
+    R_BIZ: 0.5
+    R_SOC: 0.1
+    D_PROG: 0.9
+    D_LIB: 0.8
+    D_MOD: 0.6
+    L_MIN: 0.3
+    L_ANCAP: 0.5
+    L_PRAG: 0.45
+  support_sources:
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, public opinion on immigration (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  - title: Gallup, immigration and trade attitudes (annual surveys)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: revenue
+    direction: up
+    magnitude_range:
+    - 0.02
+    - 0.15
+    lag_years: 3
+    source: Congressional Budget Office 2013 cost estimate for S. 744, small net revenue gain
+  - metric: spending
+    direction: up
+    magnitude_range:
+    - 0.01
+    - 0.1
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: []
+- id: imm_end_status_programs
+  name: End programs granting legal status
+  description: Closes legal status and work-permit programs for residents without authorization.
+  domain: immigration
+  lever_changes:
+  - lever_id: imm_legal_status_path
+    op: set
+    value: 5
+    phase_in_years: 1
+  party_support:
+    R: 0.6
+    D: 0.05
+    L: 0.1
+  faction_support:
+    R_POP: 0.9
+    R_FISC: 0.55
+    R_BIZ: 0.3
+    R_SOC: 0.75
+    D_PROG: 0.02
+    D_LIB: 0.05
+    D_MOD: 0.1
+    L_MIN: 0.2
+    L_ANCAP: 0.1
+    L_PRAG: 0.15
+  support_sources:
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, public opinion on immigration (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: revenue
+    direction: down
+    magnitude_range:
+    - 0.01
+    - 0.1
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: []
+- id: imm_restrict_benefits
+  name: Waiting period and limits on benefits for new residents
+  description: Limits new residents' access to public programs.
+  domain: immigration
+  lever_changes:
+  - lever_id: imm_benefit_access
+    op: set
+    value: 5
+    phase_in_years: 2
+  party_support:
+    R: 0.65
+    D: 0.12
+    L: 0.35
+  faction_support:
+    R_POP: 0.85
+    R_FISC: 0.8
+    R_BIZ: 0.45
+    R_SOC: 0.65
+    D_PROG: 0.05
+    D_LIB: 0.15
+    D_MOD: 0.3
+    L_MIN: 0.6
+    L_ANCAP: 0.65
+    L_PRAG: 0.5
+  support_sources:
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, public opinion on immigration (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: spending
+    direction: down
+    magnitude_range:
+    - 0.1
+    - 0.6
+    lag_years: 3
+    source: National Academies of Sciences, Engineering, and Medicine 2017, The Economic and Fiscal Consequences of Immigration
+  constitutional_tags: []
+- id: imm_expand_benefits
+  name: Expand benefit access for new residents
+  description: Gives new residents faster and fuller access to public programs.
+  domain: immigration
+  lever_changes:
+  - lever_id: imm_benefit_access
+    op: set
+    value: 45
+    phase_in_years: 2
+  party_support:
+    R: 0.05
+    D: 0.55
+    L: 0.05
+  faction_support:
+    R_POP: 0.03
+    R_FISC: 0.02
+    R_BIZ: 0.15
+    R_SOC: 0.1
+    D_PROG: 0.85
+    D_LIB: 0.7
+    D_MOD: 0.4
+    L_MIN: 0.05
+    L_ANCAP: 0.05
+    L_PRAG: 0.05
+  support_sources:
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, public opinion on immigration (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: spending
+    direction: up
+    magnitude_range:
+    - 0.1
+    - 0.6
+    lag_years: 3
+    source: National Academies of Sciences, Engineering, and Medicine 2017, The Economic and Fiscal Consequences of Immigration
+  constitutional_tags: []

@@ -1,0 +1,358 @@
+- id: edu_k12_public_system
+  name: Establish public K-12 funding
+  description: Funds public primary and secondary schools at 3.5 percent of GDP, supported by a modest payroll tax.
+  domain: education
+  lever_changes:
+  - {lever_id: edu_k12_public_funding, op: add, value: 3.5, phase_in_years: 3}
+  - {lever_id: tax_payroll, op: add, value: 1.5, phase_in_years: 3}
+  party_support: {R: 0.55, D: 0.9, L: 0.1}
+  faction_support: {R_POP: 0.5, R_FISC: 0.5, R_BIZ: 0.6, R_SOC: 0.55, D_PROG: 0.95, D_LIB: 0.95, D_MOD: 0.9, L_MIN: 0.1, L_ANCAP: 0.0, L_PRAG: 0.2}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'Education Next: The year in public opinion on K-12 education policy', url: 'https://www.educationnext.org/the-year-in-public-opinion-on-u-s-k-12-education-policy/', note: ''}
+  expected_effects:
+  - metric: education_attainment
+    direction: up
+    magnitude_range: [10, 25]
+    lag_years: 12
+    source: Jackson, Johnson and Persico (2016), Quarterly Journal of Economics, school spending and adult outcomes
+  - metric: mobility
+    direction: up
+    magnitude_range: [3, 10]
+    lag_years: 15
+    source: Jackson, Johnson and Persico (2016), Quarterly Journal of Economics, school spending and adult outcomes
+  constitutional_tags: []
+- id: edu_k12_funding_boost
+  name: Increase K-12 funding
+  description: Raises public K-12 funding by about 0.8 percent of GDP, weighted toward high-poverty schools.
+  domain: education
+  lever_changes:
+  - {lever_id: edu_k12_public_funding, op: add, value: 0.8, phase_in_years: 3}
+  party_support: {R: 0.2, D: 0.85, L: 0.0}
+  faction_support: {R_POP: 0.25, R_FISC: 0.05, R_BIZ: 0.2, R_SOC: 0.2, D_PROG: 0.95, D_LIB: 0.9, D_MOD: 0.8, L_MIN: 0.0, L_ANCAP: 0.0, L_PRAG: 0.05}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'Education Next: The year in public opinion on K-12 education policy', url: 'https://www.educationnext.org/the-year-in-public-opinion-on-u-s-k-12-education-policy/', note: ''}
+  expected_effects:
+  - metric: education_attainment
+    direction: up
+    magnitude_range: [1, 4]
+    lag_years: 10
+    source: Jackson, Johnson and Persico (2016), Quarterly Journal of Economics, school spending and adult outcomes
+  - metric: deficit
+    direction: up
+    magnitude_range: [0.4, 0.9]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: []
+- id: edu_k12_funding_cut
+  name: Reduce K-12 funding
+  description: Cuts federal K-12 funding by 0.7 percent of GDP, shifting responsibility to local governments.
+  domain: education
+  lever_changes:
+  - {lever_id: edu_k12_public_funding, op: add, value: -0.7, phase_in_years: 2}
+  party_support: {R: 0.3, D: 0.0, L: 0.6}
+  faction_support: {R_POP: 0.2, R_FISC: 0.8, R_BIZ: 0.4, R_SOC: 0.3, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.02, L_MIN: 0.85, L_ANCAP: 0.9, L_PRAG: 0.55}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: education_attainment
+    direction: down
+    magnitude_range: [-4, -0.5]
+    lag_years: 10
+    source: Jackson, Johnson and Persico (2016), Quarterly Journal of Economics, school spending and adult outcomes
+  - metric: deficit
+    direction: down
+    magnitude_range: [-0.7, -0.3]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: []
+- id: edu_universal_vouchers
+  name: Universal school vouchers
+  description: Lets every student take public education funding to a private, charter or home school.
+  domain: education
+  lever_changes:
+  - {lever_id: edu_school_choice, op: set, value: 100, phase_in_years: 4}
+  party_support: {R: 0.75, D: 0.06, L: 0.85}
+  faction_support: {R_POP: 0.7, R_FISC: 0.8, R_BIZ: 0.8, R_SOC: 0.97, D_PROG: 0.0, D_LIB: 0.05, D_MOD: 0.15, L_MIN: 0.9, L_ANCAP: 0.95, L_PRAG: 0.95}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: 'Education Next: The year in public opinion on K-12 education policy', url: 'https://www.educationnext.org/the-year-in-public-opinion-on-u-s-k-12-education-policy/', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: education_quality
+    direction: mixed
+    magnitude_range: [-3, 5]
+    lag_years: 8
+    source: modeling assumption
+  - metric: mobility
+    direction: mixed
+    magnitude_range: [-2, 4]
+    lag_years: 12
+    source: modeling assumption
+  constitutional_tags: [first_amendment, federalism]
+- id: edu_targeted_vouchers
+  name: Targeted vouchers and education savings accounts
+  description: Offers vouchers or savings accounts to about a quarter of students, prioritizing low-income families and failing schools.
+  domain: education
+  lever_changes:
+  - {lever_id: edu_school_choice, op: add, value: 25, phase_in_years: 3}
+  party_support: {R: 0.72, D: 0.2, L: 0.7}
+  faction_support: {R_POP: 0.7, R_FISC: 0.75, R_BIZ: 0.75, R_SOC: 0.9, D_PROG: 0.05, D_LIB: 0.25, D_MOD: 0.4, L_MIN: 0.8, L_ANCAP: 0.85, L_PRAG: 0.85}
+  support_sources:
+  - {title: 'Education Next: The year in public opinion on K-12 education policy', url: 'https://www.educationnext.org/the-year-in-public-opinion-on-u-s-k-12-education-policy/', note: ''}
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: education_quality
+    direction: mixed
+    magnitude_range: [-1, 3]
+    lag_years: 8
+    source: modeling assumption
+  - metric: mobility
+    direction: mixed
+    magnitude_range: [-1, 3]
+    lag_years: 12
+    source: modeling assumption
+  constitutional_tags: [first_amendment]
+- id: edu_charter_expansion
+  name: Charter school expansion
+  description: Expands public charter schools and raises K-12 funding slightly.
+  domain: education
+  lever_changes:
+  - {lever_id: edu_school_choice, op: add, value: 20, phase_in_years: 3}
+  - {lever_id: edu_k12_public_funding, op: add, value: 0.2, phase_in_years: 3}
+  party_support: {R: 0.55, D: 0.35, L: 0.6}
+  faction_support: {R_POP: 0.5, R_FISC: 0.45, R_BIZ: 0.6, R_SOC: 0.55, D_PROG: 0.1, D_LIB: 0.35, D_MOD: 0.55, L_MIN: 0.55, L_ANCAP: 0.6, L_PRAG: 0.7}
+  support_sources:
+  - {title: 'Education Next: The year in public opinion on K-12 education policy', url: 'https://www.educationnext.org/the-year-in-public-opinion-on-u-s-k-12-education-policy/', note: ''}
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: education_quality
+    direction: mixed
+    magnitude_range: [-1, 3]
+    lag_years: 8
+    source: modeling assumption
+  constitutional_tags: []
+- id: edu_abolish_dept_education
+  name: Abolish national education department and block-grant schools
+  description: Ends federal education programs and returns control to the regions, with lower national funding and broader school choice.
+  domain: education
+  lever_changes:
+  - {lever_id: edu_k12_public_funding, op: add, value: -1.0, phase_in_years: 3}
+  - {lever_id: edu_school_choice, op: add, value: 30, phase_in_years: 3}
+  party_support: {R: 0.65, D: 0.0, L: 0.8}
+  faction_support: {R_POP: 0.65, R_FISC: 0.9, R_BIZ: 0.7, R_SOC: 0.85, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.0, L_MIN: 0.9, L_ANCAP: 0.95, L_PRAG: 0.75}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: deficit
+    direction: down
+    magnitude_range: [-1, -0.3]
+    lag_years: 2
+    source: modeling assumption
+  - metric: education_attainment
+    direction: mixed
+    magnitude_range: [-3, 2]
+    lag_years: 10
+    source: modeling assumption
+  constitutional_tags: [federalism, spending_power]
+- id: edu_free_public_college
+  name: Tuition-free public college
+  description: Funds tuition-free public college and university, paid for by higher top income taxes and a wealth tax.
+  domain: education
+  lever_changes:
+  - {lever_id: edu_higher_ed_subsidy, op: add, value: 1.5, phase_in_years: 4}
+  - {lever_id: tax_income_high, op: add, value: 4, phase_in_years: 4}
+  - {lever_id: tax_wealth, op: add, value: 1, phase_in_years: 4}
+  party_support: {R: 0.0, D: 0.5, L: 0.0}
+  faction_support: {R_POP: 0.0, R_FISC: 0.0, R_BIZ: 0.0, R_SOC: 0.0, D_PROG: 0.92, D_LIB: 0.55, D_MOD: 0.2, L_MIN: 0.0, L_ANCAP: 0.0, L_PRAG: 0.0}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: education_attainment
+    direction: up
+    magnitude_range: [3, 10]
+    lag_years: 10
+    source: modeling assumption
+  - metric: mobility
+    direction: up
+    magnitude_range: [1, 5]
+    lag_years: 15
+    source: modeling assumption
+  - metric: deficit
+    direction: up
+    magnitude_range: [0, 0.8]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [direct_tax]
+- id: edu_free_community_college
+  name: Tuition-free community college
+  description: Covers community college tuition and expands grants for low-income students.
+  domain: education
+  lever_changes:
+  - {lever_id: edu_higher_ed_subsidy, op: add, value: 0.4, phase_in_years: 3}
+  party_support: {R: 0.12, D: 0.72, L: 0.03}
+  faction_support: {R_POP: 0.15, R_FISC: 0.05, R_BIZ: 0.2, R_SOC: 0.1, D_PROG: 0.9, D_LIB: 0.85, D_MOD: 0.7, L_MIN: 0.03, L_ANCAP: 0.0, L_PRAG: 0.15}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'Education Next: The year in public opinion on K-12 education policy', url: 'https://www.educationnext.org/the-year-in-public-opinion-on-u-s-k-12-education-policy/', note: ''}
+  expected_effects:
+  - metric: education_attainment
+    direction: up
+    magnitude_range: [1, 4]
+    lag_years: 8
+    source: modeling assumption
+  - metric: deficit
+    direction: up
+    magnitude_range: [0.2, 0.5]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: []
+- id: edu_student_aid_cut
+  name: Reduce federal student aid
+  description: Cuts grants and subsidized lending for higher education.
+  domain: education
+  lever_changes:
+  - {lever_id: edu_higher_ed_subsidy, op: add, value: -0.3, phase_in_years: 2}
+  party_support: {R: 0.5, D: 0.01, L: 0.7}
+  faction_support: {R_POP: 0.4, R_FISC: 0.9, R_BIZ: 0.6, R_SOC: 0.35, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.02, L_MIN: 0.85, L_ANCAP: 0.9, L_PRAG: 0.6}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: education_attainment
+    direction: down
+    magnitude_range: [-3, -0.5]
+    lag_years: 8
+    source: modeling assumption
+  - metric: deficit
+    direction: down
+    magnitude_range: [-0.4, -0.1]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: []
+- id: edu_end_higher_ed_subsidy
+  name: End higher education subsidies
+  description: Eliminates public funding for colleges, grants and tuition relief.
+  domain: education
+  lever_changes:
+  - {lever_id: edu_higher_ed_subsidy, op: set, value: 0, phase_in_years: 3}
+  party_support: {R: 0.28, D: 0.0, L: 0.85}
+  faction_support: {R_POP: 0.15, R_FISC: 0.6, R_BIZ: 0.4, R_SOC: 0.2, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.0, L_MIN: 0.95, L_ANCAP: 0.98, L_PRAG: 0.8}
+  support_sources:
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: education_attainment
+    direction: down
+    magnitude_range: [-8, -2]
+    lag_years: 10
+    source: modeling assumption
+  - metric: deficit
+    direction: down
+    magnitude_range: [-1, -0.2]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: []
+- id: edu_universal_prek
+  name: Universal pre-kindergarten
+  description: Funds free pre-kindergarten for all four-year-olds.
+  domain: education
+  lever_changes:
+  - {lever_id: edu_early_childhood, op: add, value: 0.5, phase_in_years: 3}
+  party_support: {R: 0.2, D: 0.8, L: 0.05}
+  faction_support: {R_POP: 0.25, R_FISC: 0.05, R_BIZ: 0.3, R_SOC: 0.2, D_PROG: 0.92, D_LIB: 0.88, D_MOD: 0.8, L_MIN: 0.05, L_ANCAP: 0.0, L_PRAG: 0.1}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'Education Next: The year in public opinion on K-12 education policy', url: 'https://www.educationnext.org/the-year-in-public-opinion-on-u-s-k-12-education-policy/', note: ''}
+  expected_effects:
+  - metric: education_attainment
+    direction: up
+    magnitude_range: [1, 4]
+    lag_years: 15
+    source: modeling assumption
+  - metric: participation
+    direction: up
+    magnitude_range: [0.2, 1]
+    lag_years: 3
+    source: modeling assumption
+  - metric: mobility
+    direction: up
+    magnitude_range: [1, 4]
+    lag_years: 18
+    source: modeling assumption
+  constitutional_tags: []
+- id: edu_universal_childcare
+  name: Universal childcare and early learning
+  description: Subsidizes childcare and early learning from infancy, partly funded by a payroll tax.
+  domain: education
+  lever_changes:
+  - {lever_id: edu_early_childhood, op: add, value: 1.2, phase_in_years: 4}
+  - {lever_id: tax_payroll, op: add, value: 1, phase_in_years: 4}
+  party_support: {R: 0.1, D: 0.62, L: 0.02}
+  faction_support: {R_POP: 0.1, R_FISC: 0.0, R_BIZ: 0.1, R_SOC: 0.05, D_PROG: 0.9, D_LIB: 0.75, D_MOD: 0.5, L_MIN: 0.02, L_ANCAP: 0.0, L_PRAG: 0.05}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: participation
+    direction: up
+    magnitude_range: [0.5, 2]
+    lag_years: 3
+    source: modeling assumption
+  - metric: education_attainment
+    direction: up
+    magnitude_range: [1, 4]
+    lag_years: 15
+    source: modeling assumption
+  constitutional_tags: []
+- id: edu_vocational_expansion
+  name: Expand vocational and technical education
+  description: Funds career and technical education and apprenticeship-linked schooling.
+  domain: education
+  lever_changes:
+  - {lever_id: edu_vocational, op: add, value: 0.3, phase_in_years: 3}
+  party_support: {R: 0.6, D: 0.6, L: 0.4}
+  faction_support: {R_POP: 0.7, R_FISC: 0.4, R_BIZ: 0.7, R_SOC: 0.55, D_PROG: 0.6, D_LIB: 0.6, D_MOD: 0.7, L_MIN: 0.3, L_ANCAP: 0.15, L_PRAG: 0.6}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: education_attainment
+    direction: up
+    magnitude_range: [1, 3]
+    lag_years: 8
+    source: modeling assumption
+  - metric: unemployment
+    direction: down
+    magnitude_range: [-0.4, 0]
+    lag_years: 5
+    source: modeling assumption
+  constitutional_tags: []
+- id: edu_funding_choice_compromise
+  name: Public K-12 funding with limited choice
+  description: Establishes public K-12 funding at 3.5 percent of GDP with a payroll tax and makes about 30 percent of students eligible for vouchers.
+  domain: education
+  lever_changes:
+  - {lever_id: edu_k12_public_funding, op: add, value: 3.5, phase_in_years: 3}
+  - {lever_id: tax_payroll, op: add, value: 1.5, phase_in_years: 3}
+  - {lever_id: edu_school_choice, op: add, value: 30, phase_in_years: 3}
+  party_support: {R: 0.5, D: 0.3, L: 0.35}
+  faction_support: {R_POP: 0.55, R_FISC: 0.45, R_BIZ: 0.55, R_SOC: 0.6, D_PROG: 0.25, D_LIB: 0.3, D_MOD: 0.4, L_MIN: 0.4, L_ANCAP: 0.3, L_PRAG: 0.5}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'Education Next: The year in public opinion on K-12 education policy', url: 'https://www.educationnext.org/the-year-in-public-opinion-on-u-s-k-12-education-policy/', note: ''}
+  expected_effects:
+  - metric: education_attainment
+    direction: up
+    magnitude_range: [8, 22]
+    lag_years: 12
+    source: Jackson, Johnson and Persico (2016), Quarterly Journal of Economics, school spending and adult outcomes
+  - metric: education_quality
+    direction: mixed
+    magnitude_range: [-2, 5]
+    lag_years: 8
+    source: modeling assumption
+  constitutional_tags: [first_amendment]

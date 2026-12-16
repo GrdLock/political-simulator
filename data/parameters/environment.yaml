@@ -1,0 +1,29 @@
+# Environment module. Emissions are log deviations from the baseline path; the baseline is flat because the exogenous
+# efficiency trend is constructed to offset baseline GDP growth (elasticity * trend growth).
+trend_growth: {value: 0.016, low: 0.016, high: 0.016, unit: "ln/yr", source: "modeling assumption (docs/ARCHITECTURE.md, engine rule 1)", notes: "Baseline GDP growth path."}
+tau_emissions: {value: 5.0, low: 3.0, high: 10.0, unit: years, source: "modeling assumption", notes: "Capital stock turnover in energy, transport and industry."}
+tau_quality: {value: 4.0, low: 2.0, high: 8.0, unit: years, source: "modeling assumption"}
+tau_nuclear: {value: 12.0, low: 8.0, high: 20.0, unit: years, source: "IEA 2019 Nuclear Power in a Clean Energy System (plant lead times 10-15 years); Lovering, Yip & Nordhaus 2016 (construction costs and delays)"}
+gdp_elasticity: {value: 0.7, low: 0.4, high: 1.0, unit: "-", source: "Stern 2004; Dasgupta et al. 2002 (income elasticity of CO2 in rich countries below one); IPCC AR6 WGIII ch.2"}
+carbon_gain: {value: 0.0035, low: 0.002, high: 0.005, unit: "ln per $/t at the origin", source: "Metcalf & Stock 2020 (European carbon taxes: small macro cost, 0-2%/yr reduction); Andersson 2019 (Sweden transport -6%); Pretis 2022; EMF-32 2018 scenarios (about -30% at $50-100)"}
+carbon_scale: {value: 120.0, low: 80.0, high: 200.0, unit: "$/t", source: "modeling assumption", notes: "Diminishing abatement at high prices."}
+clean_gain: {value: 0.6, low: 0.3, high: 1.0, unit: "ln per % GDP at the origin", source: "Bistline et al. 2023 (IRA emissions modeling, -32% to -42% by 2030 vs 2005); Jenkins et al. 2022 (REPEAT)", notes: "Subsidies are costlier per ton than a carbon price; cost shows up in the fiscal module."}
+clean_scale: {value: 0.7, low: 0.4, high: 1.2, unit: "% GDP", source: "modeling assumption"}
+fossil_gain: {value: 0.0015, low: 0.0005, high: 0.003, unit: "ln per index point at the origin", source: "Erickson & Lazarus 2014 (supply-side leakage); Kuchler & Fremstad; Greenstone"}
+fossil_scale: {value: 60.0, low: 40.0, high: 100.0, unit: "index", source: "modeling assumption"}
+nuclear_gain: {value: 0.0025, low: 0.001, high: 0.004, unit: "ln per index point at the origin", source: "Sovacool et al. 2020 (nuclear and carbon); Jenkins et al. 2018 (value of firm low-carbon power); Sovacool 2008"}
+nuclear_scale: {value: 60.0, low: 40.0, high: 100.0, unit: "index", source: "modeling assumption"}
+reg_gain: {value: 0.0030, low: 0.0015, high: 0.005, unit: "ln per index point at the origin", source: "Greenstone 2002 (Clean Air Act); Aldy & Pizer 2015; Fowlie, Holland & Mansur 2012"}
+reg_scale: {value: 50.0, low: 30.0, high: 80.0, unit: "index", source: "modeling assumption"}
+infra_gain: {value: 0.03, low: 0.0, high: 0.08, unit: "ln per % GDP at the origin", source: "Gillingham & Stock 2018 (transit and grid investments have modest abatement); Nelson et al. 2016 (public transit)"}
+infra_scale: {value: 1.5, low: 1.0, high: 3.0, unit: "% GDP", source: "modeling assumption"}
+q_reg: {value: 0.30, low: 0.15, high: 0.50, unit: "quality points per index point at the origin", source: "EPA 2011 (Benefits and Costs of the Clean Air Act 1990-2020); Chay & Greenstone 2003; Currie & Walker 2019"}
+q_reg_scale: {value: 60.0, low: 40.0, high: 100.0, unit: "index", source: "modeling assumption"}
+q_cons: {value: 0.15, low: 0.05, high: 0.30, unit: "quality points per index point at the origin", source: "Pimm et al. 2014 (species and protected areas); Naidoo et al. 2019; modeling assumption for scale"}
+q_cons_scale: {value: 60.0, low: 40.0, high: 100.0, unit: "index", source: "modeling assumption"}
+q_emis: {value: 10.0, low: 4.0, high: 18.0, unit: "quality points per ln unit of emissions", source: "Pope, Ezzati & Dockery 2009 (co-pollutants with combustion); Driscoll et al. 2015 (co-benefits of carbon standards)"}
+q_infra: {value: 1.5, low: 0.0, high: 3.0, unit: "quality points per % GDP at the origin", source: "ASCE 2021 infrastructure report card (water and wastewater); EPA water infrastructure needs surveys"}
+q_infra_scale: {value: 1.5, low: 1.0, high: 3.0, unit: "% GDP", source: "modeling assumption"}
+q_fossil: {value: 0.05, low: 0.01, high: 0.10, unit: "quality points per index point at the origin", source: "Currie & Walker 2019; Hill 2019 (local pollution from oil and gas development); Jacobsen 2019"}
+q_fossil_scale: {value: 60.0, low: 40.0, high: 100.0, unit: "index", source: "modeling assumption"}
+q_gdp: {value: 3.0, low: 1.0, high: 6.0, unit: "quality points per ln of GDP above trend", source: "Grossman & Krueger 1995 (environmental Kuznets curve; scale effect in the short run); Stern 2004"}

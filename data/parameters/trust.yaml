@@ -1,0 +1,38 @@
+# Trust and approval module. Points are percentage points on the 0-100 scales.
+trend_growth: {value: 0.016, low: 0.016, high: 0.016, unit: "ln/yr", source: "modeling assumption (docs/ARCHITECTURE.md, engine rule 1)", notes: "Median income growth path; only growth above or below it counts as change."}
+tau_ref: {value: 1.5, low: 1.0, high: 2.0, unit: years, source: "Healy & Malhotra 2009; Achen & Bartels 2016 (voters weight recent outcomes); task brief: 12-24 month memory"}
+tau_trust: {value: 4.0, low: 2.0, high: 8.0, unit: years, source: "Hetherington 1998; Citrin & Stoker 2018 (trust is persistent); modeling assumption", notes: "Slow partial adjustment; includes mean reversion toward the level the drivers imply."}
+tau_approval: {value: 0.5, low: 0.25, high: 1.0, unit: years, source: "Erikson, MacKuen & Stimson 2002 (The Macro Polity); modeling assumption"}
+squash: {value: 35.0, low: 25.0, high: 50.0, unit: points, source: "modeling assumption", notes: "tanh squash on summed drivers keeps approval and trust off the extremes."}
+t_income_change: {value: 40.0, low: 15.0, high: 80.0, unit: "pts per ln unit of income vs reference", source: "Hibbs 1987 (bread and peace); Healy & Malhotra 2013"}
+t_unemp_change: {value: 2.0, low: 0.8, high: 4.0, unit: "pts per pp vs reference", source: "Lewis-Beck & Stegmaier 2000; Citrin & Luks 2001"}
+t_infl_change: {value: 1.5, low: 0.5, high: 3.0, unit: "pts per pp vs reference", source: "Di Tella & MacCulloch 2005; Wlezien 2005"}
+t_crime_change: {value: 15.0, low: 5.0, high: 30.0, unit: "pts per ln unit of violent crime vs reference", source: "Gallup crime and confidence surveys; modeling assumption"}
+t_services_change: {value: 4.0, low: 1.0, high: 8.0, unit: "pts per unit services vs reference", source: "Van Ryzin 2011 (outcomes and trust in government); modeling assumption", notes: "Services composite = mean of health outcomes and education quality deviations in units of their normalization scales."}
+t_income_level: {value: 10.0, low: 3.0, high: 20.0, unit: "pts per ln unit of income vs baseline path", source: "OECD Trust in Government 2017; Algan et al. 2017 (crisis and trust)"}
+t_unemp_level: {value: 0.8, low: 0.3, high: 1.5, unit: "pts per pp", source: "Algan, Guriev, Papaioannou & Passari 2017; Foster & Frieden 2017"}
+t_infl_level: {value: 0.7, low: 0.2, high: 1.5, unit: "pts per pp of inflation deviation", source: "Di Tella & MacCulloch 2005 (misery index); modeling assumption"}
+t_crime_level: {value: 5.0, low: 1.0, high: 12.0, unit: "pts per ln unit", source: "modeling assumption; Pew 2019 trust drivers"}
+t_services_level: {value: 3.0, low: 1.0, high: 6.0, unit: "pts per unit services", source: "Van Ryzin 2011; modeling assumption"}
+t_transparency: {value: 0.12, low: 0.0, high: 0.25, unit: "pts per index point at the origin", source: "Grimmelikhuijsen et al. 2013 (transparency effects on trust small and sometimes negative); Porumbescu 2017; Transparency International CPI correlates"}
+t_transparency_scale: {value: 60.0, low: 40.0, high: 100.0, unit: "index", source: "modeling assumption"}
+t_shutdown: {value: 3.0, low: 1.0, high: 6.0, unit: points, source: "Gallup 2013 shutdown trust and approval drop; Pew 2013-2019 surveys"}
+t_gridlock: {value: 0.08, low: 0.0, high: 0.2, unit: "pts per bill that died in 12 months", source: "Binder 2003 (gridlock and public evaluation); modeling assumption"}
+a_income_change: {value: 120.0, low: 50.0, high: 200.0, unit: "pts per ln unit of income vs reference", source: "Hibbs 2000 (bread and peace); Erikson 2002; Fair 1978; Healy & Malhotra 2009"}
+a_unemp_change: {value: 3.0, low: 1.5, high: 5.0, unit: "pts per pp vs reference", source: "Mueller 1970; Lewis-Beck & Stegmaier 2000; Erikson, MacKuen & Stimson 2002"}
+a_infl_change: {value: 2.5, low: 1.0, high: 4.5, unit: "pts per pp vs reference", source: "Mueller 1970; Wlezien 2005; Di Tella & MacCulloch 2005"}
+a_crime_change: {value: 25.0, low: 8.0, high: 50.0, unit: "pts per ln unit vs reference", source: "Gallup crime perceptions; Hetherington; modeling assumption"}
+a_services_change: {value: 8.0, low: 2.0, high: 14.0, unit: "pts per unit services vs reference", source: "modeling assumption"}
+a_income_level: {value: 25.0, low: 10.0, high: 50.0, unit: "pts per ln unit vs baseline path", source: "Erikson et al. 2002; modeling assumption"}
+a_unemp_level: {value: 1.5, low: 0.7, high: 2.5, unit: "pts per pp", source: "Mueller 1970; Erikson et al. 2002"}
+a_infl_level: {value: 1.0, low: 0.4, high: 2.0, unit: "pts per pp of inflation deviation", source: "Mueller 1970; Wlezien 2005"}
+a_crime_level: {value: 8.0, low: 2.0, high: 15.0, unit: "pts per ln unit", source: "modeling assumption"}
+a_services_level: {value: 6.0, low: 2.0, high: 10.0, unit: "pts per unit services", source: "modeling assumption"}
+honeymoon: {value: 1.0, low: 0.0, high: 3.0, unit: points, source: "Brace & Hinckley 1991 (Follow the Leader: presidential honeymoon); Stimson 1976", notes: "Decays with a nine-month time constant after each four-year term starts."}
+honeymoon_decay_months: {value: 9.0, low: 4.0, high: 18.0, unit: months, source: "Brace & Hinckley 1991"}
+fatigue: {value: 1.0, low: 0.0, high: 3.0, unit: "points over a term", source: "Stimson 1976 (cost of ruling); Nannestad & Paldam 1994", notes: "Linear decline across the term."}
+term_months: {value: 48.0, low: 48.0, high: 48.0, unit: months, source: "US-style constitution (data/constitution.md): four-year presidential term"}
+a_shutdown: {value: 6.0, low: 2.0, high: 10.0, unit: points, source: "Gallup 2013 and 2018-19 shutdown approval changes; Pew 2019"}
+a_gridlock: {value: 0.15, low: 0.0, high: 0.4, unit: "pts per bill that died in 12 months", source: "Binder 2003; modeling assumption"}
+a_laws: {value: 0.05, low: 0.0, high: 0.15, unit: "pts per law enacted in 12 months", source: "Mayhew 1991; Lebo & Cassino 2007; modeling assumption"}
+gov_scale: {value: 20.0, low: 10.0, high: 40.0, unit: count, source: "modeling assumption", notes: "Saturation of governance-signal effects."}

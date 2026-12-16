@@ -1,0 +1,25 @@
+countries:
+  R: {name: Country R, party_name: Republicans, color: "#D64545"}
+  D: {name: Country D, party_name: Democrats, color: "#3B6FD6"}
+  L: {name: Country L, party_name: Libertarians, color: "#E3B23C"}
+calendar:            # month-of-year, 1-12
+  discussion_months: [3, 9]
+  poll_months: [3, 6, 9, 12]
+  budget_month: 9
+  election_month: 11
+  inauguration_month: 1
+  score_months: [3, 6, 9, 12]     # live chart; the December snapshot is the yearly one
+legislature:
+  drafts_per_year: 14              # most die in committee
+  floor_bills_per_year: 8
+  contested_margin: 0.12           # |pre-score - 0.5| below this calls the LLM
+  max_llm_votes_per_floor_vote: 8  # batched; remaining contested members use the pre-score
+  rationale_sample: 4
+  implementation_lag_months: 3
+  override_share: 0.6667
+  committees: [ways_means, appropriations, health, judiciary, commerce_labor, energy_environment, education, rules]
+judiciary: {seats: 9, cert_votes: 4, base_challenge_probability: 0.12, tagged_challenge_probability: 0.45}
+elections: {house_years: 2, senate_years: 6, president_years: 4, president_max_terms: 2}
+executive: {max_orders_per_year: 1}
+population: {town_hall_size: 6, discussion_groups_per_round: 4, poll_batch_size: 10, posts_kept_in_state: 200}
+snapshots: {every_months: 3}

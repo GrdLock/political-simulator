@@ -1,0 +1,30 @@
+# A profile picks which model answers each kind of question. `local` sends everything to Ollama on this computer (default).
+# `plan` uses a signed-in subscription and its usage limits. `api` needs a key in .env and is billed. `mock` uses no AI.
+models:
+  sonnet: claude-sonnet-5-5
+  haiku: claude-haiku-5-5
+  local: qwen3.5:9b        # best fit measured on an RTX 3080 10GB (~60 tok/s, 5.9 GB). Lighter: qwen3.5:4b (~80 tok/s, 3.4 GB)
+tiers:               # purpose -> tier
+  citizen_chatter: local
+  citizen_vote: haiku
+  poll_response: haiku
+  legislator_vote: haiku
+  committee_amendment: haiku
+  leader_strategy: sonnet
+  president: sonnet
+  bill_drafting: sonnet
+  bill_compiler: sonnet
+  justice_opinion: sonnet
+  persona_generation: sonnet
+profiles:            # tier -> provider
+  local: {local: ollama, haiku: ollama, sonnet: ollama}
+  plan: {local: ollama, haiku: claude_cli, sonnet: claude_cli}
+  api: {local: ollama, haiku: anthropic, sonnet: anthropic}
+  mock: {local: mock, haiku: mock, sonnet: mock}
+concurrency: {anthropic: 24, claude_cli: 6, ollama: 2}
+ollama: {num_ctx: 8192, keep_alive: 30m, timeout_s: 120, think: false}
+claude_cli: {effort: low, timeout_s: 120, max_calls_per_run: 2500}
+budget: {usd_hard_cap_per_run: 75, usd_warn_at: 50}   # API list-price equivalent for plan/api providers
+pricing:             # USD per million tokens
+  claude-sonnet-5-5: {input: 2.0, output: 10.0, cache_read: 0.10, cache_write: 2.5}
+  claude-haiku-5-5: {input: 0.10, output: 0.50, cache_read: 0.01, cache_write: 0.125}

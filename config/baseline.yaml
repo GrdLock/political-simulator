@@ -1,0 +1,56 @@
+# The minimal neutral state. Identical for all three countries.
+electorate: {R: 0.35, D: 0.35, L: 0.12, I: 0.18}   # reference mix used only to calibrate household traits
+# Isolated mode: everyone belongs to the governing party. Connected mode and Open Mode start from this mix, the same
+# size in every country. Modeling assumption.
+home_majority: {home: 0.50, other: 0.17, independent: 0.16}
+population_millions: 100
+start_date: "2025-01-01"
+metrics:
+  gdp_per_capita: 60000
+  gdp_growth: 1.6
+  median_income: 52000
+  unemployment: 5.0
+  job_growth: 0.7
+  inflation_deviation: 0.0
+  business_formation: 100
+  life_expectancy: 75.0
+  coverage_rate: 58
+  health_cost_per_capita: 7500
+  health_outcomes: 55
+  life_satisfaction: 6.2
+  trust_in_government: 40
+  approval: 50
+  violent_crime: 420
+  property_crime: 2300
+  incarceration_rate: 450
+  recidivism: 60
+  poverty_rate: 19
+  gini: 0.46
+  mobility: 42
+  education_attainment: 52
+  civil_liberties: 70
+  economic_freedom: 78
+  debt_to_gdp: 40
+  deficit: 1.44          # = (1.6% growth + 2% inflation) x 40% debt, which holds the debt ratio steady
+  emissions: 15.5
+  environmental_quality: 52
+  inflation: 2.0
+  policy_rate: 4.0
+  housing_cost_index: 100
+  output_gap: 0.0
+  tfp_index: 100
+  participation: 62.5
+  real_wage_index: 100
+  revenue: 5.36
+  spending: 6.8
+  interest_cost: 1.45
+  bond_rate: 3.6
+  education_quality: 50
+  top_decile_share: 34
+  # connected world mode only
+  population_millions: 100
+  net_migration_rate: 0
+  exports_gdp: 12
+  imports_gdp: 12
+  trade_balance: 0
+  foreign_relations: 20

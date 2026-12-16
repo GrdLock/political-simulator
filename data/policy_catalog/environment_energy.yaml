@@ -1,0 +1,372 @@
+- id: env_clean_energy_credits
+  name: Clean energy tax credits
+  description: Expands tax credits and grants for renewables, storage, efficiency and electric vehicles.
+  domain: environment_energy
+  lever_changes:
+  - {lever_id: energy_clean_subsidy, op: add, value: 0.4, phase_in_years: 3}
+  party_support: {R: 0.12, D: 0.88, L: 0.03}
+  faction_support: {R_POP: 0.1, R_FISC: 0.0, R_BIZ: 0.2, R_SOC: 0.1, D_PROG: 0.95, D_LIB: 0.9, D_MOD: 0.85, L_MIN: 0.0, L_ANCAP: 0.0, L_PRAG: 0.08}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'Pew Research Center (2024): How Americans view climate change and policies', url: 'https://www.pewresearch.org/science/2024/12/09/how-americans-view-climate-change-and-policies-to-address-the-issue/', note: ''}
+  expected_effects:
+  - metric: emissions
+    direction: down
+    magnitude_range: [-1.5, -0.4]
+    lag_years: 8
+    source: modeling assumption
+  - metric: deficit
+    direction: up
+    magnitude_range: [0.2, 0.5]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: []
+- id: env_green_new_deal
+  name: Large-scale decarbonization program
+  description: Combines large clean energy investment, tighter environmental rules, reduced fossil development and nuclear support, funded by higher top income taxes.
+  domain: environment_energy
+  lever_changes:
+  - {lever_id: energy_clean_subsidy, op: add, value: 1.2, phase_in_years: 5}
+  - {lever_id: env_regulation, op: add, value: 25, phase_in_years: 5}
+  - {lever_id: energy_fossil_support, op: add, value: -25, phase_in_years: 5}
+  - {lever_id: energy_nuclear_support, op: add, value: 10, phase_in_years: 5}
+  - {lever_id: tax_income_high, op: add, value: 5, phase_in_years: 5}
+  party_support: {R: 0.0, D: 0.4, L: 0.02}
+  faction_support: {R_POP: 0.0, R_FISC: 0.0, R_BIZ: 0.0, R_SOC: 0.0, D_PROG: 0.95, D_LIB: 0.45, D_MOD: 0.1, L_MIN: 0.0, L_ANCAP: 0.0, L_PRAG: 0.0}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'Pew Research Center (2024): How Americans view climate change and policies', url: 'https://www.pewresearch.org/science/2024/12/09/how-americans-view-climate-change-and-policies-to-address-the-issue/', note: ''}
+  expected_effects:
+  - metric: emissions
+    direction: down
+    magnitude_range: [-6, -2.5]
+    lag_years: 10
+    source: modeling assumption
+  - metric: gdp_growth
+    direction: mixed
+    magnitude_range: [-0.4, 0.3]
+    lag_years: 5
+    source: modeling assumption
+  - metric: environmental_quality
+    direction: up
+    magnitude_range: [8, 18]
+    lag_years: 10
+    source: modeling assumption
+  constitutional_tags: [commerce_clause, spending_power]
+- id: env_carbon_tax_dividend
+  name: Carbon tax with household rebate
+  description: Prices carbon at 50 dollars per ton and returns revenue to households through a larger standard deduction.
+  domain: environment_energy
+  lever_changes:
+  - {lever_id: tax_carbon, op: add, value: 50, phase_in_years: 3}
+  - {lever_id: tax_standard_deduction, op: add, value: 3000, phase_in_years: 3}
+  party_support: {R: 0.08, D: 0.42, L: 0.15}
+  faction_support: {R_POP: 0.0, R_FISC: 0.15, R_BIZ: 0.15, R_SOC: 0.02, D_PROG: 0.4, D_LIB: 0.65, D_MOD: 0.7, L_MIN: 0.12, L_ANCAP: 0.0, L_PRAG: 0.4}
+  support_sources:
+  - {title: 'Pew Research Center (2024): How Americans view climate change and policies', url: 'https://www.pewresearch.org/science/2024/12/09/how-americans-view-climate-change-and-policies-to-address-the-issue/', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: emissions
+    direction: down
+    magnitude_range: [-2.5, -0.8]
+    lag_years: 6
+    source: modeling assumption
+  - metric: gdp_growth
+    direction: mixed
+    magnitude_range: [-0.2, 0.1]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [taxing_power]
+- id: env_carbon_tax_swap
+  name: Revenue-neutral carbon tax swap
+  description: Introduces a carbon price offset by lower income tax rates for low and middle earners.
+  domain: environment_energy
+  lever_changes:
+  - {lever_id: tax_carbon, op: add, value: 40, phase_in_years: 3}
+  - {lever_id: tax_income_low, op: add, value: -2, phase_in_years: 3}
+  - {lever_id: tax_income_mid, op: add, value: -2, phase_in_years: 3}
+  party_support: {R: 0.1, D: 0.3, L: 0.3}
+  faction_support: {R_POP: 0.0, R_FISC: 0.4, R_BIZ: 0.3, R_SOC: 0.02, D_PROG: 0.2, D_LIB: 0.4, D_MOD: 0.55, L_MIN: 0.4, L_ANCAP: 0.05, L_PRAG: 0.6}
+  support_sources:
+  - {title: 'Pew Research Center (2024): How Americans view climate change and policies', url: 'https://www.pewresearch.org/science/2024/12/09/how-americans-view-climate-change-and-policies-to-address-the-issue/', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: emissions
+    direction: down
+    magnitude_range: [-2, -0.6]
+    lag_years: 6
+    source: modeling assumption
+  - metric: economic_freedom
+    direction: mixed
+    magnitude_range: [-1, 1]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [taxing_power]
+- id: env_stringent_standards
+  name: Stricter air, water and emissions standards
+  description: Raises national standards for air, water, waste and emissions, with stronger enforcement.
+  domain: environment_energy
+  lever_changes:
+  - {lever_id: env_regulation, op: add, value: 30, phase_in_years: 3}
+  party_support: {R: 0.04, D: 0.85, L: 0.03}
+  faction_support: {R_POP: 0.03, R_FISC: 0.0, R_BIZ: 0.05, R_SOC: 0.03, D_PROG: 0.95, D_LIB: 0.9, D_MOD: 0.8, L_MIN: 0.02, L_ANCAP: 0.0, L_PRAG: 0.1}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'Pew Research Center (2024): How Americans view climate change and policies', url: 'https://www.pewresearch.org/science/2024/12/09/how-americans-view-climate-change-and-policies-to-address-the-issue/', note: ''}
+  expected_effects:
+  - metric: environmental_quality
+    direction: up
+    magnitude_range: [8, 20]
+    lag_years: 8
+    source: modeling assumption
+  - metric: emissions
+    direction: down
+    magnitude_range: [-2, -0.5]
+    lag_years: 6
+    source: modeling assumption
+  - metric: gdp_per_capita
+    direction: down
+    magnitude_range: [-1500, -200]
+    lag_years: 5
+    source: modeling assumption
+  constitutional_tags: [commerce_clause]
+- id: env_deregulation
+  name: Environmental rule rollback
+  description: Relaxes federal air, water and emissions standards and speeds permitting.
+  domain: environment_energy
+  lever_changes:
+  - {lever_id: env_regulation, op: add, value: -10, phase_in_years: 2}
+  party_support: {R: 0.85, D: 0.02, L: 0.55}
+  faction_support: {R_POP: 0.9, R_FISC: 0.95, R_BIZ: 0.95, R_SOC: 0.8, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.03, L_MIN: 0.8, L_ANCAP: 0.85, L_PRAG: 0.4}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: environmental_quality
+    direction: down
+    magnitude_range: [-8, -2]
+    lag_years: 6
+    source: modeling assumption
+  - metric: gdp_per_capita
+    direction: up
+    magnitude_range: [200, 1200]
+    lag_years: 4
+    source: modeling assumption
+  - metric: emissions
+    direction: up
+    magnitude_range: [0.2, 1]
+    lag_years: 5
+    source: modeling assumption
+  constitutional_tags: [commerce_clause, federalism]
+- id: env_abolish_epa
+  name: Eliminate federal environmental agency
+  description: Removes most federal environmental rulemaking, leaving enforcement to courts and the regions, and reduces land protections.
+  domain: environment_energy
+  lever_changes:
+  - {lever_id: env_regulation, op: add, value: -15, phase_in_years: 3}
+  - {lever_id: env_conservation, op: add, value: -15, phase_in_years: 3}
+  party_support: {R: 0.18, D: 0.0, L: 0.6}
+  faction_support: {R_POP: 0.2, R_FISC: 0.3, R_BIZ: 0.2, R_SOC: 0.1, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.0, L_MIN: 0.8, L_ANCAP: 0.95, L_PRAG: 0.55}
+  support_sources:
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: environmental_quality
+    direction: down
+    magnitude_range: [-18, -6]
+    lag_years: 6
+    source: modeling assumption
+  - metric: business_formation
+    direction: up
+    magnitude_range: [1, 6]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [federalism, takings]
+- id: env_expand_fossil_development
+  name: Expand oil, gas and coal development
+  description: Opens more public land to leasing and speeds permitting for fossil fuel production.
+  domain: environment_energy
+  lever_changes:
+  - {lever_id: energy_fossil_support, op: add, value: 35, phase_in_years: 2}
+  - {lever_id: env_regulation, op: add, value: -5, phase_in_years: 2}
+  party_support: {R: 0.95, D: 0.04, L: 0.5}
+  faction_support: {R_POP: 0.98, R_FISC: 0.9, R_BIZ: 0.98, R_SOC: 0.9, D_PROG: 0.0, D_LIB: 0.02, D_MOD: 0.1, L_MIN: 0.55, L_ANCAP: 0.5, L_PRAG: 0.4}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: 'Pew Research Center (2024): Views on energy development in the U.S.', url: 'https://www.pewresearch.org/science/2024/06/27/views-on-energy-development-in-the-u-s/', note: ''}
+  expected_effects:
+  - metric: emissions
+    direction: up
+    magnitude_range: [0.5, 2]
+    lag_years: 5
+    source: modeling assumption
+  - metric: gdp_per_capita
+    direction: up
+    magnitude_range: [100, 900]
+    lag_years: 5
+    source: modeling assumption
+  - metric: inflation_deviation
+    direction: down
+    magnitude_range: [-0.3, 0]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: []
+- id: env_restrict_fossil_leasing
+  name: Restrict fossil fuel leasing
+  description: Limits new public-land leasing and permitting for oil, gas and coal.
+  domain: environment_energy
+  lever_changes:
+  - {lever_id: energy_fossil_support, op: add, value: -25, phase_in_years: 3}
+  party_support: {R: 0.01, D: 0.78, L: 0.1}
+  faction_support: {R_POP: 0.0, R_FISC: 0.0, R_BIZ: 0.0, R_SOC: 0.0, D_PROG: 0.95, D_LIB: 0.85, D_MOD: 0.6, L_MIN: 0.12, L_ANCAP: 0.0, L_PRAG: 0.2}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'Pew Research Center (2024): How Americans view climate change and policies', url: 'https://www.pewresearch.org/science/2024/12/09/how-americans-view-climate-change-and-policies-to-address-the-issue/', note: ''}
+  expected_effects:
+  - metric: emissions
+    direction: down
+    magnitude_range: [-2, -0.5]
+    lag_years: 6
+    source: modeling assumption
+  - metric: gdp_per_capita
+    direction: down
+    magnitude_range: [-900, -100]
+    lag_years: 5
+    source: modeling assumption
+  constitutional_tags: []
+- id: env_nuclear_licensing_reform
+  name: Nuclear licensing reform
+  description: Streamlines licensing and approval for new nuclear reactors.
+  domain: environment_energy
+  lever_changes:
+  - {lever_id: energy_nuclear_support, op: add, value: 40, phase_in_years: 4}
+  party_support: {R: 0.72, D: 0.45, L: 0.7}
+  faction_support: {R_POP: 0.8, R_FISC: 0.8, R_BIZ: 0.85, R_SOC: 0.6, D_PROG: 0.2, D_LIB: 0.5, D_MOD: 0.7, L_MIN: 0.8, L_ANCAP: 0.75, L_PRAG: 0.75}
+  support_sources:
+  - {title: 'Pew Research Center (2024): Views on energy development in the U.S.', url: 'https://www.pewresearch.org/science/2024/06/27/views-on-energy-development-in-the-u-s/', note: ''}
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: emissions
+    direction: down
+    magnitude_range: [-1.5, -0.3]
+    lag_years: 12
+    source: modeling assumption
+  - metric: environmental_quality
+    direction: up
+    magnitude_range: [1, 4]
+    lag_years: 12
+    source: modeling assumption
+  constitutional_tags: []
+- id: env_nuclear_buildout
+  name: Nuclear construction support with clean energy credits
+  description: Adds direct support for nuclear construction alongside a smaller clean energy credit program.
+  domain: environment_energy
+  lever_changes:
+  - {lever_id: energy_nuclear_support, op: add, value: 30, phase_in_years: 4}
+  - {lever_id: energy_clean_subsidy, op: add, value: 0.3, phase_in_years: 4}
+  party_support: {R: 0.35, D: 0.55, L: 0.15}
+  faction_support: {R_POP: 0.35, R_FISC: 0.3, R_BIZ: 0.4, R_SOC: 0.3, D_PROG: 0.35, D_LIB: 0.65, D_MOD: 0.7, L_MIN: 0.15, L_ANCAP: 0.0, L_PRAG: 0.2}
+  support_sources:
+  - {title: 'Pew Research Center (2024): Views on energy development in the U.S.', url: 'https://www.pewresearch.org/science/2024/06/27/views-on-energy-development-in-the-u-s/', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: emissions
+    direction: down
+    magnitude_range: [-2, -0.5]
+    lag_years: 10
+    source: modeling assumption
+  - metric: deficit
+    direction: up
+    magnitude_range: [0.1, 0.4]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: []
+- id: env_end_energy_subsidies
+  name: End energy support programs
+  description: Repeals clean energy credits and grants.
+  domain: environment_energy
+  lever_changes:
+  - {lever_id: energy_clean_subsidy, op: set, value: 0, phase_in_years: 1}
+  party_support: {R: 0.7, D: 0.02, L: 0.85}
+  faction_support: {R_POP: 0.75, R_FISC: 0.95, R_BIZ: 0.8, R_SOC: 0.6, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.05, L_MIN: 0.9, L_ANCAP: 0.98, L_PRAG: 0.85}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: emissions
+    direction: up
+    magnitude_range: [0.3, 1.2]
+    lag_years: 6
+    source: modeling assumption
+  - metric: deficit
+    direction: down
+    magnitude_range: [-0.5, -0.1]
+    lag_years: 1
+    source: modeling assumption
+  constitutional_tags: []
+- id: env_conservation_expansion
+  name: Expand land and wildlife conservation
+  description: Increases protected land, species and watershed protections.
+  domain: environment_energy
+  lever_changes:
+  - {lever_id: env_conservation, op: add, value: 25, phase_in_years: 3}
+  party_support: {R: 0.1, D: 0.8, L: 0.1}
+  faction_support: {R_POP: 0.05, R_FISC: 0.0, R_BIZ: 0.05, R_SOC: 0.2, D_PROG: 0.9, D_LIB: 0.9, D_MOD: 0.7, L_MIN: 0.1, L_ANCAP: 0.0, L_PRAG: 0.2}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'Pew Research Center (2024): How Americans view climate change and policies', url: 'https://www.pewresearch.org/science/2024/12/09/how-americans-view-climate-change-and-policies-to-address-the-issue/', note: ''}
+  expected_effects:
+  - metric: environmental_quality
+    direction: up
+    magnitude_range: [3, 10]
+    lag_years: 8
+    source: modeling assumption
+  constitutional_tags: [takings, federalism]
+- id: env_conservation_rollback
+  name: Reduce protected land designations
+  description: Shrinks federal land and species protections and opens more land to development.
+  domain: environment_energy
+  lever_changes:
+  - {lever_id: env_conservation, op: add, value: -15, phase_in_years: 2}
+  - {lever_id: energy_fossil_support, op: add, value: 10, phase_in_years: 2}
+  party_support: {R: 0.62, D: 0.02, L: 0.5}
+  faction_support: {R_POP: 0.75, R_FISC: 0.8, R_BIZ: 0.8, R_SOC: 0.4, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.03, L_MIN: 0.65, L_ANCAP: 0.8, L_PRAG: 0.3}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: environmental_quality
+    direction: down
+    magnitude_range: [-8, -2]
+    lag_years: 6
+    source: modeling assumption
+  - metric: gdp_per_capita
+    direction: up
+    magnitude_range: [50, 400]
+    lag_years: 4
+    source: modeling assumption
+  constitutional_tags: [federalism]
+- id: env_permitting_reform
+  name: Permitting reform for energy projects
+  description: Speeds environmental review and permits for transmission, nuclear and fossil projects.
+  domain: environment_energy
+  lever_changes:
+  - {lever_id: energy_nuclear_support, op: add, value: 15, phase_in_years: 3}
+  - {lever_id: energy_fossil_support, op: add, value: 10, phase_in_years: 3}
+  - {lever_id: env_regulation, op: add, value: -5, phase_in_years: 3}
+  party_support: {R: 0.8, D: 0.5, L: 0.75}
+  faction_support: {R_POP: 0.8, R_FISC: 0.9, R_BIZ: 0.95, R_SOC: 0.7, D_PROG: 0.3, D_LIB: 0.55, D_MOD: 0.7, L_MIN: 0.85, L_ANCAP: 0.8, L_PRAG: 0.85}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: 'Pew Research Center (2024): Views on energy development in the U.S.', url: 'https://www.pewresearch.org/science/2024/06/27/views-on-energy-development-in-the-u-s/', note: ''}
+  expected_effects:
+  - metric: gdp_per_capita
+    direction: up
+    magnitude_range: [100, 700]
+    lag_years: 5
+    source: modeling assumption
+  - metric: environmental_quality
+    direction: down
+    magnitude_range: [-3, 0]
+    lag_years: 5
+    source: modeling assumption
+  constitutional_tags: []

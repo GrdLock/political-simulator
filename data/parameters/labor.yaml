@@ -1,0 +1,41 @@
+# labor parameters (macro-side engine). name: value, low, high, unit, source, notes
+median_wage: {value: 22.0, low: 20.0, high: 24.0, unit: "$/hour", source: "data/levers.yaml minimum_wage description (median hourly wage about $22); BLS OEWS", notes: ""}
+mw_bite_ref: {value: 0.55, low: 0.55, high: 0.55, unit: "min wage / median wage", source: "Reference bite ($12 at a $22 median); fixed scale", notes: ""}
+mw_u_ref: {value: 0.15, low: 0.0, high: 0.4, unit: "pp unemployment at reference bite", source: "Cengiz, Dube, Lindner & Zipperer 2019 (no job loss up to about 59% of median); Neumark & Wascher 2008; CBO 2019 ($15 floor: median -1.3M jobs)", notes: ""}
+mw_exp: {value: 4.5, low: 3.0, high: 6.5, unit: "exponent", source: "CBO 2019 and Neumark & Wascher 2008 versus Cengiz et al. 2019; steep convexity beyond the studied range is a modeling assumption", notes: ""}
+mw_u_cap: {value: 15.0, low: 10.0, high: 20.0, unit: "pp", source: "modeling assumption", notes: "Soft cap on the natural-rate effect of an extreme wage floor."}
+mw_wage_ref: {value: 0.004, low: 0.002, high: 0.008, unit: "ln avg wage at reference bite", source: "Cengiz et al. 2019 (wage gains concentrated below the floor); CBO 2019", notes: ""}
+mw_wage_exp: {value: 1.6, low: 1.2, high: 2.2, unit: "exponent", source: "modeling assumption", notes: ""}
+epl_u: {value: 0.012, low: 0.0, high: 0.03, unit: "pp per index pt", source: "Blanchard & Wolfers 2000; Bassanini & Duval 2006; Heckman & Pages 2004", notes: ""}
+ui_u: {value: 0.02, low: 0.01, high: 0.035, unit: "pp per pp replacement", source: "Schmieder & von Wachter 2016 (review of UI moral hazard); Chetty 2008; Card, Chetty & Weber 2007", notes: ""}
+ui_wr_damp: {value: 0.4, low: 0.2, high: 0.7, unit: "fraction at full strictness", source: "Graversen & van Ours 2008; Card, Kluve & Weber 2018 (activation and sanctions)", notes: ""}
+payroll_u: {value: 0.03, low: 0.0, high: 0.08, unit: "pp per pp payroll tax", source: "Gruber 1997 (Chile: full pass-through to wages); Saez, Schoefer & Seim 2019 (Sweden)", notes: ""}
+union_u: {value: 0.008, low: 0.0, high: 0.02, unit: "pp per index pt", source: "Nickell & Layard 1999; Blanchflower & Bryson 2004", notes: ""}
+lic_u: {value: 0.01, low: 0.0, high: 0.02, unit: "pp per pp of jobs licensed", source: "Kleiner & Krueger 2013 (licensing lowers employment in licensed occupations)", notes: ""}
+train_u: {value: 0.5, low: 0.1, high: 0.9, unit: "pp at saturation", source: "Card, Kluve & Weber 2018 (meta-analysis of active labor market programs)", notes: ""}
+train_scale: {value: 0.5, low: 0.25, high: 1.0, unit: "% GDP", source: "modeling assumption", notes: ""}
+voc_u: {value: 0.3, low: 0.1, high: 0.6, unit: "pp at saturation", source: "Hanushek, Schwerdt, Woessmann & Zhang 2017 (vocational education and employment)", notes: ""}
+voc_scale: {value: 0.4, low: 0.2, high: 0.8, unit: "% GDP", source: "modeling assumption", notes: ""}
+okun: {value: 0.45, low: 0.3, high: 0.6, unit: "pp unemployment per pp gap", source: "Ball, Leigh & Loungani 2017 (Okun's law, about -0.4 to -0.5)", notes: ""}
+tau_unat: {value: 1.5, low: 1.0, high: 3.0, unit: "years", source: "modeling assumption", notes: ""}
+tau_u: {value: 0.4, low: 0.25, high: 0.8, unit: "years", source: "Shimer 2012 (job-finding dynamics); modeling assumption", notes: ""}
+w_mid: {value: 0.55, low: 0.55, high: 0.55, unit: "weight", source: "modeling assumption", notes: "Weight of middle-bracket tax in the participation wedge."}
+w_low: {value: 0.3, low: 0.3, high: 0.3, unit: "weight", source: "modeling assumption", notes: ""}
+w_high: {value: 0.15, low: 0.15, high: 0.15, unit: "weight", source: "modeling assumption", notes: ""}
+w_pay: {value: 0.5, low: 0.5, high: 0.5, unit: "weight", source: "Employee half of payroll tax; Gruber 1997", notes: ""}
+w_sales: {value: 0.4, low: 0.2, high: 0.6, unit: "weight", source: "Consumption taxes act like wage taxes (Mirrlees Review 2011)", notes: ""}
+part_eps: {value: 0.15, low: 0.05, high: 0.3, unit: "extensive-margin elasticity", source: "Chetty, Guren, Manoli & Weber 2011 (extensive margin about 0.25); CBO 2012 labor supply elasticities", notes: ""}
+ubi_part: {value: 0.17, low: 0.0, high: 0.35, unit: "pp per $1000/adult", source: "Vivalt et al. 2024 (OpenResearch: 2pp participation fall for $12,000/yr); Jones & Marinescu 2022 (Alaska, no effect)", notes: ""}
+welf_part: {value: 0.4, low: 0.1, high: 0.8, unit: "pp per % GDP", source: "Moffitt 2002 (welfare and work); Blank 2002", notes: ""}
+wr_damp: {value: 0.7, low: 0.4, high: 0.9, unit: "fraction at full strictness", source: "Grogger & Karoly 2005 (welfare reform); Moffitt 2002", notes: ""}
+wr_part: {value: 0.012, low: 0.0, high: 0.03, unit: "pp per index pt", source: "Grogger & Karoly 2005; Hotz & Scholz 2003", notes: ""}
+eitc_part: {value: 0.8, low: 0.3, high: 1.5, unit: "pp at saturation", source: "Eissa & Liebman 1996; Hoynes & Patel 2018 (EITC raises single mothers' employment)", notes: ""}
+leave_part: {value: 0.03, low: 0.0, high: 0.06, unit: "pp per week", source: "Blau & Kahn 2013 (family leave and female participation); Rossin-Slater, Ruhm & Waldfogel 2013 (California PFL)", notes: ""}
+leave_peak: {value: 78.0, low: 52.0, high: 104.0, unit: "weeks", source: "Ruhm 1998; Blau & Kahn 2013 (long leave reduces employment); modeling assumption", notes: ""}
+cc_part: {value: 1.2, low: 0.4, high: 2.0, unit: "pp at saturation", source: "Lefebvre & Merrigan 2008 (Quebec childcare); Baker, Gruber & Milligan 2008", notes: ""}
+cc_scale: {value: 0.8, low: 0.4, high: 1.5, unit: "% GDP", source: "modeling assumption", notes: ""}
+pension_part: {value: 0.5, low: 0.2, high: 1.0, unit: "pp per % GDP", source: "Gruber & Wise 1999 (social security and retirement)", notes: ""}
+part_cycle: {value: 0.15, low: 0.05, high: 0.3, unit: "pp per pp gap", source: "Hotchkiss & Rios-Avila 2013 (cyclicality of labor force participation)", notes: ""}
+tau_part: {value: 2.0, low: 1.0, high: 4.0, unit: "years", source: "modeling assumption", notes: ""}
+union_wage: {value: 0.0012, low: 0.0005, high: 0.002, unit: "ln wage per index pt", source: "Blanchflower & Bryson 2004 (union premium about 10-15% for members); Farber, Herbst, Kuziemko & Naidu 2021", notes: ""}
+tau_w: {value: 1.0, low: 0.5, high: 2.0, unit: "years", source: "Barattieri, Basu & Gottschalk 2014 (wage rigidity)", notes: ""}

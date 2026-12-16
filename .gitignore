@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+node_modules/
+dist/
+*.tsbuildinfo
+runs/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log

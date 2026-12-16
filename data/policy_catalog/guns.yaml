@@ -1,0 +1,142 @@
+- id: gun_universal_background_checks
+  name: Universal background checks and red-flag laws
+  description: Requires background checks on all gun sales and allows court orders to remove guns from people judged dangerous.
+  domain: guns
+  lever_changes:
+  - {lever_id: gun_restriction, op: add, value: 25, phase_in_years: 2}
+  party_support: {R: 0.25, D: 0.9, L: 0.02}
+  faction_support: {R_POP: 0.25, R_FISC: 0.15, R_BIZ: 0.35, R_SOC: 0.15, D_PROG: 0.95, D_LIB: 0.92, D_MOD: 0.88, L_MIN: 0.02, L_ANCAP: 0.0, L_PRAG: 0.05}
+  support_sources:
+  - {title: 'Pew Research Center (2023): Americans'' views of specific gun policy proposals', url: 'https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: violent_crime
+    direction: down
+    magnitude_range: [-20, 0]
+    lag_years: 4
+    source: modeling assumption
+  constitutional_tags: [second_amendment, due_process]
+- id: gun_red_flag_laws
+  name: Extreme risk protection orders
+  description: Allows courts to temporarily remove firearms from people at risk of harming themselves or others.
+  domain: guns
+  lever_changes:
+  - {lever_id: gun_restriction, op: add, value: 10, phase_in_years: 1}
+  party_support: {R: 0.4, D: 0.85, L: 0.05}
+  faction_support: {R_POP: 0.4, R_FISC: 0.3, R_BIZ: 0.55, R_SOC: 0.35, D_PROG: 0.92, D_LIB: 0.9, D_MOD: 0.85, L_MIN: 0.05, L_ANCAP: 0.0, L_PRAG: 0.1}
+  support_sources:
+  - {title: 'Pew Research Center (2023): Americans'' views of specific gun policy proposals', url: 'https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: violent_crime
+    direction: down
+    magnitude_range: [-10, 0]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [second_amendment, due_process]
+- id: gun_safer_communities
+  name: Bipartisan gun safety measures
+  description: Enhances checks for young buyers and closes some dealer loopholes.
+  domain: guns
+  lever_changes:
+  - {lever_id: gun_restriction, op: add, value: 5, phase_in_years: 1}
+  party_support: {R: 0.35, D: 0.85, L: 0.05}
+  faction_support: {R_POP: 0.3, R_FISC: 0.25, R_BIZ: 0.55, R_SOC: 0.25, D_PROG: 0.9, D_LIB: 0.9, D_MOD: 0.9, L_MIN: 0.05, L_ANCAP: 0.0, L_PRAG: 0.15}
+  support_sources:
+  - {title: 'Pew Research Center (2023): Americans'' views of specific gun policy proposals', url: 'https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: violent_crime
+    direction: down
+    magnitude_range: [-8, 0]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [second_amendment]
+- id: gun_licensing_assault_weapon_ban
+  name: Gun licensing and assault-style weapon ban
+  description: Requires licenses to buy firearms and bans assault-style weapons and high-capacity magazines.
+  domain: guns
+  lever_changes:
+  - {lever_id: gun_restriction, op: add, value: 50, phase_in_years: 3}
+  party_support: {R: 0.02, D: 0.65, L: 0.0}
+  faction_support: {R_POP: 0.02, R_FISC: 0.0, R_BIZ: 0.05, R_SOC: 0.0, D_PROG: 0.92, D_LIB: 0.8, D_MOD: 0.45, L_MIN: 0.0, L_ANCAP: 0.0, L_PRAG: 0.0}
+  support_sources:
+  - {title: 'Pew Research Center (2023): Americans'' views of specific gun policy proposals', url: 'https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: violent_crime
+    direction: down
+    magnitude_range: [-35, -5]
+    lag_years: 5
+    source: modeling assumption
+  constitutional_tags: [second_amendment, takings]
+- id: gun_near_total_ban
+  name: Near-total firearm ban
+  description: Bans most civilian firearm ownership with buyback requirements.
+  domain: guns
+  lever_changes:
+  - {lever_id: gun_restriction, op: add, value: 75, phase_in_years: 4}
+  party_support: {R: 0.0, D: 0.03, L: 0.0}
+  faction_support: {R_POP: 0.0, R_FISC: 0.0, R_BIZ: 0.0, R_SOC: 0.0, D_PROG: 0.12, D_LIB: 0.02, D_MOD: 0.0, L_MIN: 0.0, L_ANCAP: 0.0, L_PRAG: 0.0}
+  support_sources:
+  - {title: 'Pew Research Center (2023): Americans'' views of specific gun policy proposals', url: 'https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/', note: ''}
+  expected_effects:
+  - metric: violent_crime
+    direction: down
+    magnitude_range: [-60, -10]
+    lag_years: 6
+    source: modeling assumption
+  constitutional_tags: [second_amendment, takings, fourth_amendment]
+- id: gun_permitless_carry
+  name: Permitless carry
+  description: Removes licensing requirements for carrying firearms and loosens other national rules.
+  domain: guns
+  lever_changes:
+  - {lever_id: gun_restriction, op: add, value: -15, phase_in_years: 1}
+  party_support: {R: 0.6, D: 0.02, L: 0.85}
+  faction_support: {R_POP: 0.8, R_FISC: 0.7, R_BIZ: 0.55, R_SOC: 0.7, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.02, L_MIN: 0.9, L_ANCAP: 0.95, L_PRAG: 0.8}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: violent_crime
+    direction: mixed
+    magnitude_range: [-10, 25]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [second_amendment, federalism]
+- id: gun_loosen_dealer_checks
+  name: Loosen dealer checks
+  description: Reduces federal dealer licensing and background check requirements.
+  domain: guns
+  lever_changes:
+  - {lever_id: gun_restriction, op: add, value: -10, phase_in_years: 1}
+  party_support: {R: 0.5, D: 0.01, L: 0.8}
+  faction_support: {R_POP: 0.65, R_FISC: 0.6, R_BIZ: 0.4, R_SOC: 0.6, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.01, L_MIN: 0.85, L_ANCAP: 0.95, L_PRAG: 0.7}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: violent_crime
+    direction: mixed
+    magnitude_range: [-5, 15]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [second_amendment]
+- id: gun_repeal_federal_regulation
+  name: Repeal federal gun regulation
+  description: Removes federal restrictions on firearm sale, ownership and carry.
+  domain: guns
+  lever_changes:
+  - {lever_id: gun_restriction, op: set, value: 0, phase_in_years: 2}
+  party_support: {R: 0.25, D: 0.0, L: 0.85}
+  faction_support: {R_POP: 0.3, R_FISC: 0.2, R_BIZ: 0.2, R_SOC: 0.3, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.0, L_MIN: 0.9, L_ANCAP: 0.98, L_PRAG: 0.75}
+  support_sources:
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: violent_crime
+    direction: mixed
+    magnitude_range: [-10, 40]
+    lag_years: 4
+    source: modeling assumption
+  constitutional_tags: [second_amendment, federalism]

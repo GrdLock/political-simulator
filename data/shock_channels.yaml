@@ -1,0 +1,18 @@
+# Channel -> meaning of intensity. Engine modules read these through ModuleContext.shock(channel).
+demand: "Percentage points added to the output gap target (negative = recession)"
+tfp: "Percent added to TFP level while active (tech boom positive)"
+unemployment: "Percentage points added to unemployment beyond the output-gap effect"
+mortality: "Years subtracted from life expectancy at peak"
+health_cost: "Percent added to health cost per capita"
+inflation: "Percentage points added to inflation"
+capital_destruction: "Percent of capital stock destroyed per year while active"
+credit: "0-1 financial stress; raises bond and credit rates, dampened by reg_finance"
+trust: "Percentage points subtracted from trust in government"
+emergency_spending: "Percent of GDP of automatic disaster spending"
+environment: "Points subtracted from environmental quality"
+# Written only by engine.external in connected mode.
+ext_revenue: "Percent of GDP of tariff revenue above baseline"
+ext_spending: "Percent of GDP of foreign aid and migrant service costs above baseline"
+ext_labor_supply: "Percentage points per year added to labor force growth by net migration"
+ext_low_skill_wage: "Percent change in wages of workers without a high school diploma from immigration and import competition"
+ext_housing_demand: "Percent added to housing demand by net migration"

@@ -1,0 +1,66 @@
+# Freedom module. Weights are explicit index points; a 0-100 lever swing moves the index by the stated amount.
+tau_civil: {value: 1.0, low: 0.5, high: 2.0, unit: years, source: "modeling assumption", notes: "Legal changes show up in measured liberties within about a year."}
+tau_economic: {value: 1.5, low: 0.75, high: 3.0, unit: years, source: "modeling assumption"}
+cl_speech: {value: 22.0, low: 15.0, high: 30.0, unit: "index points for 0 to 100", source: "Freedom House Freedom in the World methodology, D2 and D4 (expression, belief and association); weights are modeling assumptions"}
+cl_privacy: {value: 12.0, low: 8.0, high: 18.0, unit: "index points for 0 to 100", source: "Freedom House methodology D4 (personal autonomy and privacy); modeling assumption for weight"}
+cl_antidisc: {value: 10.0, low: 6.0, high: 15.0, unit: "index points for 0 to 100", source: "Freedom House methodology F4 and D3 (equal treatment); modeling assumption for weight"}
+cl_religion: {value: 8.0, low: 4.0, high: 12.0, unit: "index points for 0 to 100", source: "Freedom House methodology D2 (freedom of religious belief and practice); modeling assumption for weight"}
+cl_exemption_conflict: {value: 0.25, low: 0.0, high: 0.5, unit: "share", source: "modeling assumption", notes: "Broad religious exemptions reduce effective anti-discrimination protection; both are counted as liberties."}
+cl_oversight: {value: 8.0, low: 4.0, high: 12.0, unit: "index points for 0 to 100", source: "Freedom House methodology F3 and G1 (protection from illegitimate force); modeling assumption for weight"}
+cl_sentencing: {value: 6.0, low: 3.0, high: 10.0, unit: "index points for 0 to 100", source: "Freedom House methodology F2 and F3 (due process, punishment); modeling assumption for weight", notes: "Harsher sentencing lowers the component."}
+cl_incarceration: {value: 8.0, low: 4.0, high: 14.0, unit: "index points per ln of incarceration rate", source: "Freedom House methodology F3 (imprisonment); Western & Pettit 2010; modeling assumption for weight"}
+cl_drug_strict_prohibition: {value: -3.0, low: -5.0, high: -1.0, unit: points, source: "Freedom House methodology D4 (personal autonomy); modeling assumption"}
+cl_drug_cannabis_legal: {value: 1.5, low: 0.5, high: 2.5, unit: points, source: "Freedom House methodology D4; modeling assumption"}
+cl_drug_decriminalized: {value: 2.5, low: 1.0, high: 4.0, unit: points, source: "Freedom House methodology D4; modeling assumption"}
+cl_drug_legal_regulated: {value: 3.5, low: 1.0, high: 5.0, unit: points, source: "Freedom House methodology D4; modeling assumption"}
+cl_guns: {value: 3.0, low: 1.0, high: 5.0, unit: "index points for 0 to 100", source: "Second Amendment as a liberty component with a small weight; Heller (2008); modeling assumption for weight", notes: "Gun regulation lowers the gun-rights liberty component. Its public-safety benefits sit in the crime module."}
+cl_voting: {value: 6.0, low: 3.0, high: 9.0, unit: "index points for 0 to 100", source: "Freedom House methodology A3 (electoral process); modeling assumption for weight"}
+cl_voter_id_access: {value: -0.6, low: -2.0, high: 0.0, unit: points, source: "Cantoni & Pons 2021 (no turnout effect); Grimmer et al. 2018; Hajnal et al. 2017 (disputed turnout effects)"}
+cl_voter_id_integrity: {value: 0.8, low: 0.0, high: 2.0, unit: points, source: "Alvarez, Bailey & Katz 2008; Ansolabehere & Persily 2008 (confidence in elections); Freedom House A3"}
+cl_transparency: {value: 8.0, low: 4.0, high: 12.0, unit: "index points for 0 to 100", source: "Freedom House methodology C2 and C3 (corruption, transparency); modeling assumption for weight"}
+cl_campaign_a: {value: 4.0, low: 2.0, high: 6.0, unit: "index points", source: "Freedom House methodology A3 (campaign finance rules); modeling assumption", notes: "Political equality gain: a*x."}
+cl_campaign_b: {value: 5.0, low: 2.0, high: 8.0, unit: "index points", source: "Citizens United v. FEC (2010); Buckley v. Valeo (1976); modeling assumption", notes: "Speech restriction cost: -b*x^2, giving an inverted U in campaign limits."}
+ef_size_cap: {value: 30.0, low: 20.0, high: 40.0, unit: points, source: "Gwartney, Lawson & Hall, Economic Freedom of the World (Fraser Institute), Area 1; modeling assumption for cap"}
+ef_spending: {value: -0.35, low: -0.50, high: -0.20, unit: "points per pp of GDP in spending", source: "Fraser EFW Area 1 (government consumption and transfers); modeling assumption"}
+ef_tax_income_low: {value: -0.06, low: -0.10, high: -0.03, unit: "points per pp", source: "Fraser EFW Area 1B (marginal income tax rates); modeling assumption"}
+ef_tax_income_mid: {value: -0.10, low: -0.15, high: -0.05, unit: "points per pp", source: "Fraser EFW Area 1B; modeling assumption"}
+ef_tax_income_high: {value: -0.12, low: -0.18, high: -0.06, unit: "points per pp", source: "Fraser EFW Area 1B; modeling assumption"}
+ef_tax_corporate: {value: -0.12, low: -0.20, high: -0.05, unit: "points per pp", source: "Fraser EFW Area 1; modeling assumption"}
+ef_tax_payroll: {value: -0.25, low: -0.40, high: -0.10, unit: "points per pp", source: "Fraser EFW Area 1B (payroll tax); modeling assumption"}
+ef_tax_sales: {value: -0.10, low: -0.20, high: -0.03, unit: "points per pp", source: "Fraser EFW Area 1; consumption taxes are less distortionary (Mirrlees Review 2011), hence smaller than income taxes"}
+ef_tax_capital_gains: {value: -0.06, low: -0.12, high: -0.02, unit: "points per pp", source: "Fraser EFW Area 1; modeling assumption"}
+ef_tax_estate: {value: -0.04, low: -0.08, high: -0.01, unit: "points per pp", source: "Fraser EFW Area 2 (property rights); modeling assumption"}
+ef_tax_wealth: {value: -1.2, low: -2.0, high: -0.5, unit: "points per pp of annual wealth tax", source: "Fraser EFW Area 2 (protection of property); OECD 2018 (role of wealth taxes); modeling assumption"}
+ef_tax_carbon: {value: -0.008, low: -0.015, high: 0.0, unit: "points per $/t", source: "Fraser EFW Area 1; modeling assumption (price signal corrects an externality, so the weight is small)"}
+ef_business_subsidies: {value: -1.5, low: -3.0, high: -0.5, unit: "points per % GDP", source: "Fraser EFW Area 1 (subsidies and transfers); Bloom et al. on industrial policy; Rodrik 2004"}
+ef_legal_cap: {value: 15.0, low: 10.0, high: 20.0, unit: points, source: "Fraser EFW Area 2; modeling assumption for cap"}
+ef_courts: {value: 2.0, low: 0.5, high: 4.0, unit: "points per % GDP at the origin", source: "Fraser EFW Area 2 (legal system); La Porta et al. 2008; modeling assumption"}
+ef_courts_scale: {value: 1.0, low: 0.5, high: 2.0, unit: "% GDP", source: "modeling assumption"}
+ef_cl_link: {value: 0.05, low: 0.0, high: 0.12, unit: "points per civil-liberties point", source: "Fraser EFW Area 2 (judicial independence, rule of law); Freedom House and EFW correlation; modeling assumption"}
+ef_inflation: {value: -1.5, low: -2.5, high: -0.7, unit: "points per pp inflation deviation", source: "Fraser EFW Area 3 (inflation and its variability)"}
+ef_inflation_target: {value: -0.8, low: -1.5, high: -0.3, unit: "points per pp of inflation target", source: "Fraser EFW Area 3"}
+ef_money_dual_mandate_dovish: {value: -1.0, low: -2.5, high: 0.5, unit: points, source: "Fraser EFW Area 3 (sound money); Rogoff 1985 (central bank design); modeling assumption"}
+ef_money_strict_inflation_target: {value: 0.5, low: -0.5, high: 1.5, unit: points, source: "Fraser EFW Area 3; Bernanke & Mishkin 1997 (inflation targeting)"}
+ef_money_commodity_standard: {value: 1.0, low: -2.0, high: 3.0, unit: points, source: "Fraser EFW Area 3; Bordo 1981 (gold standard: low trend inflation, high volatility); modeling assumption"}
+ef_money_free_banking: {value: 1.5, low: -3.0, high: 4.0, unit: points, source: "Fraser EFW Area 3 (freedom to use alternative currencies); Selgin 1988; wide range because untested at scale"}
+ef_reg_cap: {value: 40.0, low: 30.0, high: 50.0, unit: points, source: "Fraser EFW Area 5; modeling assumption for cap"}
+ef_bizreg: {value: -0.12, low: -0.20, high: -0.06, unit: "points per index point", source: "Fraser EFW Area 5C (business regulations); Djankov et al. 2002 (regulation of entry)"}
+ef_licensing: {value: -0.20, low: -0.35, high: -0.08, unit: "points per pp of jobs", source: "Kleiner & Krueger 2013; Fraser EFW Area 5C; Blair & Chung 2019"}
+ef_union: {value: -0.05, low: -0.10, high: -0.02, unit: "points per index point", source: "Fraser EFW Area 5B (hiring regulations and collective bargaining)"}
+ef_employment_protection: {value: -0.07, low: -0.12, high: -0.03, unit: "points per index point", source: "Fraser EFW Area 5B; OECD Employment Protection Legislation index"}
+ef_minimum_wage: {value: -0.25, low: -0.45, high: -0.10, unit: "points per $/hour", source: "Fraser EFW Area 5B (minimum wage as share of average wage)"}
+ef_paid_leave: {value: -0.05, low: -0.10, high: -0.02, unit: "points per week", source: "Fraser EFW Area 5B (mandated costs of worker dismissal and benefits); modeling assumption"}
+ef_workplace_safety: {value: -0.03, low: -0.06, high: -0.01, unit: "points per index point", source: "Fraser EFW Area 5B; modeling assumption"}
+ef_finance: {value: -0.03, low: -0.08, high: 0.0, unit: "points per index point", source: "Fraser EFW Area 5A (credit market regulation: mostly interest-rate controls, so small weight on prudential rules)"}
+ef_antitrust: {value: 0.0, low: -0.03, high: 0.02, unit: "points per index point", source: "Fraser EFW does not score antitrust directly; sign contested (Philippon 2019 vs Hovenkamp)"}
+ef_consumer_protection: {value: -0.03, low: -0.06, high: 0.0, unit: "points per index point", source: "Fraser EFW Area 5C; modeling assumption"}
+ef_env_regulation: {value: -0.04, low: -0.08, high: 0.0, unit: "points per index point", source: "Fraser EFW Area 5C; modeling assumption"}
+ef_zoning: {value: -0.06, low: -0.10, high: -0.02, unit: "points per index point", source: "Gyourko & Molloy 2015 (regulation of land use); Fraser EFW Area 2 (property rights in practice); Glaeser & Gyourko 2018"}
+ef_rent_control: {value: -0.06, low: -0.10, high: -0.03, unit: "points per index point", source: "Diamond, McQuade & Qian 2019 (San Francisco rent control); Fraser EFW Area 4 and 5 (price controls)"}
+ef_price_controls: {value: -0.03, low: -0.06, high: -0.01, unit: "points per index point", source: "Fraser EFW Area 5C (price controls)"}
+ef_sunset: {value: 1.5, low: 0.0, high: 3.0, unit: points, source: "Fraser EFW Area 5C; Dawson & Seater 2013 (federal regulation and growth); modeling assumption"}
+ef_mandate: {value: -1.0, low: -2.0, high: -0.3, unit: points, source: "Fraser EFW Area 2 (freedom to contract); modeling assumption"}
+ef_health_subsidized_market: {value: -1.0, low: -2.0, high: 0.0, unit: points, source: "Fraser EFW Area 1 and 5; modeling assumption"}
+ef_health_public_option: {value: -1.5, low: -3.0, high: 0.0, unit: points, source: "Fraser EFW Area 1 and 5; modeling assumption"}
+ef_health_single_payer: {value: -4.0, low: -7.0, high: -1.5, unit: points, source: "Fraser EFW Area 1 and 5 (state ownership of an economy sector); modeling assumption"}
+ef_health_hsa_centric: {value: 0.5, low: -0.5, high: 1.5, unit: points, source: "Fraser EFW Area 5; modeling assumption"}

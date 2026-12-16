@@ -1,0 +1,454 @@
+# trade: 8 entries (connected world mode only; hidden in isolated mode through StaticData.for_mode)
+- id: trade_universal_tariff_10
+  name: Universal 10% tariff
+  description: Sets a 10% tariff on nearly all imports.
+  domain: trade
+  lever_changes:
+  - lever_id: trade_tariff
+    op: set
+    value: 10
+    phase_in_years: 1
+  party_support:
+    R: 0.55
+    D: 0.12
+    L: 0.02
+  faction_support:
+    R_POP: 0.85
+    R_FISC: 0.25
+    R_BIZ: 0.3
+    R_SOC: 0.45
+    D_PROG: 0.2
+    D_LIB: 0.08
+    D_MOD: 0.12
+    L_MIN: 0.02
+    L_ANCAP: 0
+    L_PRAG: 0.03
+  support_sources:
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, Americans' views of trade and tariffs (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: revenue
+    direction: up
+    magnitude_range:
+    - 0.3
+    - 0.8
+    lag_years: 1
+    source: Fajgelbaum, Goldberg, Kennedy & Khandelwal 2020, Quarterly Journal of Economics
+  - metric: inflation
+    direction: up
+    magnitude_range:
+    - 0.2
+    - 0.8
+    lag_years: 1
+    source: Amiti, Redding & Weinstein 2019, Journal of Economic Perspectives
+  - metric: imports_gdp
+    direction: down
+    magnitude_range:
+    - 1.0
+    - 3.0
+    lag_years: 2
+    source: Costinot & Rodriguez-Clare 2014, Handbook of International Economics
+  constitutional_tags:
+  - commerce_clause
+- id: trade_targeted_tariffs
+  name: Higher tariffs on selected strategic goods
+  description: Raises the average tariff by 6 points, concentrated on goods named as strategic or security-related.
+  domain: trade
+  lever_changes:
+  - lever_id: trade_tariff
+    op: add
+    value: 6
+    phase_in_years: 1
+  party_support:
+    R: 0.5
+    D: 0.5
+    L: 0.05
+  faction_support:
+    R_POP: 0.7
+    R_FISC: 0.3
+    R_BIZ: 0.4
+    R_SOC: 0.4
+    D_PROG: 0.45
+    D_LIB: 0.45
+    D_MOD: 0.55
+    L_MIN: 0.05
+    L_ANCAP: 0
+    L_PRAG: 0.1
+  support_sources:
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, Americans' views of trade and tariffs (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: revenue
+    direction: up
+    magnitude_range:
+    - 0.1
+    - 0.4
+    lag_years: 1
+    source: Fajgelbaum, Goldberg, Kennedy & Khandelwal 2020, Quarterly Journal of Economics
+  - metric: imports_gdp
+    direction: down
+    magnitude_range:
+    - 0.3
+    - 1.2
+    lag_years: 2
+    source: Amiti, Redding & Weinstein 2019, Journal of Economic Perspectives
+  - metric: inflation
+    direction: up
+    magnitude_range:
+    - 0.1
+    - 0.4
+    lag_years: 1
+    source: Amiti, Redding & Weinstein 2019, Journal of Economic Perspectives
+  constitutional_tags:
+  - commerce_clause
+- id: trade_tariffs_to_zero
+  name: Eliminate tariffs
+  description: Phases out all import tariffs.
+  domain: trade
+  lever_changes:
+  - lever_id: trade_tariff
+    op: set
+    value: 0
+    phase_in_years: 3
+  party_support:
+    R: 0.12
+    D: 0.12
+    L: 0.8
+  faction_support:
+    R_POP: 0.05
+    R_FISC: 0.4
+    R_BIZ: 0.5
+    R_SOC: 0.1
+    D_PROG: 0.1
+    D_LIB: 0.2
+    D_MOD: 0.25
+    L_MIN: 0.85
+    L_ANCAP: 0.95
+    L_PRAG: 0.8
+  support_sources:
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  expected_effects:
+  - metric: revenue
+    direction: down
+    magnitude_range:
+    - 0.3
+    - 0.6
+    lag_years: 1
+    source: 'Arithmetic of tariff revenue at baseline: modeling assumption'
+  - metric: imports_gdp
+    direction: up
+    magnitude_range:
+    - 0.2
+    - 1.0
+    lag_years: 3
+    source: Costinot & Rodriguez-Clare 2014, Handbook of International Economics
+  - metric: tfp_index
+    direction: up
+    magnitude_range:
+    - 0.0
+    - 0.5
+    lag_years: 4
+    source: Costinot & Rodriguez-Clare 2014, Handbook of International Economics
+  constitutional_tags:
+  - commerce_clause
+- id: trade_tariff_halve
+  name: Cut tariffs in half
+  description: Lowers the average tariff from 4% to 2%.
+  domain: trade
+  lever_changes:
+  - lever_id: trade_tariff
+    op: set
+    value: 2
+    phase_in_years: 2
+  party_support:
+    R: 0.22
+    D: 0.3
+    L: 0.6
+  faction_support:
+    R_POP: 0.1
+    R_FISC: 0.55
+    R_BIZ: 0.65
+    R_SOC: 0.25
+    D_PROG: 0.15
+    D_LIB: 0.4
+    D_MOD: 0.5
+    L_MIN: 0.6
+    L_ANCAP: 0.65
+    L_PRAG: 0.75
+  support_sources:
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  expected_effects:
+  - metric: revenue
+    direction: down
+    magnitude_range:
+    - 0.15
+    - 0.3
+    lag_years: 1
+    source: modeling assumption
+  - metric: imports_gdp
+    direction: up
+    magnitude_range:
+    - 0.1
+    - 0.5
+    lag_years: 3
+    source: Costinot & Rodriguez-Clare 2014, Handbook of International Economics
+  constitutional_tags:
+  - commerce_clause
+- id: trade_expand_agreements
+  name: Expand trade agreements
+  description: Negotiates deeper agreements that lower non-tariff barriers and align standards with partners.
+  domain: trade
+  lever_changes:
+  - lever_id: trade_agreements
+    op: add
+    value: 25
+    phase_in_years: 3
+  party_support:
+    R: 0.25
+    D: 0.6
+    L: 0.55
+  faction_support:
+    R_POP: 0.1
+    R_FISC: 0.55
+    R_BIZ: 0.8
+    R_SOC: 0.3
+    D_PROG: 0.2
+    D_LIB: 0.5
+    D_MOD: 0.8
+    L_MIN: 0.5
+    L_ANCAP: 0.4
+    L_PRAG: 0.8
+  support_sources:
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, Americans' views of trade and tariffs (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: exports_gdp
+    direction: up
+    magnitude_range:
+    - 0.5
+    - 2.0
+    lag_years: 4
+    source: Baier & Bergstrand 2007, Journal of International Economics
+  - metric: imports_gdp
+    direction: up
+    magnitude_range:
+    - 0.5
+    - 2.0
+    lag_years: 4
+    source: Baier & Bergstrand 2007, Journal of International Economics
+  - metric: tfp_index
+    direction: up
+    magnitude_range:
+    - 0.1
+    - 0.6
+    lag_years: 5
+    source: Costinot & Rodriguez-Clare 2014, Handbook of International Economics
+  constitutional_tags:
+  - commerce_clause
+- id: trade_withdraw_agreements
+  name: Withdraw from trade agreements
+  description: Withdraws from most existing agreements, cutting the agreement index to 10.
+  domain: trade
+  lever_changes:
+  - lever_id: trade_agreements
+    op: set
+    value: 10
+    phase_in_years: 2
+  party_support:
+    R: 0.3
+    D: 0.08
+    L: 0.15
+  faction_support:
+    R_POP: 0.6
+    R_FISC: 0.15
+    R_BIZ: 0.05
+    R_SOC: 0.35
+    D_PROG: 0.2
+    D_LIB: 0.05
+    D_MOD: 0.03
+    L_MIN: 0.1
+    L_ANCAP: 0.2
+    L_PRAG: 0.05
+  support_sources:
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  expected_effects:
+  - metric: exports_gdp
+    direction: down
+    magnitude_range:
+    - 0.5
+    - 2.0
+    lag_years: 3
+    source: Baier & Bergstrand 2007, Journal of International Economics
+  - metric: imports_gdp
+    direction: down
+    magnitude_range:
+    - 0.5
+    - 2.0
+    lag_years: 3
+    source: Baier & Bergstrand 2007, Journal of International Economics
+  - metric: tfp_index
+    direction: down
+    magnitude_range:
+    - 0.1
+    - 0.6
+    lag_years: 4
+    source: Costinot & Rodriguez-Clare 2014, Handbook of International Economics
+  constitutional_tags:
+  - commerce_clause
+- id: trade_buy_domestic
+  name: Buy-domestic rules for government purchases and key industries
+  description: Raises domestic purchasing and local content requirements by 25 points.
+  domain: trade
+  lever_changes:
+  - lever_id: trade_domestic_preference
+    op: add
+    value: 25
+    phase_in_years: 2
+  party_support:
+    R: 0.45
+    D: 0.55
+    L: 0.02
+  faction_support:
+    R_POP: 0.75
+    R_FISC: 0.2
+    R_BIZ: 0.3
+    R_SOC: 0.45
+    D_PROG: 0.7
+    D_LIB: 0.55
+    D_MOD: 0.35
+    L_MIN: 0.02
+    L_ANCAP: 0
+    L_PRAG: 0.05
+  support_sources:
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, Americans' views of trade and tariffs (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: imports_gdp
+    direction: down
+    magnitude_range:
+    - 0.2
+    - 1.0
+    lag_years: 3
+    source: Hufbauer, Schott, Cimino, Vieiro & Wada 2013, Local Content Requirements, Peterson Institute
+  - metric: tfp_index
+    direction: down
+    magnitude_range:
+    - 0.0
+    - 0.3
+    lag_years: 4
+    source: modeling assumption
+  constitutional_tags: []
+- id: trade_repeal_domestic_preference
+  name: Repeal domestic purchasing rules
+  description: Removes buy-domestic and local content requirements.
+  domain: trade
+  lever_changes:
+  - lever_id: trade_domestic_preference
+    op: set
+    value: 0
+    phase_in_years: 2
+  party_support:
+    R: 0.2
+    D: 0.12
+    L: 0.75
+  faction_support:
+    R_POP: 0.1
+    R_FISC: 0.5
+    R_BIZ: 0.6
+    R_SOC: 0.2
+    D_PROG: 0.05
+    D_LIB: 0.2
+    D_MOD: 0.3
+    L_MIN: 0.8
+    L_ANCAP: 0.9
+    L_PRAG: 0.75
+  support_sources:
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  expected_effects:
+  - metric: imports_gdp
+    direction: up
+    magnitude_range:
+    - 0.1
+    - 0.5
+    lag_years: 3
+    source: Hufbauer, Schott, Cimino, Vieiro & Wada 2013, Local Content Requirements, Peterson Institute
+  - metric: tfp_index
+    direction: up
+    magnitude_range:
+    - 0.0
+    - 0.2
+    lag_years: 4
+    source: modeling assumption
+  constitutional_tags: []

@@ -1,0 +1,61 @@
+# Crime module. Coefficients are ln-point effects on crime rates per unit of the driver, relative to baseline.
+tau_crime: {value: 1.5, low: 0.75, high: 3.0, unit: years, source: "modeling assumption", notes: "Crime responds to policing and conditions within a few years."}
+tau_incarceration: {value: 3.0, low: 1.5, high: 6.0, unit: years, source: "Raphael & Stoll 2013 (stock adjusts with sentence length); modeling assumption"}
+tau_recidivism: {value: 3.0, low: 1.5, high: 6.0, unit: years, source: "BJS 2018 recidivism cohort studies (3-5 year follow-up); modeling assumption"}
+v_unemp: {value: 0.006, low: 0.0, high: 0.015, unit: "ln per pp unemployment", source: "Raphael & Winter-Ebmer 2001 (violent effects small); Cantor & Land 1985"}
+p_unemp: {value: 0.020, low: 0.010, high: 0.030, unit: "ln per pp unemployment", source: "Raphael & Winter-Ebmer 2001 (property crime elasticity); Lin 2008"}
+v_poverty: {value: 0.008, low: 0.003, high: 0.015, unit: "ln per pp poverty", source: "Hsieh & Pugh 1993 meta-analysis; Kelly 2000"}
+p_poverty: {value: 0.005, low: 0.002, high: 0.012, unit: "ln per pp poverty", source: "Hsieh & Pugh 1993"}
+v_gini: {value: 0.8, low: 0.3, high: 1.5, unit: "ln per unit Gini", source: "Kelly 2000 (inequality elasticity about 0.5 for violent crime); Fajnzylber et al. 2002"}
+p_gini: {value: 0.3, low: 0.0, high: 0.8, unit: "ln per unit Gini", source: "Kelly 2000; Hsieh & Pugh 1993"}
+v_police: {value: -0.34, low: -0.50, high: -0.15, unit: "elasticity of violent crime to police spending", source: "Chalfin & McCrary 2018 (REStat): police elasticity -0.34 violent crime; Chalfin et al. 2022 (JEEA)"}
+p_police: {value: -0.17, low: -0.30, high: -0.05, unit: "elasticity of property crime to police spending", source: "Chalfin & McCrary 2018: -0.17 property crime"}
+police_oversight_v: {value: 0.0004, low: 0.0, high: 0.0012, unit: "ln per oversight index point", source: "Shi 2009; Cheng & Long 2022; Devi & Fryer 2020 (de-policing evidence mixed)", notes: "Possible de-policing effect of strict oversight; contested, small."}
+v_justice: {value: -0.08, low: -0.15, high: 0.0, unit: "elasticity of violent crime to courts/corrections funding", source: "Nagin 2013 (certainty of apprehension and punishment matters more than severity); modeling assumption for scale"}
+p_justice: {value: -0.05, low: -0.12, high: 0.0, unit: "elasticity of property crime to courts/corrections funding", source: "Nagin 2013; Durlauf & Nagin 2011"}
+incap_v: {value: 0.0015, low: 0.0003, high: 0.003, unit: "ln per severity index point at the origin (incapacitation)", source: "Johnson & Raphael 2012 (prison elasticity of crime about -0.06 to -0.1 and falling); Roodman 2017 (Open Philanthropy: near zero at the margin); Nagin 2013 (deterrence from severity weak)"}
+incap_p: {value: 0.0010, low: 0.0002, high: 0.002, unit: "ln per severity index point at the origin", source: "Johnson & Raphael 2012; Roodman 2017"}
+incap_scale: {value: 60.0, low: 35.0, high: 100.0, unit: "index", source: "modeling assumption", notes: "Strong diminishing returns: marginal prisoners are lower-risk."}
+recid_v: {value: 0.004, low: 0.0, high: 0.008, unit: "ln per pp recidivism", source: "Raphael & Stoll 2013; Kearney et al. 2014; BJS 2018 (about 40% of prison admissions are reoffenders)"}
+recid_p: {value: 0.004, low: 0.0, high: 0.008, unit: "ln per pp recidivism", source: "BJS 2018; modeling assumption"}
+gun_v: {value: -0.002, low: -0.004, high: 0.0005, unit: "ln per gun-regulation index point at the origin", source: "RAND Gun Policy in America 2018/2020 (limited-to-moderate evidence; permit-to-purchase: Webster et al. 2014 CT/MO); Siegel et al. 2017; Donohue et al. 2019 (right-to-carry raises violent crime)", notes: "Modest, uncertain. High bound is a null or slightly perverse effect."}
+gun_p: {value: 0.0, low: -0.0005, high: 0.0005, unit: "ln per index point", source: "RAND Gun Policy in America (no clear property-crime effect)"}
+gun_scale: {value: 50.0, low: 30.0, high: 80.0, unit: "index", source: "modeling assumption"}
+edu_v: {value: -0.006, low: -0.012, high: -0.002, unit: "ln per attainment point", source: "Lochner & Moretti 2004 (AER: schooling cuts arrest and incarceration; murder and assault largest)"}
+edu_p: {value: -0.004, low: -0.010, high: -0.001, unit: "ln per attainment point", source: "Lochner & Moretti 2004; Machin, Marie & Vujic 2011"}
+treat_v: {value: -0.05, low: -0.15, high: 0.0, unit: "ln per % GDP at the origin", source: "Bondurant, Lindo & Swensen 2018 (substance-abuse treatment and crime); Corsaro & McGarrell 2010"}
+treat_p: {value: -0.12, low: -0.30, high: 0.0, unit: "ln per % GDP at the origin", source: "Bondurant et al. 2018; Jofre-Bonet & Petry 2008"}
+treat_scale: {value: 0.2, low: 0.1, high: 0.4, unit: "% GDP", source: "modeling assumption"}
+drug_v_strict_prohibition: {value: 0.015, low: -0.02, high: 0.05, unit: ln, source: "Werb et al. 2011 (drug-market violence and enforcement); modeling assumption"}
+drug_v_cannabis_legal: {value: -0.015, low: -0.04, high: 0.02, unit: ln, source: "Dragone et al. 2019 (violent crime near dispensaries); Gavrilova, Kamada & Zoutman 2019 (border violence fell); Chu & Townsend 2019"}
+drug_v_decriminalized: {value: -0.010, low: -0.04, high: 0.03, unit: ln, source: "Hughes & Stevens 2010 (Portugal); Spencer 2024 (Oregon Measure 110 null/ambiguous)"}
+drug_v_legal_regulated: {value: -0.030, low: -0.08, high: 0.04, unit: ln, source: "modeling assumption (no national experience); Caulkins et al. 2016 (RAND)"}
+drug_p_strict_prohibition: {value: 0.0, low: -0.03, high: 0.03, unit: ln, source: "modeling assumption"}
+drug_p_cannabis_legal: {value: -0.010, low: -0.04, high: 0.03, unit: ln, source: "Dragone et al. 2019; Chu & Townsend 2019"}
+drug_p_decriminalized: {value: 0.020, low: -0.03, high: 0.08, unit: ln, source: "Oregon Measure 110 (Spencer 2024; Rindone et al. property-crime concerns); Portugal evidence benign"}
+drug_p_legal_regulated: {value: 0.010, low: -0.05, high: 0.06, unit: ln, source: "modeling assumption"}
+inc_severity: {value: 0.012, low: 0.006, high: 0.020, unit: "ln per severity point at the origin", source: "Raphael & Stoll 2013 (Why Are So Many Americans in Prison?); Pfaff 2017 (Locked In)"}
+inc_severity_scale: {value: 70.0, low: 40.0, high: 100.0, unit: "index", source: "modeling assumption"}
+inc_drug_strict_prohibition: {value: 0.18, low: 0.05, high: 0.30, unit: ln, source: "Carson 2021 BJS (drug offenders about 14% of state and 45% of federal prisoners); Pfaff 2017"}
+inc_drug_cannabis_legal: {value: -0.04, low: -0.08, high: -0.01, unit: ln, source: "Carson 2021 (BJS); modeling assumption"}
+inc_drug_decriminalized: {value: -0.12, low: -0.20, high: -0.05, unit: ln, source: "Carson 2021; Hughes & Stevens 2010 (Portugal incarceration for drugs)"}
+inc_drug_legal_regulated: {value: -0.15, low: -0.25, high: -0.06, unit: ln, source: "Carson 2021 (BJS); modeling assumption"}
+inc_violent_crime: {value: 0.30, low: 0.10, high: 0.50, unit: "ln per ln violent crime", source: "Raphael & Stoll 2013 (admissions track crime and policing)"}
+inc_property_crime: {value: 0.10, low: 0.0, high: 0.25, unit: "ln per ln property crime", source: "Raphael & Stoll 2013"}
+inc_police: {value: 0.30, low: 0.10, high: 0.50, unit: "ln per ln police spending", source: "Chalfin & McCrary 2018; Chalfin et al. 2022 (more police, more arrests)"}
+inc_justice: {value: 0.10, low: 0.0, high: 0.25, unit: "ln per ln courts and corrections funding", source: "Pfaff 2017 (prosecutorial capacity); modeling assumption"}
+inc_rehab: {value: -0.0015, low: -0.004, high: 0.0, unit: "ln per rehabilitation index point", source: "Davis et al. 2013 (RAND meta-analysis); diversion programs, Mueller-Smith & Schnepel 2021"}
+inc_recidivism: {value: 0.006, low: 0.002, high: 0.012, unit: "ln per pp recidivism", source: "BJS 2018; Raphael & Stoll 2013 (revolving door: reoffense and technical violations)"}
+rec_rehab: {value: -0.22, low: -0.40, high: -0.08, unit: "pp per rehabilitation point at the origin", source: "Davis et al. 2013 (RAND: correctional education lowers recidivism odds about 43%); Visher, Winterfield & Coggeshall 2005; Aos, Miller & Drake 2006"}
+rec_rehab_scale: {value: 50.0, low: 30.0, high: 80.0, unit: "index", source: "modeling assumption"}
+rec_severity: {value: 0.07, low: 0.0, high: 0.15, unit: "pp per severity point at the origin", source: "Nagin, Cullen & Jonson 2009 (custodial sanctions do not reduce reoffending); Loeffler & Nagin 2022; Mitchell et al. 2017", notes: "Criminogenic effect of harsher sentences, small."}
+rec_severity_scale: {value: 80.0, low: 50.0, high: 100.0, unit: "index", source: "modeling assumption"}
+rec_unemp: {value: 0.8, low: 0.3, high: 1.4, unit: "pp per pp unemployment", source: "Yang 2017 (employment and recidivism); Schnepel 2018; Raphael 2011"}
+rec_treat: {value: -12.0, low: -25.0, high: -4.0, unit: "pp per % GDP at the origin", source: "Mitchell, Wilson & MacKenzie 2012 (drug courts); Aos et al. 2006"}
+rec_treat_scale: {value: 0.25, low: 0.1, high: 0.5, unit: "% GDP", source: "modeling assumption"}
+rec_edu: {value: -0.08, low: -0.15, high: -0.02, unit: "pp per attainment point", source: "Davis et al. 2013; Lochner & Moretti 2004"}
+rec_poverty: {value: 0.10, low: 0.0, high: 0.25, unit: "pp per pp poverty", source: "Kubrin & Stewart 2006 (neighborhood disadvantage and reoffending)"}
+rec_drug_strict_prohibition: {value: 1.5, low: 0.0, high: 3.0, unit: pp, source: "BJS 2018 (drug re-arrest share); modeling assumption"}
+rec_drug_cannabis_legal: {value: -0.5, low: -1.5, high: 0.5, unit: pp, source: "modeling assumption"}
+rec_drug_decriminalized: {value: -1.5, low: -3.0, high: 0.5, unit: pp, source: "Hughes & Stevens 2010"}
+rec_drug_legal_regulated: {value: -2.0, low: -4.0, high: 0.5, unit: pp, source: "modeling assumption"}

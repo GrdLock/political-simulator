@@ -1,0 +1,259 @@
+# foreign_policy: 5 entries (connected world mode only; hidden in isolated mode through StaticData.for_mode)
+- id: fp_aid_increase
+  name: Raise foreign aid to 0.3% of GDP
+  description: Funds development and humanitarian assistance abroad at 0.3% of GDP.
+  domain: foreign_policy
+  lever_changes:
+  - lever_id: fp_foreign_aid
+    op: set
+    value: 0.3
+    phase_in_years: 2
+  party_support:
+    R: 0.1
+    D: 0.6
+    L: 0.1
+  faction_support:
+    R_POP: 0.03
+    R_FISC: 0.05
+    R_BIZ: 0.3
+    R_SOC: 0.45
+    D_PROG: 0.8
+    D_LIB: 0.75
+    D_MOD: 0.6
+    L_MIN: 0.1
+    L_ANCAP: 0.03
+    L_PRAG: 0.2
+  support_sources:
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, views of foreign aid and U.S. role in the world (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: spending
+    direction: up
+    magnitude_range:
+    - 0.25
+    - 0.35
+    lag_years: 1
+    source: 'Arithmetic of the lever: modeling assumption'
+  - metric: foreign_relations
+    direction: up
+    magnitude_range:
+    - 2.0
+    - 8.0
+    lag_years: 4
+    source: Alesina & Dollar 2000, Journal of Economic Growth
+  constitutional_tags: []
+- id: fp_aid_modest
+  name: Modest targeted foreign aid
+  description: Funds targeted humanitarian and security assistance at 0.1% of GDP.
+  domain: foreign_policy
+  lever_changes:
+  - lever_id: fp_foreign_aid
+    op: set
+    value: 0.1
+    phase_in_years: 1
+  party_support:
+    R: 0.35
+    D: 0.45
+    L: 0.05
+  faction_support:
+    R_POP: 0.15
+    R_FISC: 0.2
+    R_BIZ: 0.5
+    R_SOC: 0.55
+    D_PROG: 0.5
+    D_LIB: 0.6
+    D_MOD: 0.7
+    L_MIN: 0.05
+    L_ANCAP: 0.0
+    L_PRAG: 0.1
+  support_sources:
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, views of foreign aid and U.S. role in the world (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: spending
+    direction: up
+    magnitude_range:
+    - 0.08
+    - 0.12
+    lag_years: 1
+    source: 'Arithmetic of the lever: modeling assumption'
+  - metric: foreign_relations
+    direction: up
+    magnitude_range:
+    - 0.5
+    - 3.0
+    lag_years: 4
+    source: Alesina & Dollar 2000, Journal of Economic Growth
+  constitutional_tags: []
+- id: fp_expand_engagement
+  name: Deeper alliances and diplomatic engagement
+  description: Raises engagement in alliances, diplomacy and international institutions to 65.
+  domain: foreign_policy
+  lever_changes:
+  - lever_id: fp_engagement
+    op: set
+    value: 65
+    phase_in_years: 2
+  party_support:
+    R: 0.3
+    D: 0.65
+    L: 0.1
+  faction_support:
+    R_POP: 0.1
+    R_FISC: 0.2
+    R_BIZ: 0.55
+    R_SOC: 0.45
+    D_PROG: 0.5
+    D_LIB: 0.75
+    D_MOD: 0.85
+    L_MIN: 0.1
+    L_ANCAP: 0.03
+    L_PRAG: 0.3
+  support_sources:
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: Pew Research Center, views of foreign aid and U.S. role in the world (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: foreign_relations
+    direction: up
+    magnitude_range:
+    - 3.0
+    - 12.0
+    lag_years: 3
+    source: modeling assumption
+  - metric: spending
+    direction: up
+    magnitude_range:
+    - 0.0
+    - 0.15
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: []
+- id: fp_restraint
+  name: Foreign policy restraint
+  description: Reduces alliance commitments and international engagement to 20.
+  domain: foreign_policy
+  lever_changes:
+  - lever_id: fp_engagement
+    op: set
+    value: 20
+    phase_in_years: 2
+  party_support:
+    R: 0.4
+    D: 0.1
+    L: 0.55
+  faction_support:
+    R_POP: 0.75
+    R_FISC: 0.55
+    R_BIZ: 0.2
+    R_SOC: 0.4
+    D_PROG: 0.25
+    D_LIB: 0.05
+    D_MOD: 0.05
+    L_MIN: 0.7
+    L_ANCAP: 0.85
+    L_PRAG: 0.6
+  support_sources:
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Pew Research Center, views of foreign aid and U.S. role in the world (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: foreign_relations
+    direction: down
+    magnitude_range:
+    - 3.0
+    - 12.0
+    lag_years: 3
+    source: modeling assumption
+  - metric: spending
+    direction: down
+    magnitude_range:
+    - 0.0
+    - 0.15
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: []
+- id: fp_non_intervention
+  name: Strict non-intervention
+  description: Ends alliance commitments and most international engagement, cutting engagement to 5.
+  domain: foreign_policy
+  lever_changes:
+  - lever_id: fp_engagement
+    op: set
+    value: 5
+    phase_in_years: 2
+  party_support:
+    R: 0.15
+    D: 0.03
+    L: 0.6
+  faction_support:
+    R_POP: 0.35
+    R_FISC: 0.3
+    R_BIZ: 0.03
+    R_SOC: 0.2
+    D_PROG: 0.05
+    D_LIB: 0.0
+    D_MOD: 0.0
+    L_MIN: 0.55
+    L_ANCAP: 0.95
+    L_PRAG: 0.25
+  support_sources:
+  - title: Libertarian Party Platform (2022 national platform)
+    url: https://lpne.org/wp-content/uploads/2025/11/2022_LP_Platform.pdf
+    note: Support estimated from platform themes
+  - title: 2024 Republican Party Platform
+    url: https://presidency.ucsb.edu/documents/2024-republican-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: 2024 Democratic Party Platform
+    url: https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform
+    note: Support estimated from platform themes and party practice
+  - title: Pew Research Center, views of foreign aid and U.S. role in the world (survey series)
+    url: ''
+    note: Used for the range of public support across parties
+  expected_effects:
+  - metric: foreign_relations
+    direction: down
+    magnitude_range:
+    - 8.0
+    - 20.0
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: []

@@ -1,0 +1,7 @@
+categories: [economy, health, wellbeing, safety, opportunity, freedom, sustainability]
+# Party presets each move the same total weight (0.20) from the same Balanced start, so none is structurally favored.
+presets:
+  - {id: balanced, name: Balanced, description: Default weights., weights: {economy: 0.25, health: 0.15, wellbeing: 0.15, safety: 0.15, opportunity: 0.10, freedom: 0.10, sustainability: 0.10}}
+  - {id: republican, name: Republican-weighted, description: Raises economy and safety., weights: {economy: 0.35, health: 0.10, wellbeing: 0.10, safety: 0.25, opportunity: 0.05, freedom: 0.10, sustainability: 0.05}}
+  - {id: democrat, name: Democrat-weighted, description: Raises health and opportunity & fairness., weights: {economy: 0.15, health: 0.25, wellbeing: 0.15, safety: 0.10, opportunity: 0.20, freedom: 0.05, sustainability: 0.10}}
+  - {id: libertarian, name: Libertarian-weighted, description: Raises freedom and economy., weights: {economy: 0.35, health: 0.10, wellbeing: 0.10, safety: 0.10, opportunity: 0.05, freedom: 0.20, sustainability: 0.10}}

@@ -1,0 +1,69 @@
+# fiscal parameters (macro-side engine). name: value, low, high, unit, source, notes
+base_pers: {value: 0.7725, low: 0.7, high: 0.85, unit: "fraction of GDP", source: "CBO / BEA personal income about 85% of GDP, less non-taxable items; calibrated so baseline revenue is 6.5% of GDP with the flat 8% tax", notes: ""}
+share_low: {value: 0.13, low: 0.1, high: 0.16, unit: "share of taxable income", source: "CBO 2023 Distribution of Household Income (bottom two quintiles about 12-14% of market income)", notes: ""}
+share_mid: {value: 0.47, low: 0.42, high: 0.52, unit: "share", source: "CBO 2023 distribution of household income", notes: ""}
+share_high: {value: 0.4, low: 0.35, high: 0.45, unit: "share", source: "Piketty, Saez & Zucman 2018 (top decile pre-tax income share)", notes: ""}
+hh_per_cap: {value: 0.4, low: 0.35, high: 0.45, unit: "households per person", source: "Census household size about 2.5", notes: ""}
+eti_low: {value: 0.1, low: 0.05, high: 0.2, unit: "elasticity", source: "Saez, Slemrod & Giertz 2012 (lower for broad income groups); Chetty 2012", notes: ""}
+eti_mid: {value: 0.2, low: 0.1, high: 0.35, unit: "elasticity", source: "Saez, Slemrod & Giertz 2012; Gruber & Saez 2002 (about 0.4 overall)", notes: ""}
+eti_high: {value: 0.4, low: 0.2, high: 0.7, unit: "elasticity", source: "Saez, Slemrod & Giertz 2012 (0.12-0.40 for top incomes); Giertz 2007; Diamond & Saez 2011 (top rate about 73% with 0.25)", notes: "With 0.4 the revenue-maximizing combined top rate is about 70%."}
+wedge_pay: {value: 0.5, low: 0.25, high: 0.75, unit: "weight", source: "Employee share of payroll tax in the marginal wedge; Gruber 1997", notes: ""}
+wedge_sales: {value: 0.5, low: 0.25, high: 0.75, unit: "weight", source: "Consumption taxes lower the real return to work (Mirrlees Review 2011)", notes: ""}
+base_payroll: {value: 0.45, low: 0.4, high: 0.55, unit: "fraction of GDP", source: "BEA wages and salaries about 43% of GDP; calibrated to US payroll taxes (15.3% raises about 6-7% of GDP)", notes: ""}
+eps_payroll: {value: 0.1, low: 0.0, high: 0.25, unit: "elasticity", source: "Saez, Schoefer & Seim 2019; Gruber 1997 (payroll taxes are largely shifted to wages)", notes: ""}
+base_sales: {value: 0.35, low: 0.28, high: 0.45, unit: "fraction of GDP", source: "OECD Consumption Tax Trends (VAT base about 35% of GDP at C-efficiency 55%)", notes: ""}
+eps_sales: {value: 0.1, low: 0.0, high: 0.25, unit: "elasticity", source: "Keen & Smith 2006 (VAT evasion); modeling assumption", notes: ""}
+base_corp: {value: 0.1, low: 0.07, high: 0.13, unit: "fraction of GDP", source: "BEA corporate profits about 10-12% of GDP", notes: ""}
+eps_corp: {value: 1.5, low: 0.8, high: 2.5, unit: "elasticity of the base to net-of-tax rate", source: "Heckemeyer & Overesch 2017 (profit shifting meta-analysis); Clausing 2007 (revenue-maximizing corporate rate about 33%); Dwenger & Steiner 2012", notes: "With 1.5 the revenue-maximizing rate is 40%."}
+base_cg: {value: 0.04, low: 0.025, high: 0.06, unit: "fraction of GDP", source: "CBO 2012 (Capital Gains Taxes and Economic Growth); IRS SOI realizations about 3-5% of GDP", notes: ""}
+cg_semi: {value: 3.0, low: 2.0, high: 5.0, unit: "semi-elasticity per unit rate", source: "CBO 2012 and Joint Committee on Taxation (revenue-maximizing rate about 28-33%); Dowd, McClelland & Muthitacharoen 2015", notes: ""}
+base_wealth: {value: 0.9, low: 0.5, high: 1.5, unit: "fraction of GDP", source: "Saez & Zucman 2019 (taxable wealth above high exemptions); Scheuer & Slemrod 2021", notes: ""}
+wealth_semi: {value: 0.25, low: 0.1, high: 0.5, unit: "semi-elasticity per pp", source: "Brulhart, Gruber, Krapf & Schmidheiny 2022 (Swiss wealth tax; large avoidance); Zoutman 2018 (Dutch)", notes: ""}
+base_estate: {value: 0.006, low: 0.003, high: 0.01, unit: "fraction of GDP", source: "JCT / Tax Policy Center (taxable estates above exemption)", notes: ""}
+estate_semi: {value: 2.0, low: 1.0, high: 3.0, unit: "semi-elasticity per unit rate", source: "Kopczuk & Slemrod 2003; Kopczuk 2013 (avoidance and realization responses)", notes: ""}
+cyc_inc: {value: 0.8, low: 0.4, high: 1.2, unit: "relative revenue per unit gap", source: "CBO 2015 automatic stabilizers; Girouard & Andre 2005 (OECD budget elasticities)", notes: ""}
+cyc_corp: {value: 3.0, low: 2.0, high: 4.0, unit: "relative revenue per unit gap", source: "Girouard & Andre 2005 (corporate tax elasticity about 2-3)", notes: ""}
+cyc_cg: {value: 4.0, low: 2.0, high: 6.0, unit: "relative revenue per unit gap", source: "CBO 2012 (realizations are highly cyclical)", notes: ""}
+cyc_pay: {value: 0.2, low: 0.0, high: 0.4, unit: "relative revenue per unit gap", source: "Girouard & Andre 2005", notes: ""}
+cyc_sales: {value: 0.3, low: 0.1, high: 0.5, unit: "relative revenue per unit gap", source: "Girouard & Andre 2005", notes: ""}
+comp_floor: {value: 0.82, low: 0.75, high: 0.88, unit: "fraction of liability collected at zero enforcement", source: "IRS Tax Gap estimates 2022 (about 85% voluntary compliance); modeling assumption", notes: ""}
+comp_gain: {value: 0.16, low: 0.08, high: 0.22, unit: "fraction", source: "Sarin & Summers 2019 (enforcement returns); IRS tax gap; modeling assumption", notes: ""}
+comp_scale: {value: 45.0, low: 30.0, high: 70.0, unit: "index pts", source: "modeling assumption", notes: ""}
+enf_cost: {value: 0.0015, low: 0.0008, high: 0.003, unit: "% GDP per index pt", source: "IRS budget about 0.05% of GDP; Sarin & Summers 2019", notes: ""}
+carbon_cov: {value: 0.8, low: 0.6, high: 0.95, unit: "share of emissions covered", source: "Metcalf & Stock 2020; World Bank carbon pricing dashboard", notes: ""}
+adults_per_cap: {value: 0.78, low: 0.75, high: 0.8, unit: "adults per capita", source: "Census age structure (population over 18 about 78%)", notes: ""}
+kids_per_cap: {value: 0.22, low: 0.2, high: 0.24, unit: "children per capita", source: "Census age structure", notes: ""}
+child_credit_elig: {value: 0.85, low: 0.7, high: 1.0, unit: "share", source: "Tax Policy Center (phase-outs and refundability)", notes: ""}
+ui_coverage: {value: 0.7, low: 0.4, high: 0.9, unit: "share of unemployed", source: "Department of Labor (recipiency rate of about 30-40% in the US; 70% under a generous design); modeling assumption", notes: ""}
+ui_wage: {value: 1.0, low: 0.8, high: 1.2, unit: "wage per worker / GDP per capita", source: "modeling assumption", notes: ""}
+leave_take: {value: 0.03, low: 0.015, high: 0.05, unit: "share of workers per year", source: "Bartel et al. 2018; Rossin-Slater et al. 2013 (take-up of paid family leave)", notes: ""}
+leave_repl: {value: 0.66, low: 0.5, high: 0.8, unit: "replacement rate", source: "California PFL and OECD paid leave schemes (60-70%)", notes: ""}
+labor_share: {value: 0.6, low: 0.55, high: 0.65, unit: "share of GDP", source: "BEA labor share about 60%", notes: ""}
+pension_private_offset: {value: 0.6, low: 0.3, high: 0.9, unit: "fraction", source: "Modeling assumption: diverted contributions reduce public benefit outlays after transition", notes: ""}
+voucher_deadweight: {value: 0.09, low: 0.04, high: 0.15, unit: "% GDP per % GDP K-12 at full eligibility", source: "NCES private school enrollment about 9-10%; Epple, Romano & Urquiola 2017", notes: ""}
+cyc_presence: {value: 1.5, low: 0.75, high: 3.0, unit: "% GDP", source: "modeling assumption", notes: "Safety-net size at which cyclical transfers reach 63% of their potential."}
+cyc_transfer: {value: 0.06, low: 0.03, high: 0.12, unit: "% GDP per pp gap", source: "CBO 2015 (stabilizers: transfers); Dolls, Fuest & Peichl 2012", notes: ""}
+rev_knee: {value: 40.0, low: 40.0, high: 40.0, unit: "% GDP", source: "modeling assumption", notes: "Soft ceiling on revenue begins here (collection capacity)."}
+rev_cap: {value: 62.0, low: 60.0, high: 65.0, unit: "% GDP", source: "Highest observed tax-to-GDP ratios are about 45-50% (OECD Revenue Statistics); modeling assumption", notes: ""}
+leak_threshold: {value: 3.0, low: 2.0, high: 5.0, unit: "% GDP", source: "modeling assumption", notes: "Surplus above this level is partly absorbed by political spending pressure."}
+leak_frac: {value: 0.8, low: 0.5, high: 0.95, unit: "fraction", source: "modeling assumption", notes: "Share of excess surplus absorbed by spending leakage (public choice view; Buchanan & Wagner 1977)."}
+forced_deficit: {value: 2.0, low: 1.0, high: 4.0, unit: "% GDP", source: "modeling assumption", notes: "Deficit the market tolerates under sovereign stress."}
+int_knee: {value: 0.25, low: 0.2, high: 0.3, unit: "share of revenue", source: "modeling assumption", notes: "Interest paid above this share of revenue is soft-capped."}
+int_cap: {value: 0.45, low: 0.35, high: 0.6, unit: "share of revenue", source: "Reinhart & Rogoff 2009 (default and restructuring episodes); modeling assumption", notes: ""}
+def_stress_center: {value: 10.0, low: 7.0, high: 15.0, unit: "% GDP deficit", source: "Reinhart & Rogoff 2009 (market access limits); modeling assumption", notes: "Deficit level at which markets force austerity (logistic centre)."}
+def_stress_width: {value: 2.5, low: 1.5, high: 4.0, unit: "% GDP", source: "modeling assumption", notes: ""}
+tau_forced: {value: 0.03, low: 0.02, high: 0.1, unit: "years", source: "modeling assumption", notes: "Speed of market-forced austerity."}
+cut_cap: {value: 0.9, low: 0.7, high: 0.95, unit: "fraction", source: "modeling assumption", notes: ""}
+tau_cut: {value: 0.5, low: 0.25, high: 1.0, unit: "years", source: "Alesina & Ardagna 2010 (fiscal adjustments take 1-3 years); modeling assumption", notes: ""}
+tau_maturity: {value: 6.0, low: 4.0, high: 8.0, unit: "years", source: "US Treasury average maturity about 6 years", notes: ""}
+tau_bond: {value: 0.25, low: 0.1, high: 0.5, unit: "years", source: "modeling assumption", notes: ""}
+tau_def: {value: 1.5, low: 1.0, high: 3.0, unit: "years", source: "Laubach 2009 (expected deficits matter); modeling assumption", notes: ""}
+tau_crisis: {value: 0.5, low: 0.25, high: 1.0, unit: "years", source: "modeling assumption", notes: ""}
+beta_policy: {value: 0.5, low: 0.3, high: 0.8, unit: "pp per pp", source: "Hamilton & Wu 2012 (term structure response to policy rate); modeling assumption", notes: ""}
+beta_pi: {value: 1.0, low: 0.5, high: 1.0, unit: "pp per pp", source: "Fisher effect on long rates", notes: ""}
+beta_debt: {value: 0.03, low: 0.01, high: 0.05, unit: "pp per pp debt/GDP", source: "Laubach 2009 (about 3bp per pp of debt); Engen & Hubbard 2004 (2-3bp); Gale & Orszag 2004", notes: ""}
+beta_deficit: {value: 0.25, low: 0.1, high: 0.4, unit: "pp per pp deficit/GDP", source: "Laubach 2009 (about 25bp per pp of projected deficit); Engen & Hubbard 2004", notes: ""}
+crisis_debt: {value: 130.0, low: 100.0, high: 170.0, unit: "% GDP", source: "Reinhart & Rogoff 2010 (growth drag above 90% and crises at higher levels); Ghosh et al. 2013 (fiscal space)", notes: ""}
+crisis_width: {value: 15.0, low: 10.0, high: 25.0, unit: "% GDP", source: "modeling assumption", notes: "Logistic width: stress rises smoothly, not as a cliff."}
+crisis_premium: {value: 10.0, low: 5.0, high: 15.0, unit: "pp at full stress", source: "Lane 2012 (euro crisis spreads); Reinhart & Rogoff 2009", notes: ""}
+credit_bond: {value: 4.0, low: 2.0, high: 7.0, unit: "pp per unit credit stress", source: "Gilchrist & Zakrajsek 2012 (credit spreads and recessions)", notes: ""}

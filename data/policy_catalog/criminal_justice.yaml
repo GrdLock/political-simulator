@@ -1,0 +1,395 @@
+- id: crime_police_funding_up
+  name: Increase police funding
+  description: Raises police funding by 0.3 percent of GDP for hiring and training.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: crime_police_spending, op: add, value: 0.3, phase_in_years: 2}
+  party_support: {R: 0.85, D: 0.45, L: 0.12}
+  faction_support: {R_POP: 0.95, R_FISC: 0.6, R_BIZ: 0.8, R_SOC: 0.85, D_PROG: 0.1, D_LIB: 0.4, D_MOD: 0.75, L_MIN: 0.1, L_ANCAP: 0.0, L_PRAG: 0.15}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: violent_crime
+    direction: down
+    magnitude_range: [-40, -10]
+    lag_years: 3
+    source: Chalfin and McCrary (2018), Review of Economics and Statistics, police and crime
+  - metric: property_crime
+    direction: down
+    magnitude_range: [-150, -30]
+    lag_years: 3
+    source: Chalfin and McCrary (2018), Review of Economics and Statistics, police and crime
+  constitutional_tags: []
+- id: crime_police_funding_large
+  name: Large police and court funding increase
+  description: Raises police funding by 0.8 percent of GDP and courts and corrections by 0.2 percent.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: crime_police_spending, op: add, value: 0.8, phase_in_years: 3}
+  - {lever_id: crime_justice_spending, op: add, value: 0.2, phase_in_years: 3}
+  party_support: {R: 0.6, D: 0.1, L: 0.03}
+  faction_support: {R_POP: 0.8, R_FISC: 0.35, R_BIZ: 0.5, R_SOC: 0.65, D_PROG: 0.0, D_LIB: 0.08, D_MOD: 0.25, L_MIN: 0.02, L_ANCAP: 0.0, L_PRAG: 0.03}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: violent_crime
+    direction: down
+    magnitude_range: [-80, -20]
+    lag_years: 4
+    source: Chalfin and McCrary (2018), Review of Economics and Statistics, police and crime
+  - metric: incarceration_rate
+    direction: up
+    magnitude_range: [10, 60]
+    lag_years: 4
+    source: modeling assumption
+  constitutional_tags: []
+- id: crime_police_funding_cut
+  name: Reduce police funding
+  description: Cuts police funding by 0.25 percent of GDP and redirects some functions to civilian services.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: crime_police_spending, op: add, value: -0.25, phase_in_years: 2}
+  party_support: {R: 0.0, D: 0.1, L: 0.22}
+  faction_support: {R_POP: 0.0, R_FISC: 0.05, R_BIZ: 0.0, R_SOC: 0.0, D_PROG: 0.3, D_LIB: 0.1, D_MOD: 0.02, L_MIN: 0.3, L_ANCAP: 0.45, L_PRAG: 0.15}
+  support_sources:
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: violent_crime
+    direction: up
+    magnitude_range: [10, 50]
+    lag_years: 3
+    source: Chalfin and McCrary (2018), Review of Economics and Statistics, police and crime
+  - metric: incarceration_rate
+    direction: down
+    magnitude_range: [-20, 0]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: []
+- id: crime_sentencing_tougher
+  name: Tougher sentencing
+  description: Raises sentencing severity through longer sentences, mandatory minimums and stricter bail.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: crime_sentencing_severity, op: add, value: 25, phase_in_years: 2}
+  party_support: {R: 0.8, D: 0.2, L: 0.02}
+  faction_support: {R_POP: 0.92, R_FISC: 0.6, R_BIZ: 0.7, R_SOC: 0.85, D_PROG: 0.02, D_LIB: 0.12, D_MOD: 0.35, L_MIN: 0.05, L_ANCAP: 0.0, L_PRAG: 0.03}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: violent_crime
+    direction: down
+    magnitude_range: [-30, 0]
+    lag_years: 3
+    source: modeling assumption
+  - metric: incarceration_rate
+    direction: up
+    magnitude_range: [80, 250]
+    lag_years: 4
+    source: modeling assumption
+  constitutional_tags: [eighth_amendment]
+- id: crime_mandatory_minimums_repeal
+  name: Repeal mandatory minimum sentences
+  description: Reduces sentencing severity by removing mandatory minimums and easing bail rules.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: crime_sentencing_severity, op: add, value: -20, phase_in_years: 2}
+  party_support: {R: 0.3, D: 0.72, L: 0.8}
+  faction_support: {R_POP: 0.3, R_FISC: 0.25, R_BIZ: 0.3, R_SOC: 0.2, D_PROG: 0.92, D_LIB: 0.85, D_MOD: 0.6, L_MIN: 0.8, L_ANCAP: 0.9, L_PRAG: 0.85}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: incarceration_rate
+    direction: down
+    magnitude_range: [-120, -40]
+    lag_years: 4
+    source: modeling assumption
+  - metric: violent_crime
+    direction: mixed
+    magnitude_range: [-10, 25]
+    lag_years: 4
+    source: modeling assumption
+  constitutional_tags: [eighth_amendment]
+- id: crime_sentencing_reform_large
+  name: Large sentencing and reentry reform
+  description: Cuts sentencing severity sharply and expands rehabilitation and reentry programs.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: crime_sentencing_severity, op: add, value: -35, phase_in_years: 3}
+  - {lever_id: crime_rehabilitation, op: add, value: 25, phase_in_years: 3}
+  party_support: {R: 0.12, D: 0.45, L: 0.72}
+  faction_support: {R_POP: 0.08, R_FISC: 0.15, R_BIZ: 0.1, R_SOC: 0.05, D_PROG: 0.85, D_LIB: 0.5, D_MOD: 0.25, L_MIN: 0.75, L_ANCAP: 0.85, L_PRAG: 0.8}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: incarceration_rate
+    direction: down
+    magnitude_range: [-250, -80]
+    lag_years: 5
+    source: modeling assumption
+  - metric: recidivism
+    direction: down
+    magnitude_range: [-8, -2]
+    lag_years: 5
+    source: modeling assumption
+  - metric: violent_crime
+    direction: mixed
+    magnitude_range: [-10, 30]
+    lag_years: 5
+    source: modeling assumption
+  constitutional_tags: [eighth_amendment]
+- id: crime_reentry_programs
+  name: Rehabilitation and reentry programs
+  description: Funds in-prison education, treatment and reentry support with a small cut in sentencing severity.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: crime_rehabilitation, op: add, value: 30, phase_in_years: 3}
+  - {lever_id: crime_sentencing_severity, op: add, value: -10, phase_in_years: 3}
+  party_support: {R: 0.55, D: 0.85, L: 0.7}
+  faction_support: {R_POP: 0.5, R_FISC: 0.55, R_BIZ: 0.65, R_SOC: 0.7, D_PROG: 0.85, D_LIB: 0.9, D_MOD: 0.85, L_MIN: 0.7, L_ANCAP: 0.6, L_PRAG: 0.85}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: recidivism
+    direction: down
+    magnitude_range: [-8, -2]
+    lag_years: 4
+    source: modeling assumption
+  - metric: incarceration_rate
+    direction: down
+    magnitude_range: [-60, -15]
+    lag_years: 4
+    source: modeling assumption
+  constitutional_tags: []
+- id: crime_rehabilitation_cut
+  name: Reduce rehabilitation programs
+  description: Trims in-prison education and reentry programs.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: crime_rehabilitation, op: add, value: -10, phase_in_years: 1}
+  party_support: {R: 0.2, D: 0.01, L: 0.12}
+  faction_support: {R_POP: 0.3, R_FISC: 0.4, R_BIZ: 0.2, R_SOC: 0.2, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.02, L_MIN: 0.15, L_ANCAP: 0.2, L_PRAG: 0.1}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: recidivism
+    direction: up
+    magnitude_range: [1, 5]
+    lag_years: 4
+    source: modeling assumption
+  constitutional_tags: []
+- id: crime_police_accountability
+  name: Police accountability standards
+  description: Sets national misconduct review, use-of-force limits and data reporting, with some added rehabilitation support.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: crime_police_oversight, op: add, value: 40, phase_in_years: 3}
+  - {lever_id: crime_rehabilitation, op: add, value: 10, phase_in_years: 3}
+  party_support: {R: 0.08, D: 0.85, L: 0.45}
+  faction_support: {R_POP: 0.03, R_FISC: 0.1, R_BIZ: 0.1, R_SOC: 0.08, D_PROG: 0.95, D_LIB: 0.9, D_MOD: 0.75, L_MIN: 0.45, L_ANCAP: 0.5, L_PRAG: 0.5}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: trust_in_government
+    direction: up
+    magnitude_range: [1, 4]
+    lag_years: 4
+    source: modeling assumption
+  - metric: violent_crime
+    direction: mixed
+    magnitude_range: [-15, 20]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [fourth_amendment, due_process]
+- id: crime_end_qualified_immunity
+  name: End qualified immunity and civil forfeiture
+  description: Allows civil suits against officers for rights violations and restricts civil asset forfeiture.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: crime_police_oversight, op: add, value: 20, phase_in_years: 2}
+  party_support: {R: 0.1, D: 0.55, L: 0.9}
+  faction_support: {R_POP: 0.1, R_FISC: 0.1, R_BIZ: 0.12, R_SOC: 0.1, D_PROG: 0.85, D_LIB: 0.65, D_MOD: 0.4, L_MIN: 0.95, L_ANCAP: 0.95, L_PRAG: 0.9}
+  support_sources:
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: trust_in_government
+    direction: up
+    magnitude_range: [0.5, 2]
+    lag_years: 4
+    source: modeling assumption
+  constitutional_tags: [fourth_amendment, due_process, takings]
+- id: crime_police_oversight_rollback
+  name: Roll back police oversight rules
+  description: Limits misconduct review and use-of-force restrictions and expands legal protection for officers.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: crime_police_oversight, op: add, value: -20, phase_in_years: 1}
+  party_support: {R: 0.5, D: 0.01, L: 0.02}
+  faction_support: {R_POP: 0.75, R_FISC: 0.4, R_BIZ: 0.45, R_SOC: 0.5, D_PROG: 0.0, D_LIB: 0.02, D_MOD: 0.05, L_MIN: 0.02, L_ANCAP: 0.02, L_PRAG: 0.02}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: violent_crime
+    direction: down
+    magnitude_range: [-20, 5]
+    lag_years: 3
+    source: modeling assumption
+  - metric: trust_in_government
+    direction: down
+    magnitude_range: [-3, 0]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: []
+- id: crime_cannabis_legalization
+  name: Legalize cannabis
+  description: Legalizes adult cannabis sale and possession under regulation.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: drug_policy, op: set, value: cannabis_legal, phase_in_years: 1.0}
+  party_support: {R: 0.25, D: 0.75, L: 0.92}
+  faction_support: {R_POP: 0.3, R_FISC: 0.2, R_BIZ: 0.25, R_SOC: 0.05, D_PROG: 0.95, D_LIB: 0.85, D_MOD: 0.6, L_MIN: 0.9, L_ANCAP: 0.98, L_PRAG: 0.9}
+  support_sources:
+  - {title: 'Gallup: support for legalizing marijuana', url: 'https://news.gallup.com/poll/514007/grassroots-support-legalizing-marijuana-hits-record.aspx', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: incarceration_rate
+    direction: down
+    magnitude_range: [-30, -5]
+    lag_years: 3
+    source: modeling assumption
+  - metric: business_formation
+    direction: up
+    magnitude_range: [0, 2]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [federalism]
+- id: crime_decriminalize_drugs
+  name: Decriminalize drug possession
+  description: Treats personal drug possession as a civil matter and funds treatment.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: drug_policy, op: set, value: decriminalized, phase_in_years: 1.0}
+  - {lever_id: drug_treatment_funding, op: add, value: 0.15, phase_in_years: 2}
+  - {lever_id: crime_sentencing_severity, op: add, value: -5, phase_in_years: 2}
+  party_support: {R: 0.05, D: 0.35, L: 0.85}
+  faction_support: {R_POP: 0.05, R_FISC: 0.05, R_BIZ: 0.1, R_SOC: 0.02, D_PROG: 0.8, D_LIB: 0.45, D_MOD: 0.2, L_MIN: 0.85, L_ANCAP: 0.95, L_PRAG: 0.8}
+  support_sources:
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: incarceration_rate
+    direction: down
+    magnitude_range: [-100, -30]
+    lag_years: 4
+    source: modeling assumption
+  - metric: recidivism
+    direction: down
+    magnitude_range: [-4, -1]
+    lag_years: 4
+    source: modeling assumption
+  - metric: life_expectancy
+    direction: mixed
+    magnitude_range: [-0.1, 0.2]
+    lag_years: 5
+    source: modeling assumption
+  constitutional_tags: []
+- id: crime_legalize_regulate_drugs
+  name: Legalize and regulate most drugs
+  description: Legalizes adult sale of most drugs under regulation.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: drug_policy, op: set, value: legal_regulated, phase_in_years: 1.0}
+  party_support: {R: 0.01, D: 0.06, L: 0.82}
+  faction_support: {R_POP: 0.0, R_FISC: 0.0, R_BIZ: 0.02, R_SOC: 0.0, D_PROG: 0.25, D_LIB: 0.05, D_MOD: 0.02, L_MIN: 0.9, L_ANCAP: 0.98, L_PRAG: 0.75}
+  support_sources:
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: incarceration_rate
+    direction: down
+    magnitude_range: [-150, -50]
+    lag_years: 4
+    source: modeling assumption
+  - metric: violent_crime
+    direction: down
+    magnitude_range: [-30, 0]
+    lag_years: 5
+    source: modeling assumption
+  - metric: life_expectancy
+    direction: mixed
+    magnitude_range: [-0.3, 0.2]
+    lag_years: 6
+    source: modeling assumption
+  constitutional_tags: []
+- id: crime_strict_drug_enforcement
+  name: Expanded drug prohibition enforcement
+  description: Expands enforcement against drug trafficking and possession.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: drug_policy, op: set, value: strict_prohibition, phase_in_years: 1.0}
+  - {lever_id: crime_police_spending, op: add, value: 0.1, phase_in_years: 2}
+  party_support: {R: 0.55, D: 0.03, L: 0.0}
+  faction_support: {R_POP: 0.8, R_FISC: 0.4, R_BIZ: 0.4, R_SOC: 0.8, D_PROG: 0.0, D_LIB: 0.02, D_MOD: 0.1, L_MIN: 0.0, L_ANCAP: 0.0, L_PRAG: 0.0}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: incarceration_rate
+    direction: up
+    magnitude_range: [50, 200]
+    lag_years: 3
+    source: modeling assumption
+  - metric: violent_crime
+    direction: mixed
+    magnitude_range: [-15, 15]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [fourth_amendment]
+- id: crime_drug_treatment
+  name: Expand drug treatment and harm reduction
+  description: Funds addiction treatment and harm reduction programs at 0.2 percent of GDP.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: drug_treatment_funding, op: add, value: 0.2, phase_in_years: 2}
+  party_support: {R: 0.45, D: 0.8, L: 0.45}
+  faction_support: {R_POP: 0.45, R_FISC: 0.3, R_BIZ: 0.35, R_SOC: 0.5, D_PROG: 0.9, D_LIB: 0.85, D_MOD: 0.8, L_MIN: 0.35, L_ANCAP: 0.3, L_PRAG: 0.6}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: life_expectancy
+    direction: up
+    magnitude_range: [0.1, 0.4]
+    lag_years: 4
+    source: modeling assumption
+  - metric: recidivism
+    direction: down
+    magnitude_range: [-3, -0.5]
+    lag_years: 4
+    source: modeling assumption
+  constitutional_tags: []
+- id: crime_courts_public_defense
+  name: Courts and public defense funding
+  description: Raises funding for courts, public defenders and prisons by 0.3 percent of GDP.
+  domain: criminal_justice
+  lever_changes:
+  - {lever_id: crime_justice_spending, op: add, value: 0.3, phase_in_years: 2}
+  party_support: {R: 0.28, D: 0.68, L: 0.42}
+  faction_support: {R_POP: 0.3, R_FISC: 0.2, R_BIZ: 0.35, R_SOC: 0.25, D_PROG: 0.8, D_LIB: 0.7, D_MOD: 0.6, L_MIN: 0.35, L_ANCAP: 0.15, L_PRAG: 0.5}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: incarceration_rate
+    direction: mixed
+    magnitude_range: [-30, 30]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [fair_trial]

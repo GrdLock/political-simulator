@@ -1,0 +1,2 @@
+# pipeline parameters (macro-side engine). name: value, low, high, unit, source, notes
+dist_smooth_tau: {value: 0.4, low: 0.2, high: 0.8, unit: "years", source: "modeling assumption", notes: "Exponential smoothing of micro-simulation distribution outputs so sampling noise does not show."}

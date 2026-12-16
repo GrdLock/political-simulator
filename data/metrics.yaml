@@ -1,0 +1,50 @@
+# module = the engine module that writes the metric. scale = change worth ~76 points (tanh(1)) on the 0-200 scale.
+- {id: gdp_per_capita, name: Real GDP per capita, category: economy, unit: "$", higher_is_better: true, scored: true, normalization: {scale: 30000}, module: macro, decimals: 0, plausible_min: 25000, plausible_max: 180000}
+- {id: gdp_growth, name: Real GDP growth, category: economy, unit: "%", higher_is_better: true, scored: true, normalization: {scale: 4}, module: macro, plausible_min: -20, plausible_max: 15}
+- {id: median_income, name: Real median household income, category: economy, unit: "$", higher_is_better: true, scored: true, normalization: {scale: 25000}, module: distribution, decimals: 0, plausible_min: 20000, plausible_max: 160000, description: "After tax and transfers."}
+- {id: unemployment, name: Unemployment, category: economy, unit: "%", higher_is_better: false, scored: true, normalization: {scale: 5}, module: labor, plausible_min: 1.5, plausible_max: 25}
+- {id: job_growth, name: Job growth, category: economy, unit: "% / yr", higher_is_better: true, scored: true, normalization: {scale: 3}, module: labor, plausible_min: -20, plausible_max: 15}
+- {id: inflation_deviation, name: Inflation deviation from 2%, category: economy, unit: pp, higher_is_better: false, scored: true, normalization: {scale: 4}, module: prices, plausible_min: 0, plausible_max: 25}
+- {id: business_formation, name: Business formation, category: economy, unit: "index", higher_is_better: true, scored: true, normalization: {scale: 40}, module: macro, plausible_min: 30, plausible_max: 220}
+- {id: life_expectancy, name: Life expectancy, category: health, unit: years, higher_is_better: true, scored: true, normalization: {scale: 5}, module: health, plausible_min: 65, plausible_max: 90}
+- {id: coverage_rate, name: Health coverage, category: health, unit: "%", higher_is_better: true, scored: true, normalization: {scale: 40}, module: health, plausible_min: 20, plausible_max: 100}
+- {id: health_cost_per_capita, name: Health cost per capita, category: health, unit: "$", higher_is_better: false, scored: true, normalization: {scale: 4000}, module: health, decimals: 0, plausible_min: 2000, plausible_max: 25000}
+- {id: health_outcomes, name: Health outcomes index, category: health, unit: "0-100", higher_is_better: true, scored: true, normalization: {scale: 20}, module: health, plausible_min: 20, plausible_max: 98}
+- {id: life_satisfaction, name: Life satisfaction, category: wellbeing, unit: "0-10", higher_is_better: true, scored: true, normalization: {scale: 1.5}, module: wellbeing, decimals: 2, plausible_min: 2.5, plausible_max: 9}
+- {id: trust_in_government, name: Trust in government, category: wellbeing, unit: "%", higher_is_better: true, scored: true, normalization: {scale: 25}, module: trust, plausible_min: 3, plausible_max: 92}
+- {id: approval, name: Government approval, category: wellbeing, unit: "%", higher_is_better: true, scored: true, normalization: {scale: 25}, module: trust, plausible_min: 5, plausible_max: 92}
+- {id: violent_crime, name: Violent crime, category: safety, unit: "per 100k", higher_is_better: false, scored: true, normalization: {scale: 250}, module: crime, decimals: 0, plausible_min: 80, plausible_max: 1500}
+- {id: property_crime, name: Property crime, category: safety, unit: "per 100k", higher_is_better: false, scored: true, normalization: {scale: 1200}, module: crime, decimals: 0, plausible_min: 500, plausible_max: 8000}
+- {id: incarceration_rate, name: Incarceration rate, category: safety, unit: "per 100k", higher_is_better: false, scored: true, normalization: {scale: 350}, module: crime, decimals: 0, plausible_min: 40, plausible_max: 1600}
+- {id: recidivism, name: Recidivism, category: safety, unit: "%", higher_is_better: false, scored: true, normalization: {scale: 25}, module: crime, plausible_min: 15, plausible_max: 85}
+- {id: poverty_rate, name: Poverty rate, category: opportunity, unit: "%", higher_is_better: false, scored: true, normalization: {scale: 10}, module: distribution, plausible_min: 0.5, plausible_max: 50}
+- {id: gini, name: Income inequality (Gini), category: opportunity, unit: "0-1", higher_is_better: false, scored: true, normalization: {scale: 0.12}, module: distribution, decimals: 3, plausible_min: 0.2, plausible_max: 0.7, description: "After tax and transfers."}
+- {id: mobility, name: Social mobility, category: opportunity, unit: "0-100", higher_is_better: true, scored: true, normalization: {scale: 25}, module: education, plausible_min: 10, plausible_max: 90}
+- {id: education_attainment, name: Education attainment, category: opportunity, unit: "0-100", higher_is_better: true, scored: true, normalization: {scale: 25}, module: education, plausible_min: 15, plausible_max: 97}
+- {id: civil_liberties, name: Civil liberties index, category: freedom, unit: "0-100", higher_is_better: true, scored: true, normalization: {scale: 25}, module: freedom, plausible_min: 10, plausible_max: 100}
+- {id: economic_freedom, name: Economic freedom index, category: freedom, unit: "0-100", higher_is_better: true, scored: true, normalization: {scale: 25}, module: freedom, plausible_min: 10, plausible_max: 100}
+- {id: debt_to_gdp, name: Debt-to-GDP, category: sustainability, unit: "%", higher_is_better: false, scored: true, normalization: {scale: 60}, module: fiscal, plausible_min: -60, plausible_max: 300}
+- {id: deficit, name: Budget deficit, category: sustainability, unit: "% GDP", higher_is_better: false, scored: true, normalization: {scale: 6}, module: fiscal, decimals: 2, plausible_min: -15, plausible_max: 25}
+- {id: emissions, name: CO2 emissions per capita, category: sustainability, unit: "t", higher_is_better: false, scored: true, normalization: {scale: 8}, module: environment, plausible_min: 1, plausible_max: 35}
+- {id: environmental_quality, name: Environmental quality, category: sustainability, unit: "0-100", higher_is_better: true, scored: true, normalization: {scale: 25}, module: environment, plausible_min: 10, plausible_max: 97}
+# --- context (never scored)
+- {id: inflation, name: Inflation, category: context, unit: "%", higher_is_better: false, scored: false, normalization: {scale: 4}, module: prices, plausible_min: -8, plausible_max: 27}
+- {id: policy_rate, name: Policy interest rate, category: context, unit: "%", higher_is_better: false, scored: false, normalization: {scale: 4}, module: prices, plausible_min: -0.5, plausible_max: 30}
+- {id: housing_cost_index, name: Real housing cost, category: context, unit: "index", higher_is_better: false, scored: false, normalization: {scale: 40}, module: prices, plausible_min: 40, plausible_max: 260}
+- {id: output_gap, name: Output gap, category: context, unit: "% of potential", higher_is_better: true, scored: false, normalization: {scale: 5}, module: macro, plausible_min: -18, plausible_max: 12}
+- {id: tfp_index, name: Productivity (TFP), category: context, unit: "index", higher_is_better: true, scored: false, normalization: {scale: 40}, module: macro, plausible_min: 70, plausible_max: 220}
+- {id: participation, name: Labor force participation, category: context, unit: "%", higher_is_better: true, scored: false, normalization: {scale: 8}, module: labor, plausible_min: 40, plausible_max: 80}
+- {id: real_wage_index, name: Real wage index, category: context, unit: "index", higher_is_better: true, scored: false, normalization: {scale: 40}, module: labor, plausible_min: 50, plausible_max: 260}
+- {id: revenue, name: Government revenue, category: context, unit: "% GDP", higher_is_better: false, scored: false, normalization: {scale: 20}, module: fiscal, plausible_min: 0, plausible_max: 65}
+- {id: spending, name: Government spending, category: context, unit: "% GDP", higher_is_better: false, scored: false, normalization: {scale: 20}, module: fiscal, plausible_min: 1, plausible_max: 75}
+- {id: interest_cost, name: Debt interest cost, category: context, unit: "% GDP", higher_is_better: false, scored: false, normalization: {scale: 5}, module: fiscal, plausible_min: -5, plausible_max: 25}
+- {id: bond_rate, name: Government borrowing rate, category: context, unit: "%", higher_is_better: false, scored: false, normalization: {scale: 4}, module: fiscal, plausible_min: 0, plausible_max: 30}
+- {id: education_quality, name: Education quality, category: context, unit: "0-100", higher_is_better: true, scored: false, normalization: {scale: 25}, module: education, plausible_min: 10, plausible_max: 97}
+- {id: top_decile_share, name: Top 10% income share, category: context, unit: "%", higher_is_better: false, scored: false, normalization: {scale: 12}, module: distribution, plausible_min: 12, plausible_max: 75}
+# --- connected world mode only (never scored)
+- {id: population_millions, name: Population, category: context, unit: million, higher_is_better: true, scored: false, connected_only: true, normalization: {scale: 30}, module: external, plausible_min: 40, plausible_max: 250}
+- {id: net_migration_rate, name: Net migration, category: context, unit: "per 1,000 / yr", higher_is_better: true, scored: false, connected_only: true, normalization: {scale: 10}, module: external, decimals: 2, plausible_min: -40, plausible_max: 40}
+- {id: exports_gdp, name: Exports, category: context, unit: "% GDP", higher_is_better: true, scored: false, connected_only: true, normalization: {scale: 15}, module: external, plausible_min: 0, plausible_max: 80}
+- {id: imports_gdp, name: Imports, category: context, unit: "% GDP", higher_is_better: true, scored: false, connected_only: true, normalization: {scale: 15}, module: external, plausible_min: 0, plausible_max: 80}
+- {id: trade_balance, name: Trade balance, category: context, unit: "% GDP", higher_is_better: true, scored: false, connected_only: true, normalization: {scale: 5}, module: external, plausible_min: -25, plausible_max: 25}
+- {id: foreign_relations, name: Foreign relations, category: context, unit: "-100 to 100", higher_is_better: true, scored: false, connected_only: true, normalization: {scale: 50}, module: external, decimals: 0, plausible_min: -100, plausible_max: 100}

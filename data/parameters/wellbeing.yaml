@@ -1,0 +1,19 @@
+# Wellbeing module: life satisfaction on a 0-10 scale, World Happiness Report style coefficients.
+trend_growth: {value: 0.016, low: 0.016, high: 0.016, unit: "ln/yr", source: "modeling assumption (docs/ARCHITECTURE.md, engine rule 1)", notes: "Median income growth path."}
+tau_ls: {value: 1.5, low: 0.75, high: 3.0, unit: years, source: "Clark, Diener, Georgellis & Lucas 2008 (adaptation; partial); modeling assumption"}
+income: {value: 0.30, low: 0.20, high: 0.50, unit: "points per ln unit of median income", source: "Helliwell et al. World Happiness Report 2019-2022 (Table 2.1, log GDP per capita coefficient about 0.25-0.35); Stevenson & Wolfers 2013; Kahneman & Deaton 2010"}
+health: {value: 0.035, low: 0.02, high: 0.05, unit: "points per year of life expectancy", source: "World Happiness Report Table 2.1 (healthy life expectancy about 0.03)"}
+poverty: {value: 0.015, low: 0.005, high: 0.030, unit: "points per pp poverty", source: "World Happiness Report (social support coefficient about 2 per unit; poverty as proxy); Clark et al. 2018 (World Happiness Report ch.)"}
+support: {value: 0.05, low: 0.0, high: 0.12, unit: "points per % GDP of safety net at the origin", source: "Pacek & Radcliff 2008 (welfare generosity and life satisfaction); Ouweneel 2002; Flavin, Pacek & Radcliff 2011", notes: "Safety net as social-support proxy; diminishing and uncertain (crowding-out of informal support, Brooks 2000)."}
+support_scale: {value: 4.0, low: 2.0, high: 8.0, unit: "% GDP", source: "modeling assumption"}
+freedom_civil: {value: 0.012, low: 0.005, high: 0.020, unit: "points per civil-liberties index point", source: "World Happiness Report Table 2.1 (freedom to make life choices about 1.0-1.5 per unit); Inglehart et al. 2008"}
+freedom_economic: {value: 0.008, low: 0.002, high: 0.015, unit: "points per economic-freedom index point", source: "Ott 2011; Gehring 2013 (economic freedom and happiness); Veenhoven 2000"}
+trust: {value: 0.012, low: 0.005, high: 0.025, unit: "points per pp of trust in government", source: "Helliwell & Wang 2011 (trust and well-being); World Happiness Report 2012 and 2013 ch.2; perceptions-of-corruption coefficient about -0.5"}
+generosity: {value: 0.05, low: 0.0, high: 0.15, unit: "points per ln unit of median income", source: "World Happiness Report Table 2.1 (generosity residual); Andreoni 2006 (giving rises with income). Modeling assumption for the proxy"}
+unemployment: {value: 0.06, low: 0.03, high: 0.10, unit: "points per pp unemployment", source: "Di Tella, MacCulloch & Oswald 2001 (AER) and 2003 (REStat), macro effects of unemployment and inflation; Winkelmann & Winkelmann 1998"}
+inflation: {value: 0.035, low: 0.010, high: 0.060, unit: "points per pp of inflation deviation", source: "Di Tella, MacCulloch & Oswald 2001 (AER): inflation penalty about half the unemployment penalty per pp"}
+housing: {value: 0.006, low: 0.002, high: 0.012, unit: "points per housing cost index point", source: "Clark & Oswald 2002; Foye 2017 (housing affordability and life satisfaction); modeling assumption for scale"}
+leave: {value: 0.0035, low: 0.0, high: 0.007, unit: "points per week at the origin", source: "Aitken et al. 2018 (paid family leave and wellbeing); Nandi et al. 2018; Rossin-Slater et al. 2013"}
+leave_scale: {value: 20.0, low: 10.0, high: 30.0, unit: weeks, source: "modeling assumption"}
+violence: {value: 0.0006, low: 0.0002, high: 0.0015, unit: "points per violent crime per 100k", source: "Cheung & Gunasekara 2021 (crime and wellbeing); Dustmann & Fasani 2016 (crime and mental health)"}
+environment: {value: 0.004, low: 0.0, high: 0.010, unit: "points per environmental quality point", source: "Luechinger 2009 (air pollution and life satisfaction); Welsch 2006; Ferreira et al. 2013"}

@@ -1,0 +1,24 @@
+# Neutral issue list for persona priorities (population/personas.py). Same list for every country.
+# Wording is descriptive; no issue label implies a position. weights are baseline salience (0-1) before
+# household circumstances adjust them (see personas.py).
+issues:
+  - {id: jobs_wages, label: jobs and wages, weight: 0.80}
+  - {id: cost_of_living, label: cost of living and prices, weight: 0.85}
+  - {id: health_care, label: health care costs and coverage, weight: 0.75}
+  - {id: housing, label: housing costs, weight: 0.60}
+  - {id: crime_safety, label: crime and public safety, weight: 0.65}
+  - {id: education, label: schools and education, weight: 0.55}
+  - {id: taxes, label: taxes, weight: 0.60}
+  - {id: national_debt, label: the national debt and deficits, weight: 0.40}
+  - {id: retirement, label: retirement security, weight: 0.50}
+  - {id: environment, label: environment and climate, weight: 0.45}
+  - {id: energy, label: energy prices and supply, weight: 0.45}
+  - {id: civil_liberties, label: civil liberties and privacy, weight: 0.35}
+  - {id: government_trust, label: honesty and accountability in government, weight: 0.50}
+  - {id: drugs, label: drug policy and addiction, weight: 0.35}
+  - {id: guns, label: gun policy, weight: 0.40}
+  - {id: family_policy, label: child care and family policy, weight: 0.40}
+  - {id: business_climate, label: small business and regulation, weight: 0.35}
+  - {id: social_values, label: social and cultural issues, weight: 0.35}
+  - {id: infrastructure, label: roads, transit and utilities, weight: 0.35}
+  - {id: inequality, label: income and wealth gaps, weight: 0.40}

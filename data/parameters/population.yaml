@@ -1,0 +1,374 @@
+# Population micro-simulation parameters. id = population.<name>.
+# Structure parameters (earnings, wealth, premia) shape the generated households and are always read at their nominal
+# value so the population is identical in every run; behavioural and incidence parameters follow sensitivity mode.
+earnings_level:
+  value: 28500
+  low: 22000
+  high: 34000
+  unit: "$/household/yr"
+  source: "modeling assumption, calibrated so median household net income at baseline is 52,000 (config/baseline.yaml)"
+  notes: "Reference household earnings (HS graduate, services, suburban, age 25, one adult) before premia."
+edu_premium_no_diploma:
+  value: -0.25
+  low: -0.35
+  high: -0.15
+  unit: "log points"
+  source: "Autor (2014), Science 344:843-851; Card (1999) Handbook of Labor Economics vol. 3"
+  notes: "Earnings of heads without a high-school diploma relative to high-school graduates."
+edu_premium_some_college:
+  value: 0.12
+  low: 0.05
+  high: 0.20
+  unit: "log points"
+  source: "Autor (2014), Science 344:843-851"
+  notes: "Some college or associate degree relative to high school."
+edu_premium_bachelors:
+  value: 0.45
+  low: 0.35
+  high: 0.60
+  unit: "log points"
+  source: "Autor (2014), Science 344:843-851; Goldin and Katz (2008), The Race between Education and Technology"
+  notes: "Bachelor's degree relative to high school (college wage premium about 0.5-0.6 log points)."
+edu_premium_graduate:
+  value: 0.70
+  low: 0.55
+  high: 0.90
+  unit: "log points"
+  source: "Autor (2014), Science 344:843-851"
+  notes: "Graduate or professional degree relative to high school."
+sector_premium_services:
+  value: 0.0
+  low: -0.05
+  high: 0.05
+  unit: "log points"
+  source: "BLS Current Employment Statistics average hourly earnings by industry (approximate, relative)"
+  notes: "Reference sector."
+sector_premium_professional:
+  value: 0.15
+  low: 0.05
+  high: 0.25
+  unit: "log points"
+  source: "BLS Current Employment Statistics average hourly earnings by industry (approximate, relative)"
+  notes: "Professional, finance, information."
+sector_premium_manufacturing:
+  value: 0.06
+  low: 0.0
+  high: 0.12
+  unit: "log points"
+  source: "BLS Current Employment Statistics average hourly earnings by industry (approximate, relative)"
+  notes: ""
+sector_premium_construction:
+  value: 0.04
+  low: -0.02
+  high: 0.10
+  unit: "log points"
+  source: "BLS Current Employment Statistics average hourly earnings by industry (approximate, relative)"
+  notes: ""
+sector_premium_health_education:
+  value: 0.0
+  low: -0.06
+  high: 0.06
+  unit: "log points"
+  source: "BLS Current Employment Statistics average hourly earnings by industry (approximate, relative)"
+  notes: "Education and health services."
+sector_premium_retail_hospitality:
+  value: -0.18
+  low: -0.25
+  high: -0.10
+  unit: "log points"
+  source: "BLS Current Employment Statistics average hourly earnings by industry (approximate, relative)"
+  notes: "Retail trade, leisure and hospitality."
+sector_premium_energy_agriculture:
+  value: 0.05
+  low: -0.05
+  high: 0.15
+  unit: "log points"
+  source: "BLS Current Employment Statistics average hourly earnings by industry (approximate, relative)"
+  notes: "Mining, utilities and farming, pooled."
+sector_premium_public:
+  value: 0.03
+  low: -0.03
+  high: 0.09
+  unit: "log points"
+  source: "BLS Employer Costs for Employee Compensation, state and local government (approximate, relative)"
+  notes: ""
+urban_premium:
+  value: 0.15
+  low: 0.05
+  high: 0.25
+  unit: "log points"
+  source: "Glaeser and Mare (2001), Journal of Labor Economics 19:316-342 (urban wage premium about 0.1-0.3)"
+  notes: "Gap between urban and rural earnings, applied symmetrically around suburban."
+experience_linear:
+  value: 0.045
+  low: 0.035
+  high: 0.055
+  unit: "log points/yr"
+  source: "Murphy and Welch (1990), Journal of Business and Economic Statistics 8:203-229; Lemieux (2006)"
+  notes: "Linear term of the Mincer experience profile, ages 25-60."
+experience_quad:
+  value: -0.00075
+  low: -0.0010
+  high: -0.0005
+  unit: "log points/yr^2"
+  source: "Murphy and Welch (1990), Journal of Business and Economic Statistics 8:203-229"
+  notes: "Quadratic term of the experience profile."
+two_adult_premium:
+  value: 0.30
+  low: 0.20
+  high: 0.40
+  unit: "log points"
+  source: "Census CPS ASEC: median income of married-couple households is about 1.35x that of one-adult households"
+  notes: "Extra earnings of a household with two or more adults."
+wage_sigma:
+  value: 0.33
+  low: 0.25
+  high: 0.45
+  unit: "log points"
+  source: "modeling assumption, calibrated to the baseline gini of 0.46 (config/baseline.yaml)"
+  notes: "Standard deviation of residual household earnings; the residual wage inequality in Autor, Katz and Kearney (2008) is about 0.5-0.6."
+top_earner_share:
+  value: 0.06
+  low: 0.03
+  high: 0.09
+  unit: "share of households"
+  source: "Piketty and Saez (2003), QJE 118:1-41 (earnings concentration in the top few percent); modeling assumption calibrated to the baseline top-decile share"
+  notes: "Households drawn into the high-earner block."
+top_earner_premium:
+  value: 1.1
+  low: 0.8
+  high: 1.4
+  unit: "log points"
+  source: "modeling assumption calibrated to the baseline top-decile share of 34% (config/baseline.yaml)"
+  notes: "Mean extra log earnings of the high-earner block."
+wealth_income_elasticity:
+  value: 0.9
+  low: 0.7
+  high: 1.1
+  unit: "ratio"
+  source: "Cagetti and De Nardi (2008), Journal of Economic Surveys; Survey of Consumer Finances 2022 (wealth rises roughly proportionally with income)"
+  notes: "Elasticity of household wealth to household earnings."
+wealth_sigma:
+  value: 1.3
+  low: 1.0
+  high: 1.6
+  unit: "log points"
+  source: "Survey of Consumer Finances 2022 (log-net-worth dispersion at fixed age and income); modeling assumption"
+  notes: ""
+wealth_tail_share:
+  value: 0.03
+  low: 0.02
+  high: 0.05
+  unit: "share of households"
+  source: "Saez and Zucman (2016), QJE 131:519-578 (top wealth shares); modeling assumption"
+  notes: "Share of households drawn from the Pareto tail."
+wealth_tail_min:
+  value: 8.0
+  low: 5.0
+  high: 12.0
+  unit: "x annual earnings"
+  source: "modeling assumption"
+  notes: "Lower bound of the tail, in multiples of reference earnings."
+wealth_tail_max:
+  value: 150.0
+  low: 80.0
+  high: 400.0
+  unit: "x annual earnings"
+  source: "modeling assumption"
+  notes: "Upper truncation of the tail so that a few extreme draws cannot dominate sample statistics of 10,000 households."
+wealth_tail_alpha:
+  value: 1.3
+  low: 1.2
+  high: 1.8
+  unit: "Pareto exponent"
+  source: "Vermeulen (2018), Review of Income and Wealth 64:357-387 (US wealth Pareto exponent about 1.3-1.6)"
+  notes: ""
+head_share:
+  value: 0.65
+  low: 0.55
+  high: 0.75
+  unit: "share"
+  source: "Census CPS ASEC; modeling assumption"
+  notes: "Head's share of earnings in a two-adult household. The rest stays when the head is out of work."
+informal_support:
+  value: 0.1
+  low: 0.05
+  high: 0.25
+  unit: "x earnings potential"
+  source: "modeling assumption"
+  notes: "Savings drawdown, gifts and informal work of households with no employed head, as a share of earnings potential."
+pension_ratio:
+  value: 0.35
+  low: 0.25
+  high: 0.5
+  unit: "x earnings potential"
+  source: "Federal Reserve SCF 2022 retirement income from private plans and savings; modeling assumption"
+  notes: "Private retirement income of retired households (heads 62+ outside the labour force) when no public pension exists."
+capital_yield:
+  value: 0.03
+  low: 0.02
+  high: 0.05
+  unit: "per year"
+  source: "Jorda, Knoll, Kuvshinov, Schularick and Taylor (2019), QJE 134:1225-1298 (real return on household wealth about 4-7%; net of debt and fees lower)"
+  notes: "Taxable return on household net worth."
+annual_hours:
+  value: 2000
+  low: 1800
+  high: 2080
+  unit: "hours/yr"
+  source: "Standard full-time year (40 h x 50 weeks); BLS"
+  notes: "Converts the hourly minimum wage to annual earnings."
+payroll_worker_share:
+  value: 0.5
+  low: 0.5
+  high: 1.0
+  unit: "share"
+  source: "Statutory split of the combined payroll rate; Gruber (1997), Journal of Political Economy 105:622-648 and CBO (2018) assume workers bear the employer half in the long run"
+  notes: "Share of the combined payroll rate charged directly to workers. The employer half reaches workers through the real wage index (labour module), not here."
+wealth_tax_threshold:
+  value: 10000000
+  low: 2000000
+  high: 50000000
+  unit: "$"
+  source: "Saez and Zucman (2019), Journal of Economic Perspectives 33:5-28 (proposals from 2% above 50M to 1% above 1M)"
+  notes: "Net worth above which the wealth tax applies, in real dollars."
+estate_exemption:
+  value: 5000000
+  low: 3000000
+  high: 14000000
+  unit: "$"
+  source: "26 U.S.C. 2010 basic exclusion amount (5.49M in 2017, 13.99M in 2025)"
+  notes: "Estate value exempt from the estate tax."
+ui_eligible_share:
+  value: 0.40
+  low: 0.25
+  high: 0.60
+  unit: "share of unemployed"
+  source: "US Department of Labor ETA, insured unemployment rate relative to total unemployment (recipiency about 25-40% in recent decades)"
+  notes: "Stands in for the six-month benefit limit and eligibility rules: share of unemployed households drawing benefits."
+consumption_floor:
+  value: 0.55
+  low: 0.45
+  high: 0.65
+  unit: "share of income"
+  source: "BLS Consumer Expenditure Survey 2022 (top-quintile expenditure about 55-60% of after-tax income)"
+  notes: "Share of income consumed by the highest earners."
+consumption_span:
+  value: 0.45
+  low: 0.35
+  high: 0.60
+  unit: "share of income"
+  source: "BLS Consumer Expenditure Survey 2022 (bottom quintile spends about all of income)"
+  notes: "Extra consumption share of the lowest earners over the floor."
+consumption_curve:
+  value: 1.2
+  low: 0.8
+  high: 1.6
+  unit: "exponent"
+  source: "modeling assumption fitted to BLS Consumer Expenditure Survey quintiles"
+  notes: "Steepness of the fall in the consumption share with income relative to the median."
+carbon_income_elasticity:
+  value: 0.45
+  low: 0.30
+  high: 0.70
+  unit: "elasticity"
+  source: "Cronin, Fullerton and Sexton (2019), Journal of the Association of Environmental and Resource Economists 6:S169-S208"
+  notes: "Elasticity of household carbon footprint to income; below 1 makes a carbon tax regressive."
+poverty_line:
+  value: 16040
+  low: 12000
+  high: 20000
+  unit: "$/equivalent adult/yr"
+  source: "modeling assumption, calibrated so the baseline poverty rate is 19% (config/baseline.yaml); about 48% of the baseline median equivalized net income"
+  notes: "Fixed real line on net income / sqrt(household size). Baseline poverty is high because the minimal state has no public transfers."
+poverty_line_trend_elasticity:
+  value: 1.0
+  low: 0.5
+  high: 1.0
+  unit: "elasticity"
+  source: "Short (2011), Census SPM thresholds are updated with the trend in expenditure; OECD relative lines move one-for-one with median income"
+  notes: "How the line follows the shared 1.6%/yr baseline trend (never a country's own wages). 1.0 keeps baseline poverty flat while wages grow at trend; 0 would be a strictly fixed real line, which drifts poverty down under productivity growth."
+employment_churn:
+  value: 0.0
+  low: 0.0
+  high: 0.15
+  unit: "share of unemployed per month"
+  source: "modeling assumption (BLS JOLTS implies far higher gross flows; zero keeps moves to the minimum needed to hit macro targets)"
+  notes: "Background job-finding swaps that leave unemployment unchanged. Zero by default: households change state only when macro targets or life-cycle events require it."
+insurance_max_move:
+  value: 0.03
+  low: 0.01
+  high: 0.10
+  unit: "share of households per month"
+  source: "modeling assumption"
+  notes: "Cap on how fast insurance status can move toward the coverage rate."
+health_age_slope:
+  value: 0.0085
+  low: 0.006
+  high: 0.011
+  unit: "per year of age"
+  source: "modeling assumption fitted to CDC NHIS self-rated health by age"
+  notes: "Decline of the health index with age after 25."
+health_income_effect:
+  value: 0.05
+  low: 0.02
+  high: 0.09
+  unit: "health index"
+  source: "Chetty et al. (2016), JAMA 315:1750-1766 (income gradient in health and mortality)"
+  notes: "Health index gain from log income above the median (through tanh)."
+health_insured_effect:
+  value: 0.03
+  low: 0.0
+  high: 0.06
+  unit: "health index"
+  source: "Sommers, Gawande and Baicker (2017), NEJM 377:586-593; Finkelstein et al. (2012), QJE 127:1057-1106 (modest health effects of coverage)"
+  notes: ""
+health_outcome_effect:
+  value: 0.003
+  low: 0.001
+  high: 0.006
+  unit: "health index per point"
+  source: "modeling assumption"
+  notes: "Pass-through of the macro health outcomes index (deviation from baseline) to household health."
+health_drift_rate:
+  value: 0.03
+  low: 0.01
+  high: 0.06
+  unit: "per month"
+  source: "modeling assumption"
+  notes: "Speed of health toward its target."
+health_noise:
+  value: 0.025
+  low: 0.015
+  high: 0.04
+  unit: "health index"
+  source: "modeling assumption"
+  notes: "Monthly health shock; with the drift rate it gives a cross-sectional spread of about 0.1."
+crime_urban_multiplier:
+  value: 1.4
+  low: 1.1
+  high: 1.8
+  unit: "relative risk"
+  source: "BJS National Crime Victimization Survey 2022 (urban versus rural victimization rates)"
+  notes: "Victimization risk in urban areas relative to suburban; averages are renormalized to the metric."
+crime_rural_multiplier:
+  value: 0.7
+  low: 0.5
+  high: 0.9
+  unit: "relative risk"
+  source: "BJS National Crime Victimization Survey 2022"
+  notes: "Victimization risk in rural areas relative to suburban."
+saving_propensity:
+  value: 0.10
+  low: 0.05
+  high: 0.25
+  unit: "share"
+  source: "Dynan, Skinner and Zeldes (2004), Journal of Political Economy 112:397-444; Parker (2017) marginal propensities"
+  notes: "Share of any net income above the baseline-tax outcome that is saved into wealth."
+wealth_tax_from_stock:
+  value: 0.6
+  low: 0.3
+  high: 1.0
+  unit: "share"
+  source: "modeling assumption"
+  notes: "Share of the wealth tax that reduces the wealth stock rather than consumption."

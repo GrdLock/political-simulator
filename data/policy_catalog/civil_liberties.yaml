@@ -1,0 +1,273 @@
+- id: lib_speech_expansion
+  name: Strengthen free speech protection
+  description: Expands legal protection of speech, press and assembly against government and campus limits.
+  domain: civil_liberties
+  lever_changes:
+  - {lever_id: lib_speech_protection, op: add, value: 15, phase_in_years: 2}
+  party_support: {R: 0.5, D: 0.3, L: 0.85}
+  faction_support: {R_POP: 0.7, R_FISC: 0.4, R_BIZ: 0.5, R_SOC: 0.6, D_PROG: 0.2, D_LIB: 0.35, D_MOD: 0.35, L_MIN: 0.95, L_ANCAP: 0.98, L_PRAG: 0.85}
+  support_sources:
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: civil_liberties
+    direction: up
+    magnitude_range: [3, 8]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: [first_amendment]
+- id: lib_fisa_reform
+  name: Warrant requirement for surveillance
+  description: Requires warrants for government access to communications and data of residents.
+  domain: civil_liberties
+  lever_changes:
+  - {lever_id: lib_privacy_protection, op: add, value: 20, phase_in_years: 2}
+  party_support: {R: 0.45, D: 0.5, L: 0.9}
+  faction_support: {R_POP: 0.7, R_FISC: 0.4, R_BIZ: 0.35, R_SOC: 0.4, D_PROG: 0.65, D_LIB: 0.55, D_MOD: 0.4, L_MIN: 0.95, L_ANCAP: 0.98, L_PRAG: 0.85}
+  support_sources:
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: civil_liberties
+    direction: up
+    magnitude_range: [3, 9]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: [fourth_amendment]
+- id: lib_data_privacy_law
+  name: Comprehensive data privacy law
+  description: Sets national rules on commercial and government collection and use of personal data.
+  domain: civil_liberties
+  lever_changes:
+  - {lever_id: lib_privacy_protection, op: add, value: 25, phase_in_years: 3}
+  party_support: {R: 0.3, D: 0.7, L: 0.55}
+  faction_support: {R_POP: 0.35, R_FISC: 0.15, R_BIZ: 0.15, R_SOC: 0.35, D_PROG: 0.8, D_LIB: 0.75, D_MOD: 0.6, L_MIN: 0.65, L_ANCAP: 0.3, L_PRAG: 0.55}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'Pew Research Center (2024): Views on energy development in the U.S.', url: 'https://www.pewresearch.org/science/2024/06/27/views-on-energy-development-in-the-u-s/', note: ''}
+  expected_effects:
+  - metric: civil_liberties
+    direction: up
+    magnitude_range: [3, 10]
+    lag_years: 3
+    source: modeling assumption
+  - metric: business_formation
+    direction: mixed
+    magnitude_range: [-3, 1]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [commerce_clause]
+- id: lib_surveillance_expansion
+  name: Expand surveillance authority
+  description: Broadens government surveillance and data collection for security purposes.
+  domain: civil_liberties
+  lever_changes:
+  - {lever_id: lib_privacy_protection, op: add, value: -20, phase_in_years: 1}
+  party_support: {R: 0.38, D: 0.08, L: 0.0}
+  faction_support: {R_POP: 0.4, R_FISC: 0.45, R_BIZ: 0.55, R_SOC: 0.45, D_PROG: 0.02, D_LIB: 0.1, D_MOD: 0.15, L_MIN: 0.0, L_ANCAP: 0.0, L_PRAG: 0.02}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: civil_liberties
+    direction: down
+    magnitude_range: [-9, -3]
+    lag_years: 2
+    source: modeling assumption
+  - metric: violent_crime
+    direction: mixed
+    magnitude_range: [-10, 5]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [fourth_amendment]
+- id: lib_antidiscrimination_expansion
+  name: Expand anti-discrimination law
+  description: Extends civil-rights protection in work, housing and services to additional categories.
+  domain: civil_liberties
+  lever_changes:
+  - {lever_id: lib_antidiscrimination, op: add, value: 25, phase_in_years: 2}
+  party_support: {R: 0.05, D: 0.85, L: 0.15}
+  faction_support: {R_POP: 0.05, R_FISC: 0.02, R_BIZ: 0.1, R_SOC: 0.0, D_PROG: 0.95, D_LIB: 0.92, D_MOD: 0.85, L_MIN: 0.1, L_ANCAP: 0.0, L_PRAG: 0.25}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: civil_liberties
+    direction: mixed
+    magnitude_range: [-2, 6]
+    lag_years: 3
+    source: modeling assumption
+  - metric: gini
+    direction: down
+    magnitude_range: [-0.01, 0]
+    lag_years: 5
+    source: modeling assumption
+  constitutional_tags: [first_amendment, equal_protection, commerce_clause]
+- id: lib_antidiscrimination_rollback
+  name: Narrow anti-discrimination law
+  description: Limits the scope of federal anti-discrimination requirements on private firms and associations.
+  domain: civil_liberties
+  lever_changes:
+  - {lever_id: lib_antidiscrimination, op: add, value: -15, phase_in_years: 2}
+  party_support: {R: 0.3, D: 0.0, L: 0.6}
+  faction_support: {R_POP: 0.3, R_FISC: 0.5, R_BIZ: 0.4, R_SOC: 0.45, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.0, L_MIN: 0.75, L_ANCAP: 0.9, L_PRAG: 0.5}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: civil_liberties
+    direction: mixed
+    magnitude_range: [-6, 3]
+    lag_years: 3
+    source: modeling assumption
+  - metric: economic_freedom
+    direction: up
+    magnitude_range: [0.5, 3]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: [equal_protection, commerce_clause]
+- id: lib_religious_exemptions_expand
+  name: Expand religious exemptions
+  description: Broadens faith-based exemptions from general laws for individuals, businesses and institutions.
+  domain: civil_liberties
+  lever_changes:
+  - {lever_id: lib_religious_exemptions, op: add, value: 25, phase_in_years: 2}
+  party_support: {R: 0.78, D: 0.04, L: 0.3}
+  faction_support: {R_POP: 0.8, R_FISC: 0.55, R_BIZ: 0.7, R_SOC: 0.98, D_PROG: 0.0, D_LIB: 0.02, D_MOD: 0.08, L_MIN: 0.35, L_ANCAP: 0.2, L_PRAG: 0.3}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: civil_liberties
+    direction: mixed
+    magnitude_range: [-4, 4]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: [first_amendment]
+- id: lib_religious_exemptions_narrow
+  name: Narrow religious exemptions
+  description: Limits faith-based exemptions from generally applicable laws.
+  domain: civil_liberties
+  lever_changes:
+  - {lever_id: lib_religious_exemptions, op: add, value: -20, phase_in_years: 2}
+  party_support: {R: 0.02, D: 0.55, L: 0.15}
+  faction_support: {R_POP: 0.0, R_FISC: 0.0, R_BIZ: 0.02, R_SOC: 0.0, D_PROG: 0.85, D_LIB: 0.6, D_MOD: 0.3, L_MIN: 0.15, L_ANCAP: 0.1, L_PRAG: 0.2}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: civil_liberties
+    direction: mixed
+    magnitude_range: [-4, 4]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: [first_amendment]
+- id: lib_abortion_national_protection
+  name: National statutory abortion protection
+  description: Sets national statutory protection for abortion access.
+  domain: civil_liberties
+  lever_changes:
+  - {lever_id: lib_abortion_policy, op: set, value: national_protection, phase_in_years: 1.0}
+  party_support: {R: 0.02, D: 0.85, L: 0.55}
+  faction_support: {R_POP: 0.02, R_FISC: 0.05, R_BIZ: 0.05, R_SOC: 0.0, D_PROG: 0.95, D_LIB: 0.9, D_MOD: 0.8, L_MIN: 0.6, L_ANCAP: 0.5, L_PRAG: 0.55}
+  support_sources:
+  - {title: 'Pew Research Center (2024): Public support for legal abortion two years after Dobbs', url: 'https://www.pewresearch.org/politics/2024/05/13/broad-public-support-for-legal-abortion-persists-2-years-after-dobbs/', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: life_satisfaction
+    direction: mixed
+    magnitude_range: [-0.1, 0.1]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: [due_process, federalism, commerce_clause]
+- id: lib_abortion_gestational_limit
+  name: National gestational limit on abortion
+  description: Sets a national gestational limit on abortion with exceptions.
+  domain: civil_liberties
+  lever_changes:
+  - {lever_id: lib_abortion_policy, op: set, value: gestational_limit, phase_in_years: 1.0}
+  party_support: {R: 0.35, D: 0.06, L: 0.05}
+  faction_support: {R_POP: 0.4, R_FISC: 0.3, R_BIZ: 0.3, R_SOC: 0.7, D_PROG: 0.02, D_LIB: 0.05, D_MOD: 0.15, L_MIN: 0.05, L_ANCAP: 0.02, L_PRAG: 0.05}
+  support_sources:
+  - {title: 'Pew Research Center (2024): Public support for legal abortion two years after Dobbs', url: 'https://www.pewresearch.org/politics/2024/05/13/broad-public-support-for-legal-abortion-persists-2-years-after-dobbs/', note: ''}
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: life_satisfaction
+    direction: mixed
+    magnitude_range: [-0.1, 0.1]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: [due_process, federalism]
+- id: lib_abortion_national_restriction
+  name: National restriction on abortion
+  description: Sets a national statutory restriction on abortion with limited exceptions.
+  domain: civil_liberties
+  lever_changes:
+  - {lever_id: lib_abortion_policy, op: set, value: national_restriction, phase_in_years: 1.0}
+  party_support: {R: 0.12, D: 0.0, L: 0.01}
+  faction_support: {R_POP: 0.1, R_FISC: 0.05, R_BIZ: 0.03, R_SOC: 0.45, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.0, L_MIN: 0.02, L_ANCAP: 0.0, L_PRAG: 0.0}
+  support_sources:
+  - {title: 'Pew Research Center (2024): Public support for legal abortion two years after Dobbs', url: 'https://www.pewresearch.org/politics/2024/05/13/broad-public-support-for-legal-abortion-persists-2-years-after-dobbs/', note: ''}
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: life_satisfaction
+    direction: mixed
+    magnitude_range: [-0.15, 0.1]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: [due_process, federalism, commerce_clause]
+- id: lib_voting_access_expansion
+  name: Expand voting access
+  description: Expands early voting, mail voting and automatic voter registration.
+  domain: civil_liberties
+  lever_changes:
+  - {lever_id: lib_voting_access, op: add, value: 25, phase_in_years: 2}
+  party_support: {R: 0.15, D: 0.85, L: 0.35}
+  faction_support: {R_POP: 0.1, R_FISC: 0.12, R_BIZ: 0.2, R_SOC: 0.15, D_PROG: 0.95, D_LIB: 0.9, D_MOD: 0.8, L_MIN: 0.35, L_ANCAP: 0.3, L_PRAG: 0.4}
+  support_sources:
+  - {title: 'Pew Research Center (2024): Views on early voting, voter ID and election-day holiday', url: 'https://www.pewresearch.org/politics/2024/02/07/bipartisan-support-for-early-in-person-voting-voter-id-election-day-national-holiday/', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  expected_effects:
+  - metric: trust_in_government
+    direction: mixed
+    magnitude_range: [-2, 3]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [voting_rights]
+- id: lib_voting_access_restriction
+  name: Voter ID with reduced early and mail voting
+  description: Requires photo identification and limits early and mail voting.
+  domain: civil_liberties
+  lever_changes:
+  - {lever_id: lib_voter_id, op: set, value: true, phase_in_years: 1.0}
+  - {lever_id: lib_voting_access, op: add, value: -15, phase_in_years: 1}
+  party_support: {R: 0.6, D: 0.02, L: 0.1}
+  faction_support: {R_POP: 0.8, R_FISC: 0.5, R_BIZ: 0.55, R_SOC: 0.65, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.03, L_MIN: 0.15, L_ANCAP: 0.1, L_PRAG: 0.1}
+  support_sources:
+  - {title: 'Pew Research Center (2024): Views on early voting, voter ID and election-day holiday', url: 'https://www.pewresearch.org/politics/2024/02/07/bipartisan-support-for-early-in-person-voting-voter-id-election-day-national-holiday/', note: ''}
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: trust_in_government
+    direction: mixed
+    magnitude_range: [-3, 3]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: [voting_rights]
+- id: lib_voter_id
+  name: Photo voter ID requirement
+  description: Requires photo identification to vote, with free IDs available.
+  domain: civil_liberties
+  lever_changes:
+  - {lever_id: lib_voter_id, op: set, value: true, phase_in_years: 1.0}
+  party_support: {R: 0.9, D: 0.2, L: 0.3}
+  faction_support: {R_POP: 0.95, R_FISC: 0.85, R_BIZ: 0.85, R_SOC: 0.9, D_PROG: 0.05, D_LIB: 0.15, D_MOD: 0.4, L_MIN: 0.3, L_ANCAP: 0.2, L_PRAG: 0.4}
+  support_sources:
+  - {title: 'Pew Research Center (2024): Views on early voting, voter ID and election-day holiday', url: 'https://www.pewresearch.org/politics/2024/02/07/bipartisan-support-for-early-in-person-voting-voter-id-election-day-national-holiday/', note: ''}
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: trust_in_government
+    direction: mixed
+    magnitude_range: [-1, 2]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: [voting_rights]

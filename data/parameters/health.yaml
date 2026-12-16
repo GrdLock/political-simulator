@@ -1,0 +1,68 @@
+# Health module. Offsets are relative to the baseline (market model, no public spending, no mandate).
+trend_growth: {value: 0.016, low: 0.016, high: 0.016, unit: "ln/yr", source: "modeling assumption (docs/ARCHITECTURE.md, engine rule 1)", notes: "Baseline growth path of level metrics (GDP per capita, median income, health cost)."}
+tau_coverage: {value: 2.0, low: 1.0, high: 4.0, unit: years, source: "modeling assumption", notes: "Enrollment and take-up ramp (ACA expansion took about 3 years)."}
+tau_cost: {value: 3.0, low: 1.5, high: 6.0, unit: years, source: "modeling assumption"}
+tau_le: {value: 6.0, low: 4.0, high: 10.0, unit: years, source: "modeling assumption", notes: "Population life expectancy responds slowly."}
+tau_outcomes: {value: 3.0, low: 1.5, high: 6.0, unit: years, source: "modeling assumption"}
+tau_innovation: {value: 15.0, low: 8.0, high: 25.0, unit: years, source: "Cockburn, Lanthier & Williams 2018 (drug development lags); modeling assumption", notes: "Stock of innovation foregone under price controls builds over long lags."}
+adequacy_shape: {value: 2.5, low: 1.5, high: 4.0, unit: "-", source: "modeling assumption", notes: "g(x) = 1 - exp(-shape * x), x = public spending / spending needed for the model. Diminishing returns beyond adequacy."}
+req_market: {value: 2.5, low: 1.5, high: 4.0, unit: "% GDP", source: "KFF/CMS national health expenditure accounts (public safety-net outlays); modeling assumption", notes: "Spending that fully funds the safety-net version of the model."}
+req_subsidized_market: {value: 3.5, low: 2.5, high: 5.0, unit: "% GDP", source: "CBO 2023 ACA subsidy and Medicaid expansion cost estimates (about 1.5-2% GDP); modeling assumption"}
+req_public_option: {value: 5.0, low: 3.5, high: 7.0, unit: "% GDP", source: "CBO 2020 public option scoring; modeling assumption"}
+req_single_payer: {value: 10.5, low: 9.0, high: 12.0, unit: "% GDP", source: "docs/levers.yaml: 'roughly 9-12% of GDP'; Mercatus/Urban single-payer estimates ($28-34 trillion per decade)"}
+req_hsa_centric: {value: 1.5, low: 0.8, high: 2.5, unit: "% GDP", source: "Tax expenditure estimates for HSAs plus catastrophic subsidies; modeling assumption"}
+floor_market: {value: 0.0, low: 0.0, high: 0.0, unit: "coverage pp", source: "definition", notes: "Baseline model: zero offset at zero spending."}
+floor_subsidized_market: {value: 2.0, low: 0.0, high: 4.0, unit: "coverage pp", source: "modeling assumption", notes: "Regulated exchanges without subsidies add little."}
+floor_public_option: {value: 3.0, low: 0.0, high: 6.0, unit: "coverage pp", source: "modeling assumption"}
+floor_single_payer: {value: 15.0, low: 8.0, high: 25.0, unit: "coverage pp", source: "modeling assumption", notes: "Legal coverage without funding is nominal; shortfall is penalized in outcomes (waiting times)."}
+floor_hsa_centric: {value: 0.0, low: -2.0, high: 2.0, unit: "coverage pp", source: "modeling assumption"}
+ceil_market: {value: 14.0, low: 8.0, high: 20.0, unit: "coverage pp", source: "Medicaid expansion studies: Sommers et al. 2012 (NEJM); Finkelstein et al. 2012 (Oregon Health Insurance Experiment)"}
+ceil_subsidized_market: {value: 28.0, low: 20.0, high: 36.0, unit: "coverage pp", source: "Courtemanche et al. 2017 (ACA coverage gains); Frean, Gruber & Sommers 2017"}
+ceil_public_option: {value: 33.0, low: 24.0, high: 40.0, unit: "coverage pp", source: "CBO 2020 public option coverage estimates; modeling assumption"}
+ceil_single_payer: {value: 40.0, low: 35.0, high: 42.0, unit: "coverage pp", source: "OECD Health at a Glance (universal coverage systems); baseline coverage 58% implies a cap near 98%"}
+ceil_hsa_centric: {value: 14.0, low: 6.0, high: 22.0, unit: "coverage pp", source: "Cannon; Fronstin 2019 EBRI HSA data; modeling assumption", notes: "Moderate coverage: catastrophic plans plus savings accounts."}
+mandate_gain: {value: 4.0, low: 1.0, high: 7.0, unit: "coverage pp", source: "CBO 2017 (repeal of mandate: 4 million fewer insured); Hackmann, Kolstad & Kowalski 2015 (Massachusetts)"}
+mandate_saturation: {value: 0.6, low: 0.3, high: 0.9, unit: "-", source: "modeling assumption", notes: "Mandate adds less when subsidies already saturate coverage."}
+pre_gain: {value: 3.0, low: 1.0, high: 5.0, unit: "coverage pp", source: "Kaiser Family Foundation 2019 (pre-existing condition protection and access); modeling assumption"}
+pre_adverse: {value: 4.5, low: 2.0, high: 8.0, unit: "coverage pp", source: "Cutler & Reber 1998; Hackmann et al. 2015 (adverse selection in community-rated markets)", notes: "Guaranteed issue without a mandate or subsidies shrinks the pool."}
+pre_cost: {value: 0.015, low: 0.0, high: 0.04, unit: "ln cost", source: "CBO 2017 (premium effects of guaranteed issue); modeling assumption"}
+income_coverage: {value: 20.0, low: 8.0, high: 30.0, unit: "coverage pp per ln income", source: "Gruber & Madrian 2004 (insurance and employment); modeling assumption"}
+unemp_coverage: {value: 1.2, low: 0.5, high: 2.0, unit: "coverage pp per pp unemployment", source: "Gruber & Madrian 1997; Cawley & Simon 2005 (job loss and employer coverage)", notes: "Damped by public funding adequacy."}
+admin_public_option: {value: -0.02, low: -0.05, high: 0.01, unit: ln cost, source: "Himmelstein et al. 2014 (administrative costs); modeling assumption"}
+admin_single_payer: {value: -0.05, low: -0.09, high: 0.0, unit: ln cost, source: "Himmelstein, Campbell & Woolhandler 2020 (Annals); CBO 2020 single-payer options (admin savings 3-5% of spend)"}
+admin_subsidized_market: {value: 0.0, low: -0.02, high: 0.02, unit: ln cost, source: "modeling assumption"}
+admin_hsa_centric: {value: -0.01, low: -0.04, high: 0.02, unit: ln cost, source: "modeling assumption"}
+cost_hsa_level: {value: -0.08, low: -0.15, high: 0.0, unit: ln cost, source: "Newhouse 1993 (RAND Health Insurance Experiment: cost sharing cut spending about 30%); Buntin et al. 2011 (CDHP spending 5-15% lower); Haviland et al. 2016"}
+price_single_payer: {value: -0.18, low: -0.30, high: -0.05, unit: ln cost, source: "Anderson, Hussey et al. 2003 (It's the prices, stupid); OECD Health Statistics comparisons; CBO 2020 (provider payment rates)", notes: "Monopsony pricing."}
+price_public_option: {value: -0.04, low: -0.10, high: 0.0, unit: ln cost, source: "CBO 2020 public option scoring (rates tied to Medicare)"}
+util_per_coverage_pp: {value: 0.0035, low: 0.0015, high: 0.006, unit: "ln cost per pp of coverage", source: "Finkelstein et al. 2012 (Oregon: Medicaid raised spending about 25% for the covered); RAND HIE (Manning et al. 1987)"}
+price_control_gain: {value: 0.0030, low: 0.0015, high: 0.005, unit: "ln cost per index point at the origin", source: "Anderson et al. 2003; CBO 2022 (drug price negotiation effects); Dubois et al. 2022 (price controls and innovation)"}
+price_control_scale: {value: 70.0, low: 40.0, high: 100.0, unit: "index", source: "modeling assumption", notes: "Diminishing returns; cost-shifting to non-covered services."}
+supply_gain: {value: 0.0015, low: 0.0005, high: 0.003, unit: "ln cost per index point", source: "Cutler, Huckman & Kolstad 2010 (certificate of need); Kleiner et al. 2016 (scope of practice)"}
+supply_scale: {value: 60.0, low: 40.0, high: 100.0, unit: "index", source: "modeling assumption"}
+gdp_cost_elasticity: {value: 1.0, low: 0.8, high: 1.3, unit: "-", source: "Newhouse 1992; Chernew & Newhouse 2012 (income elasticity of health spending); Baumol 1967"}
+cov_le: {value: 0.012, low: 0.0, high: 0.025, unit: "years per pp coverage", source: "Sommers, Baicker & Epstein 2012 (NEJM, mortality); Finkelstein et al. 2012 (Oregon: no significant physical health effect); Card, Dobkin & Maestas 2009 (Medicare at 65); Wilper et al. 2009", notes: "Literature disagrees; low bound is the Oregon null."}
+cov_outcomes: {value: 0.08, low: 0.0, high: 0.15, unit: "index points per pp coverage", source: "Baicker et al. 2013 (Oregon: depression, financial strain); modeling assumption", notes: "Access, financial protection and mental health beyond mortality."}
+prevention_gain: {value: 1.2, low: 0.4, high: 2.0, unit: "years per % GDP at the origin", source: "Bunker 2001; Mokdad et al. 2004; Trust for America's Health; Masters et al. 2017 (public health spending and mortality)"}
+prevention_scale: {value: 0.5, low: 0.3, high: 1.0, unit: "% GDP", source: "modeling assumption"}
+income_le: {value: 2.5, low: 1.0, high: 4.0, unit: "years per ln income", source: "Preston 1975 curve; Deaton 2013; Chetty et al. 2016 (JAMA income-longevity gradient)"}
+poverty_le: {value: 0.06, low: 0.02, high: 0.12, unit: "years per pp poverty", source: "Chetty et al. 2016 (JAMA); Bor, Cohen & Galea 2017"}
+violence_le: {value: 0.0006, low: 0.0002, high: 0.0015, unit: "years per violent crime per 100k", source: "CDC WONDER homicide years of life lost; Kochanek et al.; modeling assumption for scaling"}
+env_le: {value: 0.03, low: 0.01, high: 0.06, unit: "years per environmental quality point", source: "Pope, Ezzati & Dockery 2009 (NEJM, PM2.5 and life expectancy); Correia et al. 2013"}
+safety_le: {value: 0.0015, low: 0.0005, high: 0.003, unit: "years per index point at the origin", source: "BLS Census of Fatal Occupational Injuries; Ruser 1991; modeling assumption for scaling"}
+safety_scale: {value: 60.0, low: 40.0, high: 100.0, unit: "index", source: "modeling assumption"}
+drug_le_strict_prohibition: {value: -0.05, low: -0.20, high: 0.05, unit: years, source: "Werb et al. 2011 (enforcement and drug market violence); Degenhardt et al. 2014; modeling assumption"}
+drug_le_cannabis_legal: {value: 0.02, low: -0.05, high: 0.10, unit: years, source: "Bachhuber et al. 2014 (opioid mortality and cannabis laws; later contested by Shover et al. 2019)"}
+drug_le_decriminalized: {value: 0.05, low: -0.10, high: 0.15, unit: years, source: "Hughes & Stevens 2010 (Portugal); Oregon Measure 110 evaluations (Spencer 2024: no measurable benefit)", notes: "Wide range: Portugal and Oregon point in different directions."}
+drug_le_legal_regulated: {value: 0.03, low: -0.15, high: 0.15, unit: years, source: "modeling assumption; Caulkins et al. 2016 (RAND, uncertain cost of legal supply)"}
+treatment_gain: {value: 0.8, low: 0.2, high: 1.5, unit: "years per % GDP at the origin", source: "Larochelle et al. 2018 (MOUD and overdose death reduction); Sordo et al. 2017"}
+treatment_scale: {value: 0.2, low: 0.1, high: 0.4, unit: "% GDP", source: "modeling assumption"}
+innovation_drag: {value: -0.007, low: -0.015, high: -0.002, unit: "years per index point at the origin", source: "Cockburn et al. 2018; CBO 2021 (H.R.3 would cut new drugs by about 2.6% over a decade); Abbott & Vernon 2007; Lichtenberg 2005", notes: "Long-lag stock; innovation foregone."}
+innovation_scale: {value: 60.0, low: 40.0, high: 100.0, unit: "index", source: "modeling assumption"}
+supply_le: {value: 0.0015, low: -0.001, high: 0.004, unit: "years per index point at the origin", source: "Kleiner et al. 2016 (scope of practice); FDA approval-speed safety trade-offs (Philipson & Sun 2008)", notes: "Access gains versus safety oversight; sign uncertain."}
+sp_wait_le: {value: 0.6, low: 0.2, high: 1.2, unit: "years at full shortfall", source: "OECD waiting-time data; Esmail 2008 (Fraser Institute); Siciliani et al. 2013 (OECD waiting-time policies); modeling assumption", notes: "Underfunded single payer rations by waiting time."}
+sp_wait_outcomes: {value: 6.0, low: 2.0, high: 10.0, unit: "index points at full shortfall", source: "modeling assumption"}
+hsa_le: {value: -0.10, low: -0.30, high: 0.05, unit: years, source: "Newhouse 1993 (RAND HIE: poor and sick worse off under cost sharing); Brot-Goldberg et al. 2017 (high-deductible plans cut valuable care)"}
+out_per_year: {value: 5.0, low: 3.0, high: 8.0, unit: "index points per year of LE", source: "modeling assumption", notes: "Maps life-expectancy deviation onto the 0-100 outcomes index."}
+price_subsidized_market: {value: 0.0, low: -0.03, high: 0.02, unit: ln cost, source: "modeling assumption", notes: "Exchanges negotiate little on price."}
+price_hsa_centric: {value: 0.0, low: -0.02, high: 0.03, unit: ln cost, source: "Cannon; Cutler 2014 (price transparency may lower prices); modeling assumption"}

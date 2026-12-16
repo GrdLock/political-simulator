@@ -1,0 +1,400 @@
+- id: health_premium_subsidies
+  name: Premium subsidies for regulated exchanges
+  description: Creates regulated insurance exchanges with income-based premium subsidies and community-rated coverage for pre-existing conditions.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: health_model, op: set, value: subsidized_market, phase_in_years: 1.0}
+  - {lever_id: health_public_spending, op: add, value: 3.5, phase_in_years: 2}
+  - {lever_id: health_preexisting_protection, op: set, value: true, phase_in_years: 1.0}
+  party_support: {R: 0.12, D: 0.9, L: 0.03}
+  faction_support: {R_POP: 0.2, R_FISC: 0.05, R_BIZ: 0.2, R_SOC: 0.1, D_PROG: 0.8, D_LIB: 0.95, D_MOD: 0.92, L_MIN: 0.02, L_ANCAP: 0, L_PRAG: 0.06}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'KFF: Public opinion on Medicare-for-All and other national health plan proposals', url: 'https://www.kff.org/public-opinion/current-and-historical-public-opinion-on-medicare-for-all-and-other-national-health-plan-proposals/', note: ''}
+  expected_effects:
+  - metric: coverage_rate
+    direction: up
+    magnitude_range: [15, 30]
+    lag_years: 3
+    source: CBO, Federal Subsidies for Health Insurance (2024)
+  - metric: deficit
+    direction: up
+    magnitude_range: [0.5, 1.5]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: []
+- id: health_preexisting_protection_rule
+  name: Pre-existing condition protection
+  description: Requires insurers to cover all applicants at community rates, with no change to the underlying insurance market.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: health_preexisting_protection, op: set, value: true, phase_in_years: 1.0}
+  party_support: {R: 0.5, D: 0.85, L: 0.12}
+  faction_support: {R_POP: 0.6, R_FISC: 0.3, R_BIZ: 0.4, R_SOC: 0.55, D_PROG: 0.8, D_LIB: 0.9, D_MOD: 0.9, L_MIN: 0.1, L_ANCAP: 0.0, L_PRAG: 0.25}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'KFF: Public opinion on Medicare-for-All and other national health plan proposals', url: 'https://www.kff.org/public-opinion/current-and-historical-public-opinion-on-medicare-for-all-and-other-national-health-plan-proposals/', note: ''}
+  expected_effects:
+  - metric: coverage_rate
+    direction: up
+    magnitude_range: [1, 4]
+    lag_years: 2
+    source: modeling assumption
+  - metric: health_cost_per_capita
+    direction: up
+    magnitude_range: [100, 500]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: []
+- id: health_public_option
+  name: Public insurance option
+  description: Adds a government-run plan alongside subsidized private exchange plans, with a tax increase on high incomes and payroll to fund it.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: health_model, op: set, value: public_option, phase_in_years: 1.0}
+  - {lever_id: health_public_spending, op: add, value: 4.5, phase_in_years: 3}
+  - {lever_id: health_preexisting_protection, op: set, value: true, phase_in_years: 1.0}
+  - {lever_id: tax_income_high, op: add, value: 4, phase_in_years: 3}
+  - {lever_id: tax_payroll, op: add, value: 1, phase_in_years: 3}
+  party_support: {R: 0.03, D: 0.82, L: 0.02}
+  faction_support: {R_POP: 0.05, R_FISC: 0.0, R_BIZ: 0.05, R_SOC: 0.03, D_PROG: 0.75, D_LIB: 0.9, D_MOD: 0.8, L_MIN: 0.0, L_ANCAP: 0.0, L_PRAG: 0.03}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'KFF: Public opinion on Medicare-for-All and other national health plan proposals', url: 'https://www.kff.org/public-opinion/current-and-historical-public-opinion-on-medicare-for-all-and-other-national-health-plan-proposals/', note: ''}
+  expected_effects:
+  - metric: coverage_rate
+    direction: up
+    magnitude_range: [20, 35]
+    lag_years: 4
+    source: modeling assumption
+  - metric: health_cost_per_capita
+    direction: down
+    magnitude_range: [-600, -100]
+    lag_years: 5
+    source: modeling assumption
+  - metric: deficit
+    direction: up
+    magnitude_range: [0, 1]
+    lag_years: 3
+    source: modeling assumption
+  constitutional_tags: []
+- id: health_single_payer
+  name: Single-payer national insurance
+  description: Replaces private insurance with one public insurer for all residents, funded by new payroll and income taxes.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: health_model, op: set, value: single_payer, phase_in_years: 4}
+  - {lever_id: health_public_spending, op: set, value: 10.5, phase_in_years: 4}
+  - {lever_id: health_preexisting_protection, op: set, value: true, phase_in_years: 1.0}
+  - {lever_id: tax_payroll, op: add, value: 6, phase_in_years: 4}
+  - {lever_id: tax_income_mid, op: add, value: 5, phase_in_years: 4}
+  - {lever_id: tax_income_high, op: add, value: 10, phase_in_years: 4}
+  - {lever_id: tax_income_low, op: add, value: 2, phase_in_years: 4}
+  party_support: {R: 0.0, D: 0.4, L: 0.02}
+  faction_support: {R_POP: 0.0, R_FISC: 0.0, R_BIZ: 0.0, R_SOC: 0.0, D_PROG: 0.9, D_LIB: 0.5, D_MOD: 0.2, L_MIN: 0.0, L_ANCAP: 0.0, L_PRAG: 0.02}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'KFF: Public opinion on Medicare-for-All and other national health plan proposals', url: 'https://www.kff.org/public-opinion/current-and-historical-public-opinion-on-medicare-for-all-and-other-national-health-plan-proposals/', note: ''}
+  expected_effects:
+  - metric: coverage_rate
+    direction: up
+    magnitude_range: [30, 45]
+    lag_years: 5
+    source: CBO, Key Design Components and Considerations for Establishing a Single-Payer Health Care System (2019)
+  - metric: health_cost_per_capita
+    direction: down
+    magnitude_range: [-2500, -500]
+    lag_years: 7
+    source: CBO, Key Design Components and Considerations for Establishing a Single-Payer Health Care System (2019)
+  - metric: unemployment
+    direction: mixed
+    magnitude_range: [-0.3, 0.6]
+    lag_years: 4
+    source: modeling assumption
+  constitutional_tags: []
+- id: health_hsa_catastrophic
+  name: Health savings accounts with catastrophic plans
+  description: Replaces insurance mandates and subsidies with tax-free health savings accounts paired with catastrophic coverage, plus a small public contribution.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: health_model, op: set, value: hsa_centric, phase_in_years: 1.0}
+  - {lever_id: health_public_spending, op: set, value: 0.6, phase_in_years: 2}
+  party_support: {R: 0.72, D: 0.06, L: 0.6}
+  faction_support: {R_POP: 0.6, R_FISC: 0.9, R_BIZ: 0.85, R_SOC: 0.7, D_PROG: 0.0, D_LIB: 0.03, D_MOD: 0.1, L_MIN: 0.85, L_ANCAP: 0.7, L_PRAG: 0.8}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: health_cost_per_capita
+    direction: down
+    magnitude_range: [-1200, -200]
+    lag_years: 5
+    source: modeling assumption
+  - metric: coverage_rate
+    direction: down
+    magnitude_range: [-15, -3]
+    lag_years: 3
+    source: modeling assumption
+  - metric: deficit
+    direction: down
+    magnitude_range: [-0.5, 0]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: []
+- id: health_hsa_with_protection
+  name: Health savings accounts with pre-existing protection
+  description: Pairs tax-advantaged health savings accounts with guaranteed access for people with pre-existing conditions and a modest public risk pool.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: health_model, op: set, value: hsa_centric, phase_in_years: 1.0}
+  - {lever_id: health_public_spending, op: set, value: 1.5, phase_in_years: 2}
+  - {lever_id: health_preexisting_protection, op: set, value: true, phase_in_years: 1.0}
+  - {lever_id: health_supply_liberalization, op: add, value: 10, phase_in_years: 2}
+  party_support: {R: 0.55, D: 0.1, L: 0.3}
+  faction_support: {R_POP: 0.55, R_FISC: 0.55, R_BIZ: 0.65, R_SOC: 0.55, D_PROG: 0.02, D_LIB: 0.1, D_MOD: 0.3, L_MIN: 0.3, L_ANCAP: 0.1, L_PRAG: 0.6}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: 'KFF: Public opinion on Medicare-for-All and other national health plan proposals', url: 'https://www.kff.org/public-opinion/current-and-historical-public-opinion-on-medicare-for-all-and-other-national-health-plan-proposals/', note: ''}
+  expected_effects:
+  - metric: coverage_rate
+    direction: mixed
+    magnitude_range: [-5, 5]
+    lag_years: 3
+    source: modeling assumption
+  - metric: health_cost_per_capita
+    direction: down
+    magnitude_range: [-800, -100]
+    lag_years: 5
+    source: modeling assumption
+  constitutional_tags: []
+- id: health_repeal_coverage_programs
+  name: Repeal public coverage programs
+  description: Eliminates exchange subsidies, public plans and mandates, returning to an unsubsidized private insurance market.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: health_model, op: set, value: market, phase_in_years: 1.0}
+  - {lever_id: health_public_spending, op: set, value: 0, phase_in_years: 2}
+  - {lever_id: health_insurance_mandate, op: set, value: false, phase_in_years: 1.0}
+  - {lever_id: health_preexisting_protection, op: set, value: false, phase_in_years: 1.0}
+  party_support: {R: 0.5, D: 0.01, L: 0.5}
+  faction_support: {R_POP: 0.4, R_FISC: 0.9, R_BIZ: 0.65, R_SOC: 0.5, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.01, L_MIN: 0.8, L_ANCAP: 0.9, L_PRAG: 0.5}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: coverage_rate
+    direction: down
+    magnitude_range: [-40, -10]
+    lag_years: 2
+    source: CBO, Federal Subsidies for Health Insurance (2024)
+  - metric: deficit
+    direction: down
+    magnitude_range: [-3, -0.5]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: [spending_power]
+- id: health_price_transparency
+  name: Price transparency and competition
+  description: Requires public posting of provider and insurer prices and eases entry barriers to increase competition among providers.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: health_supply_liberalization, op: add, value: 15, phase_in_years: 2}
+  party_support: {R: 0.78, D: 0.35, L: 0.75}
+  faction_support: {R_POP: 0.7, R_FISC: 0.85, R_BIZ: 0.9, R_SOC: 0.7, D_PROG: 0.15, D_LIB: 0.35, D_MOD: 0.55, L_MIN: 0.85, L_ANCAP: 0.75, L_PRAG: 0.85}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: health_cost_per_capita
+    direction: down
+    magnitude_range: [-500, -50]
+    lag_years: 4
+    source: modeling assumption
+  constitutional_tags: []
+- id: health_certificate_of_need_repeal
+  name: Repeal certificate-of-need and scope-of-practice limits
+  description: Removes certificate-of-need laws and widens what nurses and other clinicians may practice, expanding provider supply.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: health_supply_liberalization, op: add, value: 25, phase_in_years: 3}
+  party_support: {R: 0.55, D: 0.22, L: 0.88}
+  faction_support: {R_POP: 0.45, R_FISC: 0.7, R_BIZ: 0.7, R_SOC: 0.45, D_PROG: 0.05, D_LIB: 0.2, D_MOD: 0.4, L_MIN: 0.95, L_ANCAP: 0.9, L_PRAG: 0.95}
+  support_sources:
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: health_cost_per_capita
+    direction: down
+    magnitude_range: [-900, -100]
+    lag_years: 5
+    source: modeling assumption
+  - metric: coverage_rate
+    direction: up
+    magnitude_range: [0, 3]
+    lag_years: 4
+    source: modeling assumption
+  constitutional_tags: [federalism]
+- id: health_supply_deregulation_full
+  name: Broad healthcare deregulation
+  description: Removes most licensing, approval and pricing-opacity limits on healthcare supply, including faster drug and device approval.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: health_supply_liberalization, op: add, value: 60, phase_in_years: 4}
+  party_support: {R: 0.3, D: 0.03, L: 0.85}
+  faction_support: {R_POP: 0.15, R_FISC: 0.45, R_BIZ: 0.4, R_SOC: 0.2, D_PROG: 0.0, D_LIB: 0.02, D_MOD: 0.08, L_MIN: 0.9, L_ANCAP: 0.98, L_PRAG: 0.75}
+  support_sources:
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: health_cost_per_capita
+    direction: down
+    magnitude_range: [-1800, -300]
+    lag_years: 6
+    source: modeling assumption
+  - metric: health_outcomes
+    direction: mixed
+    magnitude_range: [-3, 3]
+    lag_years: 6
+    source: modeling assumption
+  constitutional_tags: [commerce_clause, federalism]
+- id: health_drug_price_negotiation
+  name: Drug price negotiation
+  description: Authorizes government negotiation of prescription drug prices, with caps on price growth.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: health_price_controls, op: add, value: 30, phase_in_years: 2}
+  party_support: {R: 0.22, D: 0.85, L: 0.02}
+  faction_support: {R_POP: 0.35, R_FISC: 0.0, R_BIZ: 0.05, R_SOC: 0.2, D_PROG: 0.9, D_LIB: 0.88, D_MOD: 0.8, L_MIN: 0.0, L_ANCAP: 0.0, L_PRAG: 0.05}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'KFF: Public opinion on Medicare-for-All and other national health plan proposals', url: 'https://www.kff.org/public-opinion/current-and-historical-public-opinion-on-medicare-for-all-and-other-national-health-plan-proposals/', note: ''}
+  expected_effects:
+  - metric: health_cost_per_capita
+    direction: down
+    magnitude_range: [-700, -150]
+    lag_years: 3
+    source: modeling assumption
+  - metric: business_formation
+    direction: down
+    magnitude_range: [-3, 0]
+    lag_years: 5
+    source: modeling assumption
+  constitutional_tags: [takings]
+- id: health_price_caps
+  name: Hospital and drug price caps
+  description: Sets government-determined price ceilings for drugs and hospital services across the system.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: health_price_controls, op: add, value: 60, phase_in_years: 3}
+  party_support: {R: 0.05, D: 0.4, L: 0.0}
+  faction_support: {R_POP: 0.1, R_FISC: 0.0, R_BIZ: 0.0, R_SOC: 0.02, D_PROG: 0.7, D_LIB: 0.45, D_MOD: 0.2, L_MIN: 0.0, L_ANCAP: 0.0, L_PRAG: 0.0}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: health_cost_per_capita
+    direction: down
+    magnitude_range: [-1500, -300]
+    lag_years: 3
+    source: modeling assumption
+  - metric: health_outcomes
+    direction: mixed
+    magnitude_range: [-3, 2]
+    lag_years: 6
+    source: modeling assumption
+  constitutional_tags: [takings]
+- id: health_public_health_funding
+  name: Public health and prevention funding
+  description: Raises funding for vaccination, sanitation, surveillance and pandemic preparedness.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: public_health_prevention, op: add, value: 0.3, phase_in_years: 2}
+  party_support: {R: 0.4, D: 0.82, L: 0.1}
+  faction_support: {R_POP: 0.25, R_FISC: 0.2, R_BIZ: 0.5, R_SOC: 0.4, D_PROG: 0.9, D_LIB: 0.9, D_MOD: 0.85, L_MIN: 0.1, L_ANCAP: 0.0, L_PRAG: 0.3}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: life_expectancy
+    direction: up
+    magnitude_range: [0.1, 0.6]
+    lag_years: 6
+    source: modeling assumption
+  - metric: health_outcomes
+    direction: up
+    magnitude_range: [1, 4]
+    lag_years: 6
+    source: modeling assumption
+  constitutional_tags: []
+- id: health_prevention_cut
+  name: Reduce public health and prevention spending
+  description: Cuts federal funding for prevention, vaccination programs and preparedness.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: public_health_prevention, op: add, value: -0.05, phase_in_years: 1}
+  party_support: {R: 0.38, D: 0.04, L: 0.55}
+  faction_support: {R_POP: 0.5, R_FISC: 0.7, R_BIZ: 0.4, R_SOC: 0.3, D_PROG: 0.0, D_LIB: 0.02, D_MOD: 0.05, L_MIN: 0.75, L_ANCAP: 0.7, L_PRAG: 0.45}
+  support_sources:
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  expected_effects:
+  - metric: health_outcomes
+    direction: down
+    magnitude_range: [-2, 0]
+    lag_years: 5
+    source: modeling assumption
+  - metric: deficit
+    direction: down
+    magnitude_range: [-0.1, 0]
+    lag_years: 1
+    source: modeling assumption
+  constitutional_tags: []
+- id: health_individual_mandate
+  name: Insurance mandate with subsidies
+  description: Requires everyone to hold insurance, backed by premium subsidies and community-rated pre-existing condition coverage.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: health_model, op: set, value: subsidized_market, phase_in_years: 1.0}
+  - {lever_id: health_insurance_mandate, op: set, value: true, phase_in_years: 1.0}
+  - {lever_id: health_public_spending, op: add, value: 3.5, phase_in_years: 2}
+  - {lever_id: health_preexisting_protection, op: set, value: true, phase_in_years: 1.0}
+  party_support: {R: 0.03, D: 0.5, L: 0.0}
+  faction_support: {R_POP: 0.0, R_FISC: 0.02, R_BIZ: 0.1, R_SOC: 0.05, D_PROG: 0.45, D_LIB: 0.65, D_MOD: 0.7, L_MIN: 0.0, L_ANCAP: 0.0, L_PRAG: 0.02}
+  support_sources:
+  - {title: 2024 Democratic Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform', note: ''}
+  - {title: 'KFF: Public opinion on Medicare-for-All and other national health plan proposals', url: 'https://www.kff.org/public-opinion/current-and-historical-public-opinion-on-medicare-for-all-and-other-national-health-plan-proposals/', note: ''}
+  expected_effects:
+  - metric: coverage_rate
+    direction: up
+    magnitude_range: [18, 32]
+    lag_years: 3
+    source: CBO, Federal Subsidies for Health Insurance (2024)
+  - metric: economic_freedom
+    direction: down
+    magnitude_range: [-2, -0.5]
+    lag_years: 1
+    source: modeling assumption
+  constitutional_tags: [commerce_clause, taxing_power]
+- id: health_cut_public_coverage
+  name: Reduce public coverage spending
+  description: Scales back public coverage spending by two percent of GDP through narrower eligibility and block grants.
+  domain: healthcare
+  lever_changes:
+  - {lever_id: health_public_spending, op: add, value: -2, phase_in_years: 2}
+  party_support: {R: 0.45, D: 0.02, L: 0.6}
+  faction_support: {R_POP: 0.3, R_FISC: 0.9, R_BIZ: 0.6, R_SOC: 0.45, D_PROG: 0.0, D_LIB: 0.0, D_MOD: 0.03, L_MIN: 0.85, L_ANCAP: 0.9, L_PRAG: 0.6}
+  support_sources:
+  - {title: 2024 Republican Party Platform, url: 'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform', note: ''}
+  - {title: Libertarian Party national platform, url: 'https://lp.org/platform-page/', note: ''}
+  expected_effects:
+  - metric: coverage_rate
+    direction: down
+    magnitude_range: [-12, -3]
+    lag_years: 2
+    source: CBO, Federal Subsidies for Health Insurance (2024)
+  - metric: deficit
+    direction: down
+    magnitude_range: [-2, -0.5]
+    lag_years: 2
+    source: modeling assumption
+  constitutional_tags: []
