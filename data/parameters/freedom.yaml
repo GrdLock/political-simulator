@@ -8,7 +8,6 @@ cl_religion: {value: 8.0, low: 4.0, high: 12.0, unit: "index points for 0 to 100
 cl_exemption_conflict: {value: 0.25, low: 0.0, high: 0.5, unit: "share", source: "modeling assumption", notes: "Broad religious exemptions reduce effective anti-discrimination protection; both are counted as liberties."}
 cl_oversight: {value: 8.0, low: 4.0, high: 12.0, unit: "index points for 0 to 100", source: "Freedom House methodology F3 and G1 (protection from illegitimate force); modeling assumption for weight"}
 cl_sentencing: {value: 6.0, low: 3.0, high: 10.0, unit: "index points for 0 to 100", source: "Freedom House methodology F2 and F3 (due process, punishment); modeling assumption for weight", notes: "Harsher sentencing lowers the component."}
-cl_incarceration: {value: 8.0, low: 4.0, high: 14.0, unit: "index points per ln of incarceration rate", source: "Freedom House methodology F3 (imprisonment); Western & Pettit 2010; modeling assumption for weight"}
 cl_drug_strict_prohibition: {value: -3.0, low: -5.0, high: -1.0, unit: points, source: "Freedom House methodology D4 (personal autonomy); modeling assumption"}
 cl_drug_cannabis_legal: {value: 1.5, low: 0.5, high: 2.5, unit: points, source: "Freedom House methodology D4; modeling assumption"}
 cl_drug_decriminalized: {value: 2.5, low: 1.0, high: 4.0, unit: points, source: "Freedom House methodology D4; modeling assumption"}
@@ -36,8 +35,6 @@ ef_business_subsidies: {value: -1.5, low: -3.0, high: -0.5, unit: "points per % 
 ef_legal_cap: {value: 15.0, low: 10.0, high: 20.0, unit: points, source: "Fraser EFW Area 2; modeling assumption for cap"}
 ef_courts: {value: 2.0, low: 0.5, high: 4.0, unit: "points per % GDP at the origin", source: "Fraser EFW Area 2 (legal system); La Porta et al. 2008; modeling assumption"}
 ef_courts_scale: {value: 1.0, low: 0.5, high: 2.0, unit: "% GDP", source: "modeling assumption"}
-ef_cl_link: {value: 0.05, low: 0.0, high: 0.12, unit: "points per civil-liberties point", source: "Fraser EFW Area 2 (judicial independence, rule of law); Freedom House and EFW correlation; modeling assumption"}
-ef_inflation: {value: -1.5, low: -2.5, high: -0.7, unit: "points per pp inflation deviation", source: "Fraser EFW Area 3 (inflation and its variability)"}
 ef_inflation_target: {value: -0.8, low: -1.5, high: -0.3, unit: "points per pp of inflation target", source: "Fraser EFW Area 3"}
 ef_money_dual_mandate_dovish: {value: -1.0, low: -2.5, high: 0.5, unit: points, source: "Fraser EFW Area 3 (sound money); Rogoff 1985 (central bank design); modeling assumption"}
 ef_money_strict_inflation_target: {value: 0.5, low: -0.5, high: 1.5, unit: points, source: "Fraser EFW Area 3; Bernanke & Mishkin 1997 (inflation targeting)"}

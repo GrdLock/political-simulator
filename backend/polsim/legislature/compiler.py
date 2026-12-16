@@ -8,7 +8,7 @@ import re
 from collections import defaultdict
 from typing import TYPE_CHECKING
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from ..contracts.common import CountryId, LeverValue
 from ..contracts.interfaces import SimContext
@@ -44,7 +44,8 @@ def compile_validity(country: str | None = None) -> float:
 class ChangeOut(BaseModel):
     lever_id: str
     to_value: float | str | bool
-    phase_in_years: float = Field(default=1.0, ge=0, le=10)
+    phase_in_years: float = 1.0
+    """Outside 0-10 years (a calendar year, say) it is replaced by the planned phase-in, or 1 year without a plan."""
 
 
 class CompileOut(BaseModel):
@@ -202,10 +203,11 @@ def relevant_levers(ctx: SimContext, c: CountryId, bill: Bill) -> list[PolicyLev
 
 # ------------------------------------------------------------- build + validate
 def build_changes(
-    out: CompileOut, settled: dict[str, LeverValue], static: "StaticData"
+    out: CompileOut, settled: dict[str, LeverValue], static: "StaticData", expected: list[LeverChange] | None = None
 ) -> tuple[list[LeverChange], list[str]]:
     changes: list[LeverChange] = []
     errs: list[str] = []
+    planned = {x.lever_id: x.phase_in_years for x in expected or []}
     for ch in out.changes:
         lever = static.levers.get(ch.lever_id)
         if lever is None:
@@ -227,10 +229,26 @@ def build_changes(
         changes.append(
             LeverChange(
                 lever_id=ch.lever_id, from_value=settled.get(ch.lever_id, lever.baseline_value), to_value=v,
-                phase_in_years=min(10.0, max(0.0, ch.phase_in_years)),
+                phase_in_years=ch.phase_in_years if 0 <= ch.phase_in_years <= 10 else planned.get(ch.lever_id, 1.0),
             )
         )
     return changes, errs
+
+
+def drop_idle(changes: list[LeverChange], expected: list[LeverChange] | None) -> list[LeverChange]:
+    """Remove entries that cannot change policy: exact repeats, and levers listed at the value already in force. A lever
+    the bill is meant to change is never dropped when that is its only entry, so a misread number is still rejected."""
+    want = {x.lever_id for x in expected or []}
+    moving = {x.lever_id for x in changes if not same_value(x.from_value, x.to_value)}
+    out: list[LeverChange] = []
+    for ch in changes:
+        if any(o.lever_id == ch.lever_id and same_value(o.to_value, ch.to_value) for o in out):
+            continue
+        if ch.lever_id not in moving and (ch.lever_id in want or expected is None):
+            out.append(ch)
+        elif not same_value(ch.from_value, ch.to_value):
+            out.append(ch)
+    return out
 
 
 def validate_changes(
@@ -310,7 +328,8 @@ async def compile_bill(ctx: SimContext, c: CountryId, bill: Bill) -> CompiledBil
     first: list[bool] = []
 
     def check(out: CompileOut) -> tuple[list[LeverChange], list[str]]:
-        ch, errs = build_changes(out, settled, static)
+        ch, errs = build_changes(out, settled, static, expected)
+        ch = drop_idle(ch, expected)
         return ch, errs + validate_changes(ch, expected, static)
 
     def validate(out: CompileOut) -> list[str]:

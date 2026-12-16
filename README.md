@@ -100,6 +100,8 @@ Select **Start run** and choose:
 
 A simulated year took about 23 minutes with the default model on a 10 GB graphics card, so expect around eight hours for 20 years. You can pause at any time, close PolSim and load the run again later.
 
+To keep the AI from using the whole graphics card, put `POLSIM_GPU_LIMIT=60` in `.env` and restart PolSim. The AI then rests between answers so the card is busy about 60% of the time, and runs take correspondingly longer. It still needs the same graphics memory.
+
 To look around without a backend or AI, run `pnpm dev` in `frontend` and open http://localhost:5173/?mock=1.
 
 ## Share a run

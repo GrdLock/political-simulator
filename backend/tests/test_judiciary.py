@@ -6,7 +6,7 @@ from polsim.contracts.institutions import CourtCase
 from polsim.contracts.people import Justice
 from polsim.judiciary import court, deps
 from polsim.judiciary.court import decision_month, run_month
-from polsim.judiciary.voting import cites_constitution, constitution_index, ruling_of
+from polsim.judiciary.voting import BENCH_LEAN, cites_constitution, constitution_index, ruling_of
 
 
 async def court_months(h, months, start=1, **kw):
@@ -75,7 +75,8 @@ def _court_with_case(h, c, *, tags=("first_amendment",), n_changes=2, label="Pra
 async def _decide(h, c, case, fit_value, monkeypatch):
     monkeypatch.setattr(deps, "ideology_fit", lambda v, ch, s: fit_value)
     monkeypatch.setattr(court, "jitter", lambda seed, seat, tags: 0.0)
-    monkeypatch.setattr(court, "legal_weakness", lambda seed, law: 0.0)
+    # only differences within the bench count, so a ruling is set through the law's legal weakness
+    monkeypatch.setattr(court, "legal_weakness", lambda seed, law: BENCH_LEAN - fit_value)
     h.set_month(decision_month(h.ctx, case))
     await run_month(h.ctx, c)
 
@@ -242,3 +243,11 @@ async def test_judiciary_determinism(monkeypatch):
         await run_months(h, 120, courts=True, laws_every=3)
         dumps.append({c: h.world.countries[c].model_dump_json() for c in COUNTRIES})
     assert dumps[0] == dumps[1]
+
+
+def test_relative_fits_ignore_how_much_the_whole_bench_likes_a_law():
+    from polsim.judiciary.voting import BENCH_LEAN, relative_fits
+
+    a, b = relative_fits({"x": 0.9, "y": 0.5}), relative_fits({"x": 0.2, "y": -0.2})
+    assert all(abs(a[k] - b[k]) < 1e-9 for k in a)
+    assert abs(sum(a.values()) / 2 - BENCH_LEAN) < 1e-9

@@ -702,3 +702,54 @@ def test_states_value_accepts_ordinary_wording():
     assert states_value("set at 4.0 percent", 4.0) and not states_value("set at 40 percent", 4.0)
     assert states_value("a subsidized market for coverage", "subsidized_market")
     assert not states_value("raises the credit", 3600.0)
+
+
+async def test_draft_that_keeps_leaving_out_a_number_gets_a_schedule():
+    """The second draft is kept as written and the planned number is stated in a schedule."""
+    from polsim.legislature.drafting import DraftOut, draft_bill
+
+    words = " ".join(["The responsible agency shall carry out this Act and report on its results."] * 8)
+
+    class Retry(FakeLLM):
+        async def complete(self, purpose, *, validate=None, fallback=None, **kw):  # noqa: ANN001
+            if purpose != "bill_drafting":
+                return await super().complete(purpose, validate=validate, fallback=fallback, **kw)
+            draft = DraftOut(title="Pay Act", summary="Raises pay.", text=words)
+            assert validate(draft) == ["text must state the number 15 for " + STATIC.levers["minimum_wage"].name]
+            assert validate(draft) == []
+            return draft
+
+    e = entry("t_mw3", [("minimum_wage", "set", 15.0)], domain="minimum_wage")
+    ctx, _ = await setup([e], Retry(SIGN))
+    bill = add_bill(ctx, "D", "t_mw3")
+    await draft_bill(ctx, "D", bill)
+    assert bill.title == "Pay Act" and bill.text.startswith(words)
+    assert "(minimum_wage) to 15" in bill.text
+    out = await compiler.compile_bill(ctx, "D", bill)
+    assert out.lever_changes[0].to_value == 15.0
+
+
+def test_drop_idle_removes_only_entries_that_change_nothing():
+    from polsim.contracts.legislation import LeverChange
+
+    def ch(lever_id: str, a: float, b: float) -> LeverChange:
+        return LeverChange(lever_id=lever_id, from_value=a, to_value=b)
+
+    want = [ch("minimum_wage", 0, 15)]
+    good = ch("minimum_wage", 0, 15)
+    assert compiler.drop_idle([good, good, ch("tax_payroll", 5, 5)], want) == [good]
+    assert compiler.drop_idle([ch("minimum_wage", 0, 0), good], want) == [good]
+    misread = [ch("minimum_wage", 0, 0)]
+    assert compiler.validate_changes(compiler.drop_idle(misread, want), want, STATIC)  # still rejected
+    two = [good, ch("minimum_wage", 0, 12)]
+    assert compiler.validate_changes(compiler.drop_idle(two, want), want, STATIC)  # conflicting numbers still rejected
+
+
+def test_phase_in_given_as_a_date_uses_the_planned_phase_in():
+    from polsim.contracts.legislation import LeverChange
+
+    want = [LeverChange(lever_id="minimum_wage", from_value=0.0, to_value=15.0, phase_in_years=3)]
+    out = compiler.CompileOut(changes=[compiler.ChangeOut(lever_id="minimum_wage", to_value=15.0, phase_in_years=2028)])
+    ch, errs = compiler.build_changes(out, {"minimum_wage": 0.0}, STATIC, want)
+    assert not errs and ch[0].phase_in_years == 3
+    assert compiler.build_changes(out, {"minimum_wage": 0.0}, STATIC)[0][0].phase_in_years == 1

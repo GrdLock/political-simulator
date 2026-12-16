@@ -127,6 +127,18 @@ def states_value(text: str, value: LeverValue) -> bool:
     return any(abs(float(x) - abs(value)) < 0.006 for x in nums)
 
 
+def with_schedule(text: str, rows: list[tuple[PolicyLever, LeverValue, LeverValue, float]]) -> str:
+    """Add a schedule for the planned values the text leaves out. The plan fixed them, so the wording cannot change them."""
+    missing = [row for row in rows if not states_value(text, row[2])]
+    if not missing:
+        return text
+    items = "; ".join(
+        f"{lv.name} ({lv.id}) to {fmt_num(to)}{_unit(lv) if lv.type == 'continuous' else ''}, phased in over {ph:g} years"
+        for lv, _, to, ph in missing
+    )
+    return f"{text.strip()} Schedule. This Act sets {items}. This schedule controls where the text above differs."
+
+
 async def draft_bill(ctx: SimContext, c: CountryId, bill: Bill, errors: list[str] | None = None) -> None:
     """Write title, summary and text. Catalog/plan bills carry the exact numbers; original bills choose their own."""
     cs = ctx.country(c)
@@ -145,7 +157,12 @@ async def draft_bill(ctx: SimContext, c: CountryId, bill: Bill, errors: list[str
         summary = bill.summary or "; ".join(f"{lv.name} from {fmt_num(a)} to {fmt_num(b)}" for lv, a, b, _ in chosen)
         return DraftOut(title=title[:140], summary=summary[:320], text=compose_text(ctx, area, chosen))
 
+    asked = 0
+
     def validate(out: DraftOut) -> list[str]:
+        """The first draft must state every planned number; later drafts may leave them to the schedule."""
+        nonlocal asked
+        asked += 1
         errs: list[str] = []
         n = len(out.text.split())
         if not MIN_WORDS <= n <= MAX_WORDS:
@@ -154,7 +171,7 @@ async def draft_bill(ctx: SimContext, c: CountryId, bill: Bill, errors: list[str
             errs.append("title is empty")
         if rows:
             for lv, _, to, _ in rows:
-                if not states_value(out.text, to):
+                if asked == 1 and not states_value(out.text, to):
                     errs.append(f"text must state the number {fmt_num(to)} for {lv.name}")
         elif not re.search(r"\d", out.text):
             errs.append("text must state concrete numbers")
@@ -167,9 +184,10 @@ async def draft_bill(ctx: SimContext, c: CountryId, bill: Bill, errors: list[str
         ),
         schema=DraftOut, fallback=fallback, validate=validate,
     )
+    asked = max(asked, 1)
     if validate(out):  # tolerate a gateway that returned an unchecked answer
         out = fallback()
-    bill.title, bill.summary, bill.text = out.title.strip(), out.summary.strip(), out.text.strip()
+    bill.title, bill.summary, bill.text = out.title.strip(), out.summary.strip(), with_schedule(out.text.strip(), rows)
     bill.compiled = None
 
 

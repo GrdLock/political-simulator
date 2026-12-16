@@ -3,7 +3,7 @@
 CIVIL LIBERTIES RUBRIC (modelled on Freedom House, Freedom in the World components; weights are index points for a
 full 0-100 move of the lever, all explicit parameters in data/parameters/freedom.yaml):
   speech 22, privacy 12, anti-discrimination 10 (reduced by broad religious exemptions), religious exercise 8,
-  police oversight 8, sentencing severity 6 and incarceration 8 per ln unit, drug regime (+-3), gun rights 3
+  police oversight 8, sentencing severity 6, drug regime (+-3), gun rights 3
   (a liberty component with a small weight), voting access 6, voter ID (small access cost and small integrity gain),
   transparency 8, campaign limits (inverted U: political equality a*x versus speech restriction b*x^2).
   Component responses are concave (steep near zero, flat near the top), so the last increments of protection are
@@ -12,10 +12,13 @@ full 0-100 move of the lever, all explicit parameters in data/parameters/freedom
   speech, privacy, anti-discrimination and voting access. No component is free: the benefits of regulating guns,
   campaign money or ID show up in the crime module or in this index's other components.
 
+ONE PLACE PER OUTCOME: a metric that is scored elsewhere (incarceration, inflation deviation, civil liberties) is not an
+input to either index, so no outcome counts twice in the overall score.
+
 ECONOMIC FREEDOM RUBRIC (modelled on the Fraser Institute's Economic Freedom of the World areas, each capped by tanh):
   1 size of government: spending share, tax rates (income by bracket, corporate, payroll, sales, capital gains,
-    estate, wealth, carbon) and subsidies; 2 legal system and property rights: courts funding, civil-liberties link;
-  3 sound money: inflation deviation, inflation target, monetary framework; 4 regulation: labor (union, protection,
+    estate, wealth, carbon) and subsidies; 2 legal system and property rights: courts funding;
+  3 sound money: inflation target, monetary framework; 4 regulation: labor (union, protection,
     minimum wage, paid leave, safety), business (burden, licensing, consumer, environment, finance, antitrust), credit,
     zoning, rent and price controls, regulatory sunset; health model and insurance mandate as freedom to contract.
 """
@@ -30,7 +33,6 @@ from ._social import (
     concave01,
     dlin,
     dsat,
-    ldev,
     mdev,
     metric,
     relax,
@@ -87,7 +89,6 @@ def step(ctx: ModuleContext) -> ModuleResult:
         + _civil_components(ctx, cur)
         - _civil_components(ctx, base)
         + cat_offset(ctx, "drug_policy", "cl_drug", M)
-        - p("cl_incarceration") * ldev(ctx, "incarceration_rate")
     )
     civil = clamp_metric("civil_liberties", relax(metric(ctx, "civil_liberties"), cl_target, p("tau_civil")))
 
@@ -105,12 +106,9 @@ def step(ctx: ModuleContext) -> ModuleResult:
         + p("ef_tax_carbon") * dlin(ctx, "tax_carbon")
         + p("ef_business_subsidies") * dlin(ctx, "spend_business_subsidies")
     )
-    legal = p("ef_courts") * dsat(ctx, "crime_justice_spending", p("ef_courts_scale")) + p("ef_cl_link") * (
-        civil - b["civil_liberties"]
-    )
+    legal = p("ef_courts") * dsat(ctx, "crime_justice_spending", p("ef_courts_scale"))
     money = (
-        p("ef_inflation") * mdev(ctx, "inflation_deviation")
-        + p("ef_inflation_target") * dlin(ctx, "monetary_inflation_target")
+        p("ef_inflation_target") * dlin(ctx, "monetary_inflation_target")
         + cat_offset(ctx, "monetary_framework", "ef_money", M)
     )
     health_model_fx = cat_offset(ctx, "health_model", "ef_health", M)

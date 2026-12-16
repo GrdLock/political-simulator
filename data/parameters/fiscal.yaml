@@ -54,6 +54,7 @@ def_stress_center: {value: 10.0, low: 7.0, high: 15.0, unit: "% GDP deficit", so
 def_stress_width: {value: 2.5, low: 1.5, high: 4.0, unit: "% GDP", source: "modeling assumption", notes: ""}
 tau_forced: {value: 0.03, low: 0.02, high: 0.1, unit: "years", source: "modeling assumption", notes: "Speed of market-forced austerity."}
 cut_cap: {value: 0.9, low: 0.7, high: 0.95, unit: "fraction", source: "modeling assumption", notes: ""}
+core_cut_cap: {value: 0.30, low: 0.15, high: 0.50, unit: "fraction", source: "modeling assumption", notes: "Deepest automatic or market-forced cut to police and courts. Other programs carry the rest, as budgets in practice protect basic order first."}
 tau_cut: {value: 0.5, low: 0.25, high: 1.0, unit: "years", source: "Alesina & Ardagna 2010 (fiscal adjustments take 1-3 years); modeling assumption", notes: ""}
 tau_maturity: {value: 6.0, low: 4.0, high: 8.0, unit: "years", source: "US Treasury average maturity about 6 years", notes: ""}
 tau_bond: {value: 0.25, low: 0.1, high: 0.5, unit: "years", source: "modeling assumption", notes: ""}

@@ -1,9 +1,12 @@
 """Deterministic pre-scores for the Court. The same formulas apply in every country; only the inputs differ.
 
 P(strike) for a justice j on a case:
-    s = -1.0 * fit(j, law) - 0.6 * restraint(j) + 0.15 * (tags + [executive order]) - 0.15
+    s = -1.0 * (fit(j, law) - mean fit of the bench) - BENCH_LEAN - 0.6 * restraint(j) + 0.15 * (tags + [executive order]) - 0.15
         + 0.4 * prec * (0.5 + 0.5 * restraint(j)) + jitter(seat, tags) + legal_weakness(law)
     p = 1 / (1 + exp(-2.5 s))
+Only the difference between a justice and the bench counts. The bench's average agreement with the law is replaced by
+the constant BENCH_LEAN, the same in every country: otherwise a party whose factions agree more closely with each other
+would see its laws survive more often, whatever the laws do.
 fit is legislature.alignment.ideology_fit (justice ideology against the law's lever changes), restraint comes from the
 justice's philosophy label (prompts.LABELS), and prec in -1..1 is the stare decisis term: tanh(0.8 * sum of
 overlap-weighted earlier rulings on the same tags: strike +1, partial +0.5, uphold -1).
@@ -23,6 +26,8 @@ from .prompts import LABELS
 
 SWING_MARGIN = 0.10
 STRIKE_P = 0.62
+BENCH_LEAN = 0.35
+"""Deference of a bench to its own country's laws. Modeling assumption, close to the average fit seen across countries."""
 RULING_VALUE = {"strike": 1.0, "partial": 0.5, "uphold": -1.0}
 
 
@@ -67,6 +72,14 @@ def legal_weakness(seed: int, law: Law) -> float:
         for ch in law.lever_changes
     ))
     return MERIT_MEAN + MERIT_SD * float(rng_for(seed, f"court.merit.{key}", 0).standard_normal())
+
+
+def relative_fits(fits: dict[str, float]) -> dict[str, float]:
+    """Each justice's fit measured from the bench average, plus the shared BENCH_LEAN."""
+    if not fits:
+        return {}
+    mean = sum(fits.values()) / len(fits)
+    return {k: v - mean + BENCH_LEAN for k, v in fits.items()}
 
 
 def p_strike(j: Justice, fit: float, n_tags: int, executive_order: bool, prec: float, noise: float = 0.0) -> float:

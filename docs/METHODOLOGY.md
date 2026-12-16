@@ -53,7 +53,8 @@ average of categories. Things to know:
 ## Known simplifications
 
 - **Courts.** Every law has a hidden legal weakness that depends only on what the law does, so the same law carries the same
-  risk everywhere. Without it, courts appointed by the governing party upheld everything.
+  risk everywhere. Without it, courts appointed by the governing party upheld everything. Justices differ from one
+  another by ideology, but how much a whole bench agrees with its government is not counted.
 - **Citizen polls are partly formula-guided.** Poll questions include a suggested rating computed from the person's
   circumstances and party, because the local AI model showed almost no partisan difference without it. Polls never change
   an outcome metric, though persona votes do count in elections.

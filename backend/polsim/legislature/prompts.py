@@ -38,7 +38,8 @@ COMPILE_SYSTEM = (
     "You convert the text of a bill into exact policy-lever settings. Use only the levers listed. Copy the numbers "
     "from the bill text exactly; do not change units. Reply with JSON only: "
     '{"changes":[{"lever_id":"...","to_value":number|"text"|true|false,"phase_in_years":number}]}. '
-    "Include one entry per lever the bill changes and nothing else."
+    "Include one entry per lever the bill changes and nothing else: use the final value, list each lever once, and "
+    "leave out every lever that keeps its current value. phase_in_years is a number of years from 0 to 10, not a date."
 )
 
 

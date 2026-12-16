@@ -166,6 +166,7 @@ def _transfers(
     if not any(lev[k] > 0 for k in programs):
         return None
     adults, children = adults_children(f.size, f.age)
+    takes = slot_ui < p["population.benefit_take_up"]  # the same households miss out every month
     mean_size = float(f.size.mean())
     total = np.zeros(n)
 
@@ -182,10 +183,10 @@ def _transfers(
     if lev["net_eitc"] > 0:
         x = earn / max(med_mk, 1.0)
         shape = np.minimum(x / 0.3, 1.0) * np.clip((1.1 - x) / 0.55, 0.0, 1.0)
-        w = np.where(employed, shape * (1.0 + 0.5 * children), 0.0)
+        w = np.where(employed & takes, shape * (1.0 + 0.5 * children), 0.0)
         add("eitc", _share_out(_pool(lev["net_eitc"], gdp_pc, mean_size, n), w))
     if lev["net_cash_welfare"] > 0:
-        w0 = np.clip(1.0 - market / (0.75 * max(med_mk, 1.0)), 0.0, 1.0) * (1.0 + 0.5 * children)
+        w0 = np.clip(1.0 - market / (0.75 * max(med_mk, 1.0)), 0.0, 1.0) * (1.0 + 0.5 * children) * takes
         req = lev["net_work_requirements"] / 100.0
         w1 = np.where(~employed & (f.age < 62), w0 * (1.0 - 0.7 * req), w0) if req > 0 else w0
         add("cash_welfare", _share_out(_pool(lev["net_cash_welfare"], gdp_pc, mean_size, n), w0, w1))
@@ -196,7 +197,7 @@ def _transfers(
     if lev["net_pension"] > 0:
         add("pensions", _share_out(_pool(lev["net_pension"], gdp_pc, mean_size, n), np.where(retired, np.sqrt(W) * adults, 0.0)))
     if lev["housing_public_investment"] > 0:
-        w = np.clip(1.0 - market / (0.8 * max(med_mk, 1.0)), 0.0, 1.0) * (1.0 + 0.3 * children)
+        w = np.clip(1.0 - market / (0.8 * max(med_mk, 1.0)), 0.0, 1.0) * (1.0 + 0.3 * children) * takes
         add("housing_aid", _share_out(_pool(lev["housing_public_investment"], gdp_pc, mean_size, n), w))
     if lev["housing_homebuyer_support"] > 0:
         x = market / max(med_mk, 1.0)

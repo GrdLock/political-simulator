@@ -39,6 +39,7 @@ from .voting import (
     legal_weakness,
     p_strike,
     precedent_lean,
+    relative_fits,
     ruling_of,
     vote_for,
 )
@@ -385,8 +386,9 @@ async def _decide(ctx: SimContext, c: CountryId, case: CourtCase) -> None:
     n_changes = len([ch for ch in law.lever_changes if ch.struck_month is None])
     allow_partial = n_changes >= 2
     weakness = legal_weakness(ctx.world.seed, law)
+    rel = relative_fits(fits)
     p = {
-        j.id: p_strike(j, fits[j.id], len(case.constitutional_tags), eo, prec,
+        j.id: p_strike(j, rel[j.id], len(case.constitutional_tags), eo, prec,
                        jitter(ctx.world.seed, j.seat, case.constitutional_tags) + weakness)
         for j in justices
     }

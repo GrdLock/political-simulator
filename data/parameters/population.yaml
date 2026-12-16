@@ -239,6 +239,13 @@ estate_exemption:
   unit: "$"
   source: "26 U.S.C. 2010 basic exclusion amount (5.49M in 2017, 13.99M in 2025)"
   notes: "Estate value exempt from the estate tax."
+benefit_take_up:
+  value: 0.75
+  low: 0.60
+  high: 0.90
+  unit: "share of eligible households"
+  source: "Currie 2004, The Take Up of Social Benefits (NBER Working Paper 10488); Ko & Moffitt 2022, Take-up of Social Benefits (NBER Working Paper 30148); the single value is a modeling assumption"
+  notes: "Share of eligible households that receive means-tested help (cash aid, earned income credit, housing aid). The program budget is unchanged, so it is shared among those who claim."
 ui_eligible_share:
   value: 0.40
   low: 0.25

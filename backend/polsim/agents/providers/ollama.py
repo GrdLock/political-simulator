@@ -4,6 +4,7 @@ import asyncio
 import hashlib
 import json
 import os
+import time
 from typing import Any
 
 import httpx
@@ -23,6 +24,15 @@ def seed_for(system: str, prompt: str) -> int:
     return int.from_bytes(hashlib.sha256(f"{system}\x00{prompt}".encode()).digest()[:4], "big") & 0x7FFFFFFF
 
 
+def gpu_limit(cfg: dict[str, Any]) -> float:
+    """Share of the time the AI may keep the graphics card busy, 10-100%. POLSIM_GPU_LIMIT overrides the config file."""
+    raw = os.environ.get("POLSIM_GPU_LIMIT", "").strip() or cfg.get("gpu_limit_percent", 100)
+    try:
+        return min(100.0, max(10.0, float(raw)))
+    except ValueError:
+        raise ValueError(f"POLSIM_GPU_LIMIT must be a number from 10 to 100, got {raw!r}") from None
+
+
 class OllamaProvider:
     name = "ollama"
 
@@ -38,6 +48,8 @@ class OllamaProvider:
         self.keep_alive = str(cfg.get("keep_alive", "30m"))
         self.think = bool(cfg.get("think", False))
         self.timeout = float(cfg.get("timeout_s", 120))
+        self.gpu_limit = gpu_limit(cfg)
+        self._turn = asyncio.Lock()
         self._client = client
         self.unreachable_retry_s = unreachable_retry_s
         self.retry_every_s = retry_every_s
@@ -60,6 +72,17 @@ class OllamaProvider:
         }
 
     async def call(self, req: ProviderRequest) -> ProviderResult:
+        """Below a 100% limit, calls run one at a time and the card rests after each one."""
+        if self.gpu_limit >= 100:
+            return await self._call(req)
+        async with self._turn:
+            t0 = time.monotonic()
+            try:
+                return await self._call(req)
+            finally:
+                await asyncio.sleep((time.monotonic() - t0) * (100.0 / self.gpu_limit - 1.0))
+
+    async def _call(self, req: ProviderRequest) -> ProviderResult:
         body = self.payload(req)
         waited = 0.0
         while True:

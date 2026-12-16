@@ -22,7 +22,8 @@ profiles:            # tier -> provider
   api: {local: ollama, haiku: anthropic, sonnet: anthropic}
   mock: {local: mock, haiku: mock, sonnet: mock}
 concurrency: {anthropic: 24, claude_cli: 6, ollama: 2}
-ollama: {num_ctx: 8192, keep_alive: 30m, timeout_s: 120, think: false}
+# gpu_limit_percent: share of the time the local AI may keep the graphics card busy (10-100). Lower is slower.
+ollama: {gpu_limit_percent: 100, num_ctx: 8192, keep_alive: 30m, timeout_s: 120, think: false}
 claude_cli: {effort: low, timeout_s: 120, max_calls_per_run: 2500}
 budget: {usd_hard_cap_per_run: 75, usd_warn_at: 50}   # API list-price equivalent for plan/api providers
 pricing:             # USD per million tokens

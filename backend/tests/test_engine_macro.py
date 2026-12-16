@@ -202,3 +202,15 @@ def test_ubi_lowers_participation_and_eitc_raises_it() -> None:
     b = base_run(36)[0]["participation"]
     assert run({"net_ubi": 6000.0}, 36)[0]["participation"] < b - 0.4
     assert run({"net_eitc": 1.5}, 36)[0]["participation"] > b + 0.2
+
+
+def test_balanced_budget_rule_protects_police_and_courts() -> None:
+    from polsim.engine.modules.fiscal import CORE_LEVERS, apply_service_cut
+
+    levers = {**S.baseline_levers, "net_cash_welfare": 4.0, "net_ubi": 6000.0, "gov_balanced_budget_rule": True}
+    _, latent, _ = run({k: levers[k] for k in ("net_cash_welfare", "net_ubi", "gov_balanced_budget_rule")}, 72)
+    assert latent["fiscal.cut"] > 0.4
+    seen = apply_service_cut(levers, latent)
+    for k in CORE_LEVERS:
+        assert float(seen[k]) >= 0.69 * float(levers[k])
+    assert float(seen["net_cash_welfare"]) < (1 - latent["fiscal.cut"]) * 4.0  # carries more than an equal share

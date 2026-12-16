@@ -165,18 +165,25 @@ def init(baseline: Mapping[str, float], params: ParamLookup) -> dict[str, float]
         "fiscal.def_ema": deficit0,
         "fiscal.crisis": 0.0,
         "fiscal.cut": 0.0,
+        "fiscal.cut_core": 0.0,
+        "fiscal.cut_other": 0.0,
         "fiscal.sfa": nominal / 100.0 * debt0 - deficit0,
     }
+
+
+CORE_LEVERS = ("crime_police_spending", "crime_justice_spending")
+"""Police and courts: cut last, and never by more than fiscal.core_cut_cap."""
 
 
 def apply_service_cut(levers: Mapping[str, LeverValue], latent: Mapping[str, float]) -> dict[str, LeverValue]:
     """Levers as seen by downstream modules after the balanced-budget rule / debt-crisis austerity trims programs."""
     cut = latent.get("fiscal.cut", 0.0)
+    core, other = latent.get("fiscal.cut_core", cut), latent.get("fiscal.cut_other", cut)
     if cut < 1e-4:
         return dict(levers)
     out = dict(levers)
     for k in CUT_LEVERS:
-        out[k] = float(levers[k]) * (1.0 - cut)  # type: ignore[arg-type]
+        out[k] = float(levers[k]) * (1.0 - (core if k in CORE_LEVERS else other))  # type: ignore[arg-type]
     return out
 
 
@@ -206,9 +213,15 @@ def step(ctx: ModuleContext) -> ModuleResult:
     stress = max(lat["fiscal.crisis"], sigmoid((deficit_pre - p["fiscal.def_stress_center"]) / p["fiscal.def_stress_width"]))
     forced = stress * _relu(deficit_pre - p["fiscal.forced_deficit"])
     need = max(need, forced)
-    cut_target = min(p["fiscal.cut_cap"], need / bud.programs) if bud.programs > 0.05 else 0.0
+    core = min(sum(lev[k] for k in CORE_LEVERS), bud.programs)
+    rest = bud.programs - core
+    most = p["fiscal.cut_cap"] * rest + p["fiscal.core_cut_cap"] * core  # % GDP that can be cut at all
+    cut_target = min(most, need) / bud.programs if bud.programs > 0.05 else 0.0
     a_cut = (1.0 - stress) * alpha(p["fiscal.tau_cut"]) + stress * alpha(p["fiscal.tau_forced"])
     cut = lat["fiscal.cut"] + (max(cut_target, 0.0) - lat["fiscal.cut"]) * a_cut
+
+    cut_core = min(cut, p["fiscal.core_cut_cap"])
+    cut_other = min(1.0, (cut * bud.programs - cut_core * core) / rest) if rest > 0.05 else cut
 
     spend = spend_pre + leak - cut * bud.programs
     deficit = spend - bud.revenue
@@ -243,5 +256,6 @@ def step(ctx: ModuleContext) -> ModuleResult:
         },
         latent={
             "fiscal.avg_rate": avg_rate, "fiscal.def_ema": def_ema, "fiscal.crisis": crisis, "fiscal.cut": cut,
+            "fiscal.cut_core": cut_core, "fiscal.cut_other": cut_other,
         },
     )
