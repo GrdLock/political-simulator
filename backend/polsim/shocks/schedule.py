@@ -61,11 +61,12 @@ def _fx(**kw: float) -> dict[str, float]:
     return {k: round(v, 3) for k, v in kw.items() if v != 0.0}
 
 
-def build_schedule(seed: int, years: int, world_mode: str = "isolated") -> list[Shock]:
+def build_schedule(seed: int, years: int, world_mode: str = "isolated", security: bool = False) -> list[Shock]:
     """The shock schedule for a run: sorted by start month, ids shock-001, shock-002, ...
 
     In connected mode world events (global slump, energy price spike, foreign conflict, refugee crisis) are added from
-    their own rng streams, so the other shocks, and their ids, are exactly those of the isolated schedule."""
+    their own rng streams, so the other shocks, and their ids, are exactly those of the isolated schedule. Security
+    events (war, terrorism, cyberattack, civil unrest) work the same way and are added in either mode when `security`."""
     rng = rng_for(seed, "shocks.schedule", 0)
     raw: list[Shock] = []
 
@@ -131,10 +132,12 @@ def build_schedule(seed: int, years: int, world_mode: str = "isolated") -> list[
 
     raw.sort(key=lambda x: (x.start_month, x.type, x.name))
     base = [x.model_copy(update={"id": f"shock-{i:03d}"}) for i, x in enumerate(raw, start=1)]
-    if world_mode != "connected":
+    extra = _security_events(seed, years) if security else []
+    if world_mode == "connected":
+        extra += _world_events(seed, years)
+    if not extra:
         return base
-    world = _world_events(seed, years)
-    return sorted([*base, *world], key=lambda x: (x.start_month, x.type, x.name, x.id))
+    return sorted([*base, *extra], key=lambda x: (x.start_month, x.type, x.name, x.id))
 
 
 WORLD_EVENTS = (
@@ -171,5 +174,29 @@ def _world_events(seed: int, years: int) -> list[Shock]:
             out.append(Shock(
                 id=f"world-{n:03d}", type=kind, name=f"{label}, year {(s - 1) // 12 + 1}",  # type: ignore[arg-type]
                 start_month=s, duration_months=dur, severity=round(sev, 3), effects=fx, description=text,
+            ))
+    return out
+
+
+SECURITY_EVENTS = (
+    # kind, channel, label, events per 20 years, duration range (months), description
+    ("war", "war", "War", 0.5, (18, 49), "An outside power draws every country into war. Defense spending limits the damage."),
+    ("terrorism", "terrorism", "Terrorist attack", 1.5, (4, 13), "A major attack cuts activity and calls for emergency spending."),
+    ("cyberattack", "cyberattack", "Cyberattack", 2.0, (2, 8), "An attack on computer systems disrupts payments, power and public services."),
+    ("civil_unrest", "unrest", "Civil unrest", 1.5, (3, 13),
+     "Protests and riots. The damage is greater where unemployment, poverty, inequality or distrust is high."),
+)
+
+
+def _security_events(seed: int, years: int) -> list[Shock]:
+    """One shared list, each kind from its own rng stream. Exposure is worked out per country in engine.security."""
+    out: list[Shock] = []
+    for kind, channel, label, per20, (dlo, dhi), text in SECURITY_EVENTS:
+        rng = rng_for(seed, f"shocks.security.{kind}", 0)
+        for s in _starts(rng, _scaled_count(rng, per20, years), years):
+            sev, dur = float(rng.uniform(0.3, 1.0)), int(rng.integers(dlo, dhi))
+            out.append(Shock(
+                id=f"security-{len(out) + 1:03d}", type=kind, name=f"{label}, year {(s - 1) // 12 + 1}",  # type: ignore[arg-type]
+                start_month=s, duration_months=dur, severity=round(sev, 3), effects=_fx(**{channel: sev}), description=text,
             ))
     return out

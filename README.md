@@ -95,6 +95,7 @@ Select **Start run** and choose:
 | **Isolated** world (default) | No contact between countries. Everyone belongs to their country's party, with a range of views inside it. |
 | **Connected** world | Adds trade, migration and an outside world. People can change party, and other parties can win seats. |
 | **Open Mode** (Isolated only) | Other parties exist and can win elections. |
+| **Security events** | Adds war with an outside power, terrorist attacks, cyberattacks and civil unrest. On by default. |
 | **AI profile** | `local` uses Ollama and is the default. `mock` uses formulas instead of AI and finishes in about a minute, which is a good first try. Two further profiles use paid hosted models. |
 | **Minutes per year** | The pace you would like. The clock waits for the AI, so a local run can be much slower. |
 
@@ -126,7 +127,7 @@ scripts/headless.ps1 -Years 20 -Seeds 20
 ```
 
 This uses formulas instead of AI and writes `report.html` and `comparison.csv` under `runs/`. Add `-World connected` for
-the connected world, or `-Sensitivity low` or `-Sensitivity high` to test weaker or stronger assumptions.
+the connected world, `-NoSecurityEvents` to leave out war, terrorism, cyberattacks and unrest, or `-Sensitivity low` or `-Sensitivity high` to test weaker or stronger assumptions.
 
 ## Change the settings
 

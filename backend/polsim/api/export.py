@@ -47,7 +47,7 @@ def meta_payload(s: StaticData) -> MetaPayload:
             for c, v in s.sim["countries"].items()
         ],
         metrics=list(s.metrics.values()), metric_baselines=s.baseline_metrics, levers=list(s.levers.values()),
-        factions=list(s.factions.values()), presets=list(s.presets.values()), default_config=RunConfig(),
+        factions=list(s.factions.values()), presets=list(s.presets.values()), default_config=RunConfig(security_events=True),
     )
 
 

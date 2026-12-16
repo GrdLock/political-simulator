@@ -183,7 +183,7 @@ class ExternalModel:
 
         # ---- world events and the outside world's cycles
         env = {k: 0.0 for k in ("slump", "spike", "conflict", "refugee")}
-        names = {"global_slump": "slump", "energy_price_spike": "spike", "foreign_conflict": "conflict",
+        names = {"global_slump": "slump", "energy_price_spike": "spike", "foreign_conflict": "conflict", "war": "conflict",
                  "refugee_crisis": "refugee"}
         for s in schedule:
             if s.type in names:

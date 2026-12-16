@@ -59,6 +59,7 @@ def step(ctx: ModuleContext) -> ModuleResult:
         + p("edu_v") * edu
         + p("treat_v") * treat
         + cat_offset(ctx, "drug_policy", "drug_v", M)
+        + ctx.shock("crime") / 100.0
     )
     p_target = (
         p("p_unemp") * unemp
@@ -72,6 +73,7 @@ def step(ctx: ModuleContext) -> ModuleResult:
         + p("edu_p") * edu
         + p("treat_p") * treat
         + cat_offset(ctx, "drug_policy", "drug_p", M)
+        + ctx.shock("crime") / 100.0
     )
     violent = _ln_adjust(ctx, "violent_crime", v_target, p("tau_crime"))
     prop = _ln_adjust(ctx, "property_crime", p_target, p("tau_crime"))

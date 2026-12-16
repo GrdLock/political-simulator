@@ -27,6 +27,10 @@ export const SHOCK_TYPE_LABEL: Record<Shock['type'], string> = {
   energy_price_spike: 'Energy price spike',
   foreign_conflict: 'Foreign conflict',
   refugee_crisis: 'Large displacement of people',
+  war: 'War',
+  terrorism: 'Terrorist attack',
+  cyberattack: 'Cyberattack',
+  civil_unrest: 'Civil unrest',
 }
 export const shockLabel = (s: Pick<Shock, 'type' | 'name'>) => s.name || SHOCK_TYPE_LABEL[s.type] || titleCase(s.type)
 

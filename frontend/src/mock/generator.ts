@@ -95,6 +95,10 @@ const SHOCK_WEIGHTS: Record<string, Record<string, number>> = {
   energy_price_spike: { economy: 0.4, sustainability: 0.2 },
   foreign_conflict: { economy: 0.3, safety: 0.3, wellbeing: 0.2 },
   refugee_crisis: { wellbeing: 0.1 },
+  war: { economy: 0.6, wellbeing: 0.4, health: 0.2, sustainability: 0.4 },
+  terrorism: { economy: 0.3, safety: 0.2 },
+  cyberattack: { economy: 0.3, wellbeing: 0.1 },
+  civil_unrest: { safety: 0.6, wellbeing: 0.5, economy: 0.2 },
 }
 
 const pad = (n: number) => String(n).padStart(2, '0')

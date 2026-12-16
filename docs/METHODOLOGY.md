@@ -50,6 +50,21 @@ average of categories. Things to know:
 - Each parameter has a low and a high value. Run a batch with `-Sensitivity low` or `-Sensitivity high` to see whether a
   conclusion survives.
 
+## Security events
+
+War, terrorist attacks, cyberattacks and civil unrest are optional. Like every other shock, they come from the seed and reach
+all three countries in the same month with the same severity. The damage then depends on each country, by one shared formula:
+
+| Event | Average per 20 years | Less damage with | More damage with |
+|---|---|---|---|
+| War with an outside power | 0.5 | Defense spending | Low defense spending |
+| Terrorist attack | 1.5 | Police spending | Low police spending |
+| Cyberattack | 2 | Infrastructure and research spending | Low spending on both |
+| Civil unrest | 1.5 | Low unemployment, poverty and inequality, high trust | The opposite |
+
+Damage stays between 0.5 and 1.75 times the average. The sizes are modeling assumptions in `data/parameters/security.yaml`,
+and politicians react to the results, not to the event itself.
+
 ## Known simplifications
 
 - **Courts.** Every law has a hidden legal weakness that depends only on what the law does, so the same law carries the same

@@ -21,6 +21,9 @@ def run(
     seed_start: Annotated[int, typer.Option(help="First seed; seeds are start..start+N-1.")] = 1,
     sensitivity: Annotated[str, typer.Option(help="none | low | high")] = "none",
     open_mode: Annotated[bool, typer.Option("--open-mode")] = False,
+    security_events: Annotated[
+        bool, typer.Option("--security-events/--no-security-events", help="War, terrorism, cyberattacks and civil unrest.")
+    ] = True,
     profile: Annotated[str, typer.Option(help="mock | local | plan | api")] = "mock",
     governance: Annotated[str, typer.Option(help="agents | scripted")] = "agents",
     world: Annotated[str, typer.Option(help="isolated | connected")] = "isolated",
@@ -43,7 +46,7 @@ def run(
     out_dir = out or (cfg.RUNS / f"headless-{datetime.now().strftime('%Y%m%d-%H%M%S')}")
     configs = [
         RunConfig(
-            seed=seed_start + i, years=years, minutes_per_year=0, open_mode=open_mode,
+            seed=seed_start + i, years=years, minutes_per_year=0, open_mode=open_mode, security_events=security_events,
             governance=cast(Literal["agents", "scripted"], governance),
             world_mode=cast(Literal["isolated", "connected"], world),
             llm_profile=cast(Literal["local", "plan", "api", "mock"], profile),

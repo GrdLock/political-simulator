@@ -747,6 +747,7 @@ export interface RunConfig {
   years: number;
   minutes_per_year: number;
   open_mode: boolean;
+  security_events: boolean;
   world_mode: "isolated" | "connected";
   governance: "agents" | "scripted";
   llm_profile: "local" | "plan" | "api" | "mock";
@@ -877,7 +878,11 @@ export interface Shock {
     | "global_slump"
     | "energy_price_spike"
     | "foreign_conflict"
-    | "refugee_crisis";
+    | "refugee_crisis"
+    | "war"
+    | "terrorism"
+    | "cyberattack"
+    | "civil_unrest";
   name: string;
   start_month: number;
   duration_months: number;

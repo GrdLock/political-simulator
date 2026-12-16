@@ -13,8 +13,10 @@ LLMProfile = Literal["local", "plan", "api", "mock"]
 class Shock(Contract):
     id: str
     type: Literal["recession", "pandemic", "natural_disaster", "financial_panic", "tech_boom", "scandal",
-        "global_slump", "energy_price_spike", "foreign_conflict", "refugee_crisis"]
-    """The last four come from the outside world and exist only in connected mode."""
+        "global_slump", "energy_price_spike", "foreign_conflict", "refugee_crisis",
+        "war", "terrorism", "cyberattack", "civil_unrest"]
+    """global_slump to refugee_crisis come from the outside world and exist only in connected mode. The last four are
+    security events and need `RunConfig.security_events`."""
     name: str
     start_month: int
     duration_months: int
@@ -33,6 +35,8 @@ class RunConfig(Contract):
     minutes_per_year: float = Field(default=7.5, ge=0)
     """0 = as fast as possible (headless)."""
     open_mode: bool = False
+    security_events: bool = False
+    """War, terrorism, cyberattacks and civil unrest. Off when absent, so runs saved before they existed are unchanged."""
     world_mode: WorldMode = "isolated"
     governance: Literal["agents", "scripted"] = "agents"
     llm_profile: LLMProfile = "local"

@@ -10,6 +10,12 @@ credit: "0-1 financial stress; raises bond and credit rates, dampened by reg_fin
 trust: "Percentage points subtracted from trust in government"
 emergency_spending: "Percent of GDP of automatic disaster spending"
 environment: "Points subtracted from environmental quality"
+crime: "Percent added to violent and property crime"
+# Security events: severity over time. engine.security turns them into the channels above, scaled by each country's exposure.
+war: "Severity of a war"
+terrorism: "Severity of a terrorist attack"
+cyberattack: "Severity of a cyberattack"
+unrest: "Severity of civil unrest"
 # Written only by engine.external in connected mode.
 ext_revenue: "Percent of GDP of tariff revenue above baseline"
 ext_spending: "Percent of GDP of foreign aid and migrant service costs above baseline"

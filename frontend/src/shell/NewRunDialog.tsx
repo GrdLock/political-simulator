@@ -86,6 +86,7 @@ export function NewRunDialog({ open, onClose }: { open: boolean; onClose: () => 
           <p className="mt-2 text-xs text-ink-2">{profile?.text}</p>
         </div>
         <div className="grid gap-1">
+          <Toggle checked={cfg.security_events} onChange={(v) => set('security_events', v)} label="Security events: war, terrorism, cyberattacks and civil unrest" />
           <Toggle checked={cfg.world_mode === 'connected' ? false : cfg.open_mode} disabled={cfg.world_mode === 'connected'} onChange={(v) => set('open_mode', v)} label="Open mode: other parties exist and can win elections" />
           {cfg.world_mode === 'connected' && <p className="text-xs text-ink-3">Not needed in a connected world, where other parties already exist and can win office.</p>}
         </div>

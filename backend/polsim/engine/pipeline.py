@@ -26,6 +26,7 @@ from ..contracts.interfaces import (
 )
 from ..contracts.legislation import Law
 from ..contracts.world import RunConfig, Shock
+from . import security
 from .modules import fiscal
 from .util import adjust, baseline_lever_numbers
 
@@ -111,6 +112,7 @@ class Engine:
     ) -> tuple[dict[str, float], dict[str, float], HouseholdFrame]:
         cur, lat = dict(metrics), dict(latent)
         cut_prev = fiscal.apply_service_cut(levers, lat)
+        shocks = security.expand(shocks, cut_prev, metrics, self.baseline, self.params)
         for name in PRE_DISTRIBUTION:
             self._run(name, cur, lat, month, seed, levers if name == "fiscal" else cut_prev, shocks, governance)
         lev = fiscal.apply_service_cut(levers, lat)

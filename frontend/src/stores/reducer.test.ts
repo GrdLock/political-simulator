@@ -4,7 +4,7 @@ import { EVENT_PAYLOADS } from '../types/contracts'
 import { EXTERNAL_HISTORY_KEPT, applyEvents, applyExternalHistory, applyFeed, emptyFeed, emptySeries } from './reducer'
 
 const cfg: RunConfig = {
-  seed: 1, years: 20, minutes_per_year: 7.5, open_mode: false, world_mode: 'isolated', governance: 'agents', llm_profile: 'mock',
+  seed: 1, years: 20, minutes_per_year: 7.5, open_mode: false, security_events: false, world_mode: 'isolated', governance: 'agents', llm_profile: 'mock',
   sensitivity: 'none', house_size: 61, senate_size: 21, personas_per_country: 150, households: 10000, start_year: 2025, label: '',
 }
 let id = 0

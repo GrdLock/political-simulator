@@ -1,0 +1,32 @@
+# Security events (war, terrorism, cyberattack, civil unrest). Sizes are peak effects at severity 1 and average exposure.
+# The sources describe the episode or evidence each size is loosely based on; the sizes themselves are modeling assumptions.
+exposure_min: {value: 0.5, low: 0.4, high: 0.7, unit: "multiplier", source: "modeling assumption", notes: "No policy makes a country immune."}
+exposure_max: {value: 1.75, low: 1.4, high: 2.5, unit: "multiplier", source: "modeling assumption"}
+war_defense: {value: 0.40, low: 0.15, high: 0.70, unit: "elasticity of war damage to defense spending", source: "modeling assumption", notes: "Deterrence and readiness, with diminishing returns."}
+terrorism_police: {value: 0.25, low: 0.0, high: 0.50, unit: "elasticity of damage to police spending", source: "modeling assumption", notes: "Evidence on what prevents terrorism is thin, so the range includes no effect."}
+cyberattack_investment: {value: 0.12, low: 0.0, high: 0.25, unit: "ln per % of GDP of infrastructure and research", source: "modeling assumption", notes: "Newer systems are harder to disrupt."}
+unrest_unemployment: {value: 0.05, low: 0.02, high: 0.10, unit: "ln per pp", source: "Ponticelli & Voth 2020, Austerity and Anarchy (Journal of Comparative Economics) on hardship and unrest; size is a modeling assumption"}
+unrest_poverty: {value: 0.015, low: 0.005, high: 0.03, unit: "ln per pp", source: "modeling assumption"}
+unrest_gini: {value: 1.0, low: 0.0, high: 2.5, unit: "ln per unit Gini", source: "Alesina & Perotti 1996 (European Economic Review) on inequality and instability; size is a modeling assumption"}
+unrest_trust_level: {value: 0.015, low: 0.005, high: 0.03, unit: "ln per pp of trust", source: "modeling assumption"}
+war_demand: {value: -1.5, low: -4.0, high: 1.0, unit: "pp of output gap", source: "modeling assumption", notes: "Lost private activity. War spending is separate and can raise demand, so the range includes a gain."}
+war_capital_destruction: {value: 1.0, low: 0.3, high: 3.0, unit: "% of capital per year", source: "modeling assumption", notes: "A war fought mostly beyond the border."}
+war_mortality: {value: 0.3, low: 0.1, high: 1.0, unit: "years of life expectancy", source: "modeling assumption"}
+war_inflation: {value: 2.0, low: 0.5, high: 5.0, unit: "pp", source: "US price history of the Korean War period; size is a modeling assumption"}
+war_trust: {value: 3.0, low: -3.0, high: 8.0, unit: "pp subtracted", source: "Mueller 1973, War, Presidents and Public Opinion (an early rally, then decline); size is a modeling assumption"}
+war_emergency_spending: {value: 4.0, low: 1.5, high: 8.0, unit: "% GDP", source: "US defense outlays in the Korean and Vietnam wars; size is a modeling assumption"}
+terrorism_demand: {value: -1.2, low: -2.5, high: -0.3, unit: "pp of output gap", source: "Abadie & Gardeazabal 2003 (American Economic Review), Blomberg, Hess & Orphanides 2004 (Journal of Monetary Economics); size is a modeling assumption"}
+terrorism_capital_destruction: {value: 0.15, low: 0.05, high: 0.4, unit: "% of capital per year", source: "modeling assumption"}
+terrorism_mortality: {value: 0.02, low: 0.0, high: 0.06, unit: "years of life expectancy", source: "modeling assumption"}
+terrorism_unemployment: {value: 0.4, low: 0.1, high: 1.0, unit: "pp", source: "modeling assumption"}
+terrorism_emergency_spending: {value: 0.4, low: 0.1, high: 1.0, unit: "% GDP", source: "modeling assumption"}
+cyberattack_demand: {value: -0.8, low: -2.0, high: -0.2, unit: "pp of output gap", source: "White House Council of Economic Advisers 2018, The Cost of Malicious Cyber Activity to the U.S. Economy; size is a modeling assumption"}
+cyberattack_tfp: {value: -0.6, low: -1.5, high: -0.1, unit: "% of productivity", source: "modeling assumption"}
+cyberattack_credit: {value: 0.15, low: 0.0, high: 0.4, unit: "0-1 financial stress", source: "modeling assumption"}
+cyberattack_trust: {value: 1.5, low: 0.5, high: 3.0, unit: "pp subtracted", source: "modeling assumption"}
+cyberattack_emergency_spending: {value: 0.1, low: 0.0, high: 0.3, unit: "% GDP", source: "modeling assumption"}
+unrest_demand: {value: -0.8, low: -2.0, high: -0.2, unit: "pp of output gap", source: "modeling assumption"}
+unrest_capital_destruction: {value: 0.2, low: 0.05, high: 0.5, unit: "% of capital per year", source: "Collins & Margo 2007 (Journal of Economic History) on the 1960s riots and property values; size is a modeling assumption"}
+unrest_crime: {value: 12.0, low: 4.0, high: 25.0, unit: "% added to violent and property crime", source: "modeling assumption"}
+unrest_trust: {value: 4.0, low: 1.5, high: 8.0, unit: "pp subtracted", source: "modeling assumption"}
+unrest_emergency_spending: {value: 0.2, low: 0.05, high: 0.5, unit: "% GDP", source: "modeling assumption"}

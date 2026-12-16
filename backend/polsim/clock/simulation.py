@@ -198,7 +198,7 @@ class Simulation:
         else:
             from ..shocks.schedule import build_schedule
 
-            schedule = build_schedule(config.seed, config.years, config.world_mode)
+            schedule = build_schedule(config.seed, config.years, config.world_mode, config.security_events)
         metrics, latent, frame = await asyncio.to_thread(engine.init_country, config)
         info = static.sim["countries"]
         countries: dict[CountryId, CountryState] = {}
