@@ -1,5 +1,7 @@
 """REST payloads. Routes are listed in docs/API.md."""
 
+from typing import Literal
+
 from pydantic import Field
 
 from .common import Contract, CountryId, WorldMode
@@ -71,6 +73,14 @@ class RunSummary(Contract):
 class StatePayload(Contract):
     status: RunStatus
     world: WorldState | None
+
+
+class ExportStatus(Contract):
+    """Progress of building a run's self-contained HTML file."""
+    state: Literal["none", "building", "ready", "error"] = "none"
+    progress: float = 0.0
+    detail: str = ""
+    filename: str = ""
 
 
 class EventsPage(Contract):

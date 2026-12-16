@@ -1,13 +1,17 @@
 import { useEffect } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Shell } from './shell/Shell'
 import { VIEWS } from './views/registry'
+import { isSnapshot } from './api'
 import { bootstrap } from './ws/bootstrap'
+
+/** An exported page is opened from disk, where only the part after # can hold the route. */
+const Router = isSnapshot ? HashRouter : BrowserRouter
 
 export default function App() {
   useEffect(() => bootstrap(), [])
   return (
-    <BrowserRouter>
+    <Router>
       <Routes>
         <Route element={<Shell />}>
           <Route index element={<Navigate to="/overview" replace />} />
@@ -15,6 +19,6 @@ export default function App() {
           <Route path="*" element={<Navigate to="/overview" replace />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </Router>
   )
 }

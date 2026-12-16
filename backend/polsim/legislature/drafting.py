@@ -218,18 +218,21 @@ async def committee_markup(ctx: SimContext, c: CountryId, bill: Bill, chamber: C
         return []
     by_id = {lv.id: (lv, x) for lv, x in rows}
 
+    def allowed(lv: PolicyLever, x: LeverChange) -> tuple[float, float]:
+        """Same direction as the bill, 25% to 175% of its size, inside the lever's bounds."""
+        assert lv.min is not None and lv.max is not None
+        a, d = float(x.from_value), float(x.to_value) - float(x.from_value)  # type: ignore[arg-type]
+        lo, hi = sorted((a + 0.25 * d, a + 1.75 * d))
+        return max(lo, lv.min), min(hi, lv.max)
+
     def check(item: AmendItem) -> str | None:
         got = by_id.get(item.lever_id)
         if got is None:
             return f"{item.lever_id} is not a lever of this bill"
         lv, x = got
-        assert lv.min is not None and lv.max is not None
-        if not lv.min <= item.new_value <= lv.max:
-            return f"{item.lever_id}: {item.new_value} outside [{lv.min}, {lv.max}]"
-        d0 = float(x.to_value) - float(x.from_value)  # type: ignore[arg-type]
-        d1 = item.new_value - float(x.from_value)  # type: ignore[arg-type]
-        if d0 == 0 or d1 * d0 <= 0 or not 0.25 <= d1 / d0 <= 1.75:
-            return f"{item.lever_id}: keep the change in the same direction, between 25% and 175% of its size"
+        lo, hi = allowed(lv, x)
+        if x.to_value == x.from_value or not lo - 0.01 <= item.new_value <= hi + 0.01:
+            return f"{item.lever_id}: {fmt_num(item.new_value)} is not between {fmt_num(lo)} and {fmt_num(hi)}"
         return None
 
     def validate(out: AmendOut) -> list[str]:
@@ -251,7 +254,7 @@ async def committee_markup(ctx: SimContext, c: CountryId, bill: Bill, chamber: C
 
     out = await ctx.llm.complete(
         "committee_amendment", country=c, month=ctx.month, system=prompts.AMEND_SYSTEM,
-        prompt=prompts.amend_prompt(ctx, bill, [(lv, x.to_value) for lv, x in rows], members),
+        prompt=prompts.amend_prompt(ctx, bill, [(lv, x.to_value, allowed(lv, x)) for lv, x in rows], members),
         schema=AmendOut, fallback=fallback, validate=validate,
     )
     items = [i for i in out.amendments if check(i) is None][:2]

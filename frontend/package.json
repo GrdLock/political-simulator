@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:export": "vite build --config vite.export.config.ts --mode snapshot",
     "lint": "oxlint",
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc -b --noEmit",

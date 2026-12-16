@@ -27,6 +27,7 @@ export interface AllContracts {
   EventsPage?: EventsPage;
   ExecutiveOrder?: ExecutiveOrder;
   ExpectedEffect?: ExpectedEffect;
+  ExportStatus?: ExportStatus;
   ExternalState?: ExternalState;
   Faction?: Faction;
   FactionTally?: FactionTally;
@@ -567,6 +568,15 @@ export interface ExpectedEffect {
   magnitude_range: [unknown, unknown];
   lag_years: number;
   source: string;
+}
+/**
+ * Progress of building a run's self-contained HTML file.
+ */
+export interface ExportStatus {
+  state: "none" | "building" | "ready" | "error";
+  progress: number;
+  detail: string;
+  filename: string;
 }
 /**
  * Connected mode only: the outside world and the links between countries.

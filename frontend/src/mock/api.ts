@@ -75,6 +75,8 @@ export const mockApi: Api = {
     backend.saved = backend.saved.filter((r) => r.run_id !== id)
     return { ok: true }
   },
+  startExport: async () => { throw new ApiError('Demo data cannot be exported. Start a real run first.', 409) },
+  exportStatus: async () => ({ state: 'none', progress: 0, detail: '', filename: '' }),
   runEvents: async (id, after = 0, limit = 5000) => {
     const h = backend.held(id)
     if (!h) throw new ApiError('Run not found', 404)

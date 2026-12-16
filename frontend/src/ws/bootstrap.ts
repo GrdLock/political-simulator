@@ -1,6 +1,6 @@
-import { api, isMock } from '../api'
+import { api, isMock, isSnapshot } from '../api'
 import { useSim } from '../stores/sim'
-import { startLive } from './client'
+import { resync, startLive } from './client'
 
 /** Loads meta (retrying until the backend answers), then starts the live feed. Returns a stop function. */
 export function bootstrap(): () => void {
@@ -33,6 +33,11 @@ export function bootstrap(): () => void {
 
   void (async () => {
     if (!(await loadMeta())) return
+    if (isSnapshot) {
+      await resync()
+      useSim.getState().setConnection('snapshot')
+      return
+    }
     if (isMock) {
       const { startMockSource } = await import('../mock/player')
       if (stopped) return

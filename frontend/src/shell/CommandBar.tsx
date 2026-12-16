@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Hourglass, Moon, Pause, Play, Plus, Sun, Turtle } from 'lucide-react'
 import { Badge, Button, Tooltip } from '../components/primitives'
-import { isMock } from '../api'
+import { isMock, isSnapshot } from '../api'
 import { useSim, type Connection } from '../stores/sim'
 import { usePrefs } from '../stores/prefs'
 import { calendarOf, monthLabel } from '../lib/time'
 import { cn } from '../lib/cn'
+import { SNAPSHOT_NOTE } from '../snapshot/api'
 import { runActions } from './actions'
 import { YearRuler } from './YearRuler'
 import { SpeedDial } from './SpeedDial'
@@ -15,6 +16,7 @@ import { NewRunDialog } from './NewRunDialog'
 
 const CONN: Record<Connection, { label: string; dot: string }> = {
   live: { label: 'Live', dot: 'bg-good' },
+  snapshot: { label: 'Saved snapshot', dot: 'bg-accent' },
   demo: { label: 'Demo feed', dot: 'bg-accent' },
   connecting: { label: 'Connecting', dot: 'bg-warn pulse-dot' },
   reconnecting: { label: 'Reconnecting', dot: 'bg-warn pulse-dot' },
@@ -22,6 +24,11 @@ const CONN: Record<Connection, { label: string; dot: string }> = {
 }
 
 const STATE_LABEL: Record<string, string> = { idle: 'No run', running: 'Running', paused: 'Paused', holding: 'On hold', finished: 'Finished', error: 'Error' }
+
+/** Buttons that change runs. Shown but switched off in an exported page, so it looks the same as the app. */
+function RunControls({ className, children }: { className: string; children: ReactNode }) {
+  return <fieldset disabled={isSnapshot} title={isSnapshot ? SNAPSHOT_NOTE : undefined} className={cn('m-0 border-0 p-0', className)}>{children}</fieldset>
+}
 
 export function CommandBar() {
   const status = useSim((s) => s.status)
@@ -51,14 +58,14 @@ export function CommandBar() {
           <div className="text-xs text-ink-2">{state === 'idle' ? 'No run in progress' : cal.baseline ? 'Baseline' : `Year ${cal.yearIndex} of ${years}`}</div>
         </div>
         <div className="min-w-[160px] max-w-[460px] flex-1"><YearRuler month={state === 'idle' ? 0 : month} total={total} monthProgress={status?.month_progress ?? 0} startYear={startYear} /></div>
-        <div className="flex shrink-0 items-center gap-2">
+        <RunControls className="flex shrink-0 items-center gap-2">
           {state === 'running' && <Button variant="secondary" onClick={() => runActions.pause()}><Pause size={15} />Pause</Button>}
           {(state === 'paused' || state === 'holding') && <Button variant="primary" onClick={() => runActions.resume()}><Play size={15} />Resume</Button>}
           {(state === 'idle' || state === 'finished' || state === 'error') && <Button variant="primary" onClick={() => setNewRun(true)}><Play size={15} />Start run</Button>}
           {(state === 'running' || state === 'paused' || state === 'holding') && <Button onClick={() => setNewRun(true)} title="Start a new run"><Plus size={15} />New</Button>}
-        </div>
-        <div className="ml-auto shrink-0"><SpeedDial /></div>
-        <div className="shrink-0"><RunsMenu /></div>
+        </RunControls>
+        <RunControls className="ml-auto shrink-0"><SpeedDial /></RunControls>
+        <RunControls className="shrink-0"><RunsMenu /></RunControls>
       </div>
       <div className="flex items-center gap-3 whitespace-nowrap px-5 pb-2 pt-2 text-xs">
         <Badge tone={state === 'running' ? 'good' : state === 'holding' || state === 'error' ? 'warn' : 'neutral'}>{STATE_LABEL[state]}</Badge>

@@ -59,7 +59,7 @@ async def decide(ctx: SimContext, c: CountryId, bill: Bill) -> PresidentDecision
 
     out = await ctx.llm.complete(
         "president", country=c, month=ctx.month, system=prompts.PRESIDENT_SYSTEM,
-        prompt=prompts.president_prompt(ctx, pres, bill, bill.compiled.lever_changes if bill.compiled else [], impact),
+        prompt=prompts.president_prompt(ctx, pres, bill, bill.compiled.lever_changes if bill.compiled else [], impact, p),
         schema=PresidentDecision, fallback=fallback, validate=validate,
     )
     return out if out.message.strip() else fallback()

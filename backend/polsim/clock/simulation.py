@@ -170,7 +170,10 @@ class Simulation:
             return NullGateway(profile)
         from ..agents.gateway import Gateway
 
-        return Gateway(self.static, profile, on_call=self._on_llm_call)  # type: ignore[call-arg]
+        gw = Gateway(self.static, profile, on_call=self._on_llm_call)  # type: ignore[call-arg]
+        # Loading a run or switching profile must not reset its usage, or the spending cap would start over.
+        gw.seed_totals(LLMCallRecord(**r) for r in self.store.llm_calls())
+        return gw
 
     def _on_llm_call(self, record: LLMCallRecord) -> None:
         self._pending_llm.append(record)
@@ -619,7 +622,7 @@ class Simulation:
             sim_date=self.committed_date,
             total_months=self.total_months, minutes_per_year=w.run_config.minutes_per_year, month_progress=progress,
             waiting_on=waiting, behind_seconds=round(self.pacer.behind, 2), seed=w.seed,
-            open_mode=w.run_config.open_mode, llm=llm,
+            open_mode=w.run_config.open_mode, world_mode=w.run_config.world_mode, llm=llm,
         )
 
     def committed_world_json(self) -> str:

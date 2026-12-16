@@ -1,6 +1,7 @@
 import type {
   AttributionPayload,
   EventsPage,
+  ExportStatus,
   LLMStatus,
   MetaPayload,
   ParameterGroup,
@@ -14,7 +15,7 @@ import type {
 
 export type LlmProfile = RunConfig['llm_profile']
 
-/** Everything the UI needs from the backend. `http.ts` talks to FastAPI, `mock/api.ts` fakes it. */
+/** Everything the UI needs from the backend. `http.ts` talks to FastAPI, `mock/api.ts` fakes it, `snapshot/api.ts` reads an exported page. */
 export interface Api {
   health(): Promise<{ status: string; llm: LLMStatus }>
   meta(): Promise<MetaPayload>
@@ -34,6 +35,9 @@ export interface Api {
   loadRun(runId: string): Promise<StatePayload>
   deleteRun(runId: string): Promise<{ ok: boolean }>
   runEvents(runId: string, after?: number, limit?: number): Promise<EventsPage>
+  /** Build the run's self-contained HTML file. Poll `exportStatus` until it is ready. */
+  startExport(runId: string): Promise<ExportStatus>
+  exportStatus(runId: string): Promise<ExportStatus>
 }
 
 export class ApiError extends Error {

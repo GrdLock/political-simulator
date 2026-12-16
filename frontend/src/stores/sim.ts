@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import type { LLMStatus, MetaPayload, RunStatus, SeriesPayload, SimEvent, StatePayload, WorldState } from '../types/contracts'
 import { applyEvents, applyExternalHistory, applyFeed, emptyFeed, emptySeries, pointOf, statusFromEvent, type ExternalPoint, type Feed } from './reducer'
 
-export type Connection = 'connecting' | 'live' | 'reconnecting' | 'offline' | 'demo'
+export type Connection = 'connecting' | 'live' | 'reconnecting' | 'offline' | 'demo' | 'snapshot'
 
 export interface SimStore {
   connection: Connection

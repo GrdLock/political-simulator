@@ -65,6 +65,12 @@ Rules every module follows:
 Parameters live in `data/parameters/<module>.yaml` with a value, a range, a unit and a source note. See
 [METHODOLOGY.md](METHODOLOGY.md) for how far those sources can be trusted.
 
+## Exported runs
+
+`pnpm build:export` builds the dashboard as one HTML file with its scripts, styles and fonts inside. The backend
+(`api/export.py`) adds the run's data as compressed blocks and rebuilds the page whenever the dashboard's source changes. In
+the exported page, `frontend/src/snapshot/api.ts` answers the same calls the server would, so every view works unchanged.
+
 ## Randomness
 
 All randomness comes from named streams derived from the run's seed. Streams for shared events never include the country,

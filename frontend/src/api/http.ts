@@ -46,4 +46,6 @@ export const httpApi: Api = {
   loadRun: (id) => post(`/api/runs/${encodeURIComponent(id)}/load`),
   deleteRun: (id) => request('DELETE', `/api/runs/${encodeURIComponent(id)}`),
   runEvents: (id, after = 0, limit = 5000) => get(`/api/runs/${encodeURIComponent(id)}/events?after=${after}&limit=${limit}`),
+  startExport: (id) => post(`/api/runs/${encodeURIComponent(id)}/export`),
+  exportStatus: (id) => get(`/api/runs/${encodeURIComponent(id)}/export`),
 }

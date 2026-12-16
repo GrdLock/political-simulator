@@ -16,4 +16,7 @@ function detect(): boolean {
   return import.meta.env.VITE_MOCK === '1'
 }
 
-export const isMock: boolean = detect()
+/** True only in an exported page: one finished run with its data inside the file (`pnpm build:export`). */
+export const isSnapshot: boolean = import.meta.env.MODE === 'snapshot'
+
+export const isMock: boolean = !isSnapshot && detect()

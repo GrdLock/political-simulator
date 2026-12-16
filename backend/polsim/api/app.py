@@ -8,15 +8,15 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query, Request, Response, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from ..clock.simulation import SimDeps
 from ..config import ROOT, StaticData
 from ..contracts.api import (
     AttributionPayload,
-    CountryInfo,
     EventsPage,
+    ExportStatus,
     MetaPayload,
     ParameterGroup,
     RunSummary,
@@ -26,6 +26,7 @@ from ..contracts.common import Contract
 from ..contracts.events import LLMStatus, RunStatus
 from ..contracts.world import LLMProfile, RunConfig
 from ..state.store import valid_run_id
+from .export import meta_payload, parameter_groups
 from .manager import ApiError, RunManager
 
 ALLOWED_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
@@ -80,15 +81,7 @@ def create_app(
 
     @app.get("/api/meta", response_model=MetaPayload)
     def meta() -> MetaPayload:
-        s = manager.static
-        return MetaPayload(
-            countries=[
-                CountryInfo(id=c, name=v["name"], party_name=v["party_name"], color=v["color"])
-                for c, v in s.sim["countries"].items()
-            ],
-            metrics=list(s.metrics.values()), metric_baselines=s.baseline_metrics, levers=list(s.levers.values()),
-            factions=list(s.factions.values()), presets=list(s.presets.values()), default_config=RunConfig(),
-        )
+        return meta_payload(manager.static)
 
     @app.get("/api/catalog")
     def catalog() -> Response:
@@ -98,20 +91,23 @@ def create_app(
 
     @app.get("/api/parameters", response_model=list[ParameterGroup])
     def parameters() -> list[ParameterGroup]:
-        groups: dict[str, list[Any]] = {}
-        for p in manager.static.parameters.values():
-            groups.setdefault(p.id.split(".", 1)[0], []).append(p)
-        return [ParameterGroup(module=m, parameters=ps) for m, ps in groups.items()]
+        return parameter_groups(manager.static)
 
-    @app.get("/api/docs/{name}")
-    def docs(name: str) -> dict[str, str]:
+    def doc_text(name: str) -> str | None:
         if name == "constitution":
-            return {"markdown": manager.static.constitution}
+            return manager.static.constitution
         for rel in DOC_FILES.get(name, ()):
             path = ROOT / rel
             if path.exists():
-                return {"markdown": path.read_text(encoding="utf-8")}
-        raise HTTPException(404, "unknown document")
+                return path.read_text(encoding="utf-8")
+        return None
+
+    @app.get("/api/docs/{name}")
+    def docs(name: str) -> dict[str, str]:
+        text = doc_text(name)
+        if text is None:
+            raise HTTPException(404, "unknown document")
+        return {"markdown": text}
 
     # ------------------------------------------------------------ state
     @app.get("/api/state")
@@ -165,6 +161,21 @@ def create_app(
     async def delete(run_id: str) -> dict[str, bool]:
         await manager.delete(run_id)
         return {"ok": True}
+
+    @app.post("/api/runs/{run_id}/export", response_model=ExportStatus)
+    async def start_export(run_id: str) -> ExportStatus:
+        return await manager.start_export(run_id, {n: doc_text(n) or "" for n in ("methodology", "constitution")})
+
+    @app.get("/api/runs/{run_id}/export", response_model=ExportStatus)
+    def export_status(run_id: str) -> ExportStatus:
+        return manager.export_status(run_id)
+
+    @app.get("/api/runs/{run_id}/export/file")
+    def export_file(run_id: str) -> FileResponse:
+        st, path = manager.export_status(run_id), manager.export_path(run_id)
+        if st.state != "ready" or not path.exists():
+            raise HTTPException(404, "no finished export for this run")
+        return FileResponse(path, media_type="text/html", filename=st.filename)
 
     @app.get("/api/runs/{run_id}/events", response_model=EventsPage)
     async def events(run_id: str, after: int = 0, limit: int = 5000) -> EventsPage:

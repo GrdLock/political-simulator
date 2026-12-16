@@ -90,17 +90,19 @@ def draft_prompt(
 
 AMEND_SYSTEM = (
     "You propose committee amendments to a bill. An amendment moves one number in the bill to another value within "
-    "the lever's allowed range. Propose between 0 and 2 amendments; propose none when the bill is acceptable as is. "
+    "the limits given for it. Propose between 0 and 2 amendments; propose none when the bill is acceptable as is. "
     'Reply with JSON only: {"amendments":[{"lever_id":"...","new_value":number,"text":"one sentence reason"}]}.'
 )
 
 
-def amend_prompt(ctx: SimContext, bill: Bill, rows: list[tuple[PolicyLever, LeverValue]], members: list[Politician]) -> str:
+def amend_prompt(
+    ctx: SimContext, bill: Bill, rows: list[tuple[PolicyLever, LeverValue, tuple[float, float]]], members: list[Politician]
+) -> str:
     ppl = "; ".join(persona_line(ctx, p) for p in members[:3])
     lv = "\n".join(
-        f"- {lever.id} ({lever.name}, {lever.unit}): bill sets {fmt_num(v)}; range "
-        f"{fmt_num(lever.min or 0.0)} to {fmt_num(lever.max or 0.0)}"
-        for lever, v in rows
+        f"- {lever.id} ({lever.name}, {lever.unit}): bill sets {fmt_num(v)}; an amended number must be "
+        f"between {fmt_num(lo)} and {fmt_num(hi)}"
+        for lever, v, (lo, hi) in rows
     )
     return f"Bill: {bill.title}\n{bill.summary}\nNumbers in the bill:\n{lv}\nCommittee members: {ppl}"
 
@@ -148,18 +150,29 @@ def strategy_prompt(
 
 PRESIDENT_SYSTEM = (
     "You are the head of government deciding whether to sign or veto a bill that passed the legislature. Weigh the "
-    "bill's provisions and cost against your faction's priorities. Reply with JSON only: "
+    "bill's provisions and cost against your faction's priorities. Judge the bill as a whole: a veto is for a bill that "
+    "works against your priorities, not for one that leaves some of them unaddressed. Congress can override a veto. "
+    "The staff review estimates how well the bill fits your record; you may disagree with it. Reply with JSON only: "
     '{"decision":"sign|veto","message":"one or two sentences explaining the decision"}.'
 )
 
 
-def president_prompt(ctx: SimContext, president: Politician, bill: Bill, changes: list[LeverChange], cost: float) -> str:
+def _fit_words(p: float) -> str:
+    """Words for the formula's estimate that this President would sign. Same thresholds for every party."""
+    for limit, words in ((0.8, "good fit with your priorities"), (0.6, "mostly fits your priorities"), (0.4, "mixed fit")):
+        if p >= limit:
+            return words
+    return "poor fit with your priorities"
+
+
+def president_prompt(ctx: SimContext, president: Politician, bill: Bill, changes: list[LeverChange], cost: float, fit: float) -> str:
     f = ctx.static.factions.get(president.faction)
     prov = "; ".join(
-        f"{ch.lever_id} {fmt_num(ch.from_value)} to {fmt_num(ch.to_value)}" for ch in changes[:6]
+        f"{ctx.static.levers[ch.lever_id].name} {fmt_num(ch.from_value)} to {fmt_num(ch.to_value)}" for ch in changes[:6]
     )
     return (
         f"President: {president.name}, {f.name if f else president.faction} ({president.party}); priorities "
         f"{', '.join(f.priorities[:4]) if f else 'none'}.\nBill: {bill.title}\nSummary: {bill.summary}\n"
-        f"Provisions: {prov}\nDeficit change: {cost:+.2f}% of GDP per year"
+        f"Provisions: {prov}\nDeficit change: {cost:+.2f}% of GDP per year\n"
+        f"Staff review: {_fit_words(fit)}"
     )

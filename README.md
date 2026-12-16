@@ -98,9 +98,22 @@ Select **Start run** and choose:
 | **AI profile** | `local` uses Ollama and is the default. `mock` uses formulas instead of AI and finishes in about a minute, which is a good first try. Two further profiles use paid hosted models. |
 | **Minutes per year** | The pace you would like. The clock waits for the AI, so a local run can be much slower. |
 
-A simulated year took about 18 minutes with the default model on a 10 GB graphics card, so expect around six hours for 20 years. You can pause at any time, close PolSim and load the run again later.
+A simulated year took about 23 minutes with the default model on a 10 GB graphics card, so expect around eight hours for 20 years. You can pause at any time, close PolSim and load the run again later.
 
 To look around without a backend or AI, run `pnpm dev` in `frontend` and open http://localhost:5173/?mock=1.
+
+## Share a run
+
+Select **Export** next to **Save** to turn the current run into one HTML file. Anyone can open it in a current browser,
+without installing PolSim or being online. It has the same pages, charts, menus and data, including Replay and the effect of every law. Only the
+buttons that would start or change a run are switched off. A run has to be paused or finished before you export it.
+
+A 20-year run makes a file of about 20 MB and takes a few minutes, because the effect of every law is calculated in advance.
+The same from the command line, with the run's folder name from `runs/`:
+
+```powershell
+cd backend; uv run polsim export <run-id>
+```
 
 ## Many runs at once
 

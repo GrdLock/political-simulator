@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FolderOpen, Save, Trash2 } from 'lucide-react'
+import { Download, FolderOpen, Save, Trash2 } from 'lucide-react'
 import { api } from '../api'
 import { Badge, Button, CountryGlyph, EmptyState, Popover, Skeleton } from '../components/primitives'
 import { COUNTRY_IDS } from '../lib/countries'
@@ -7,15 +7,25 @@ import { formatScore } from '../lib/format'
 import type { RunSummary } from '../types/contracts'
 import { useSim } from '../stores/sim'
 import { runActions } from './actions'
+import { exportRun, useExport } from './exportRun'
 
 export function RunsMenu() {
   const [runs, setRuns] = useState<RunSummary[] | null>(null)
   const [err, setErr] = useState<string | null>(null)
   const current = useSim((s) => s.status?.run_id)
+  const running = useSim((s) => s.status?.state === 'running')
+  const exporting = useExport((s) => s.runId)
+  const percent = useExport((s) => s.percent)
   const refresh = () => api.runs().then((r) => { setRuns(r); setErr(null) }).catch((e: Error) => setErr(e.message))
   return (
     <div className="flex items-center gap-1.5">
       <Button size="sm" onClick={() => runActions.save()} disabled={!current} title="Save the current run"><Save size={14} />Save</Button>
+      <Button
+        size="sm" disabled={!current || running || !!exporting} onClick={() => current && void exportRun(current)}
+        title={running ? 'Pause the run to export it' : 'Export this run as one HTML file that anyone can open in a browser'}
+      >
+        <Download size={14} />{exporting ? <span className="num" role="status">Exporting {percent}%</span> : 'Export'}
+      </Button>
       <Popover
         width={440}
         trigger={({ toggle }) => (
@@ -37,6 +47,7 @@ export function RunsMenu() {
                 </div>
               </div>
               <Button size="sm" onClick={async () => { await runActions.load(r.run_id) }}>Load</Button>
+              <Button size="sm" variant="ghost" disabled={!!exporting || (running && r.run_id === current)} aria-label={`Export ${r.label || r.run_id}`} title="Export as an HTML file" onClick={() => void exportRun(r.run_id)}><Download size={14} /></Button>
               <Button size="sm" variant="ghost" aria-label={`Delete ${r.label}`} onClick={async () => { await runActions.remove(r.run_id); void refresh() }}><Trash2 size={14} /></Button>
             </li>
           ))}

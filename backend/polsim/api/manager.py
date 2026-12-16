@@ -9,17 +9,21 @@ from typing import Any
 from .. import config as cfg
 from ..clock.simulation import SimDeps, Simulation
 from ..config import StaticData, load_static
-from ..contracts.api import AttributionPayload, AttributionPoint, EventsPage, RunSummary, SeriesPayload
+from ..contracts.api import (
+    AttributionPayload,
+    AttributionPoint,
+    EventsPage,
+    ExportStatus,
+    RunSummary,
+    SeriesPayload,
+)
 from ..contracts.common import COUNTRIES, CountryId
 from ..contracts.events import RunStatus
 from ..contracts.world import RunConfig
 from ..state.store import DB_NAME, RunStore, read_meta, run_dir, valid_run_id
+from .export import ATTRIBUTION_METRICS, build_export, export_filename
 from .hub import Hub
 
-ATTRIBUTION_METRICS = [
-    "gdp_per_capita", "unemployment", "median_income", "poverty_rate", "coverage_rate", "violent_crime",
-    "debt_to_gdp", "life_satisfaction", "civil_liberties", "economic_freedom", "emissions",
-]
 ATTRIBUTION_BUCKET_MONTHS = 12
 
 
@@ -41,6 +45,8 @@ class RunManager:
         self._lock = asyncio.Lock()
         self._attr_cache: dict[tuple[Any, ...], Any] = {}
         self._attr_locks: dict[tuple[Any, ...], asyncio.Lock] = {}
+        self._exports: dict[str, ExportStatus] = {}
+        self._export_task: asyncio.Task[None] | None = None
 
     @property
     def runs_dir(self) -> Path:
@@ -175,6 +181,7 @@ class RunManager:
                 run_id=d.name, label=meta.get("label", ""), created_at=meta.get("created_at", ""),
                 seed=int(meta.get("seed", 0)), month=int(meta.get("month", 0)),
                 total_months=int(meta.get("total_months", 0)), state=state, open_mode=meta.get("open_mode") == "1",
+                world_mode=_load_json(meta.get("config")).get("world_mode", "isolated"),  # type: ignore[arg-type]
                 governance=meta.get("governance", ""), llm_profile=meta.get("llm_profile", ""),
                 overall=_load_json(meta.get("overall")),
             )
@@ -199,6 +206,51 @@ class RunManager:
                     raise ApiError(409, "pause the run before deleting it")
                 await self._detach()
             await asyncio.to_thread(shutil.rmtree, d, True)
+
+    # ------------------------------------------------------------ export
+    def export_path(self, run_id: str) -> Path:
+        return run_dir(self.runs_dir, run_id) / "export.html"
+
+    def export_status(self, run_id: str) -> ExportStatus:
+        return self._exports.get(run_id, ExportStatus())
+
+    async def start_export(self, run_id: str, docs: dict[str, str]) -> ExportStatus:
+        """Build the run's HTML file in the background. The run must be stopped; other runs may keep going."""
+        if not valid_run_id(run_id):
+            raise ApiError(400, "invalid run id")
+        if self._export_task is not None and not self._export_task.done():
+            if self.export_status(run_id).state == "building":
+                return self.export_status(run_id)
+            raise ApiError(409, "another export is in progress; wait for it to finish")
+        path = run_dir(self.runs_dir, run_id) / DB_NAME
+        if not path.exists():
+            raise ApiError(404, "run not found")
+        active = self.sim if self.sim is not None and self.sim.run_id == run_id else None
+        if active is not None and active.state == "running":
+            raise ApiError(409, "pause the run before exporting it")
+        if active is not None:
+            await active.save()  # the copy below starts from the last snapshot
+        st = self._exports[run_id] = ExportStatus(state="building", detail="Starting")
+
+        def progress(p: float, detail: str) -> None:
+            st.progress, st.detail = round(p, 3), detail
+
+        async def work() -> None:
+            sim: Simulation | None = None
+            try:
+                # A separate copy, so loading, deleting or resuming the run in the app cannot change it midway.
+                sim = await Simulation.load(run_id, runs_dir=self.runs_dir, static=self.static)
+                st.filename = export_filename(sim.world.run_config, run_id)
+                await asyncio.to_thread(build_export, sim, self.export_path(run_id), docs, progress)
+                st.state = "ready"
+            except Exception as e:
+                st.state, st.detail = "error", str(e) or type(e).__name__
+            finally:
+                if sim is not None:
+                    await sim.close()
+
+        self._export_task = asyncio.create_task(work())
+        return st
 
     async def events(self, run_id: str, after: int, limit: int) -> EventsPage:
         if not valid_run_id(run_id):

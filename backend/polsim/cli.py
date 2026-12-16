@@ -60,6 +60,39 @@ def run(
         raise typer.Exit(1)
 
 
+@app.command("export")
+def export_run(
+    run: Annotated[Path, typer.Argument(help="Run folder (holds run.sqlite), or the id of a run under runs/")],
+    out: Annotated[Path | None, typer.Option(help="File to write. Default: the current folder.")] = None,
+) -> None:
+    """Write a finished or paused run as one HTML file that opens in any browser without a server."""
+    import asyncio
+
+    from .api.export import ExportError, build_export, export_filename
+    from .clock.simulation import Simulation
+
+    folder = run if (run / "run.sqlite").exists() else cfg.RUNS / run
+    if not (folder / "run.sqlite").exists():
+        raise typer.BadParameter(f"no run found at {folder}", param_hint="run")
+
+    async def go() -> Path:
+        static = load_static()
+        sim = await Simulation.load(folder.name, runs_dir=folder.parent, static=static)
+        try:
+            target = out or Path(export_filename(sim.world.run_config, folder.name))
+            docs = {"methodology": (cfg.ROOT / "docs/METHODOLOGY.md").read_text(encoding="utf-8"), "constitution": static.constitution}
+            return await asyncio.to_thread(build_export, sim, target, docs, lambda p, t: None)
+        finally:
+            await sim.close()
+
+    try:
+        path = asyncio.run(go())
+    except ExportError as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(1) from e
+    typer.echo(f"Wrote {path.resolve()} ({path.stat().st_size / 1e6:.1f} MB)")
+
+
 @app.command()
 def report(directory: Annotated[Path, typer.Argument(help="Directory holding results.json")]) -> None:
     """Re-render comparison.csv and report.html from a finished batch."""
